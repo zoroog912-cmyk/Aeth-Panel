@@ -3,12 +3,37 @@
     <head>
         <title>{{ config('app.name', 'Pterodactyl') }}</title>
 
+        @php
+            $siteName = 'AethCloud';
+            $siteTitle = 'AethCloud - Game Server Hosting Panel';
+            $siteDescription = 'Deploy, monitor, and manage game servers from one clean, fast control panel. Live console, backups, databases, and real-time status.';
+            $siteUrl = rtrim(config('app.url') ?: url('/'), '/');
+            $siteImage = $siteUrl . '/og-aethcloud.png';
+        @endphp
+
         @section('meta')
             <meta charset="utf-8">
             <meta http-equiv="X-UA-Compatible" content="IE=edge">
             <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
             <meta name="csrf-token" content="{{ csrf_token() }}">
             <meta name="robots" content="noindex">
+            <meta name="description" content="{{ $siteDescription }}">
+            <link rel="canonical" href="{{ $siteUrl }}">
+            <meta property="og:type" content="website">
+            <meta property="og:site_name" content="{{ $siteName }}">
+            <meta property="og:title" content="{{ $siteTitle }}">
+            <meta property="og:description" content="{{ $siteDescription }}">
+            <meta property="og:url" content="{{ $siteUrl }}">
+            <meta property="og:image" content="{{ $siteImage }}">
+            <meta property="og:image:type" content="image/png">
+            <meta property="og:image:width" content="1200">
+            <meta property="og:image:height" content="630">
+            <meta property="og:image:alt" content="AethCloud - Game Server Hosting Panel">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="{{ $siteTitle }}">
+            <meta name="twitter:description" content="{{ $siteDescription }}">
+            <meta name="twitter:image" content="{{ $siteImage }}">
+            <meta name="twitter:image:alt" content="AethCloud - Game Server Hosting Panel">
             <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
             <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
             <link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">

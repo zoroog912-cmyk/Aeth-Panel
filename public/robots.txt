@@ -1,2 +1,6 @@
+User-agent: Discordbot
+Allow: /
+
 User-agent: *
+Allow: /og-aethcloud.png
 Disallow: /
