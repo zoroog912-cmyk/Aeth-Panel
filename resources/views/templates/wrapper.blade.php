@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>{{ config('app.name', 'Pterodactyl') }}</title>
-
         @php
+            $appName = config('app.name');
+            if (!$appName || $appName === 'Pterodactyl') {
+                $appName = 'AethCloud';
+            }
             $siteName = 'AethCloud';
             $siteTitle = 'AethCloud - Game Server Hosting Panel';
             $siteDescription = 'Deploy, monitor, and manage game servers from one clean, fast control panel. Live console, backups, databases, and real-time status.';
             $siteUrl = rtrim(config('app.url') ?: url('/'), '/');
             $siteImage = $siteUrl . '/og-aethcloud.png';
         @endphp
+        <title>{{ $appName }}</title>
 
         @section('meta')
             <meta charset="utf-8">

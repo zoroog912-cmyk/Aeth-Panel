@@ -1,15 +1,17 @@
-import * as React from 'react';
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
 import requestPasswordResetEmail from '@/api/auth/requestPasswordResetEmail';
 import { httpErrorToHuman } from '@/api/http';
-import LoginFormContainer from '@/components/auth/LoginFormContainer';
+import LoginFormContainer, {
+    AuthButton,
+    AuthFootLinks,
+    AuthLink,
+    FormStack,
+} from '@/components/auth/LoginFormContainer';
+import AuthField from '@/components/auth/AuthField';
+import { ArrowLeftIcon, MailIcon } from '@/components/auth/AuthIcons';
 import { useStoreState } from 'easy-peasy';
-import Field from '@/components/elements/Field';
 import { Formik, FormikHelpers } from 'formik';
 import { object, string } from 'yup';
-import tw from 'twin.macro';
-import Button from '@/components/elements/Button';
 import Reaptcha from 'reaptcha';
 import useFlash from '@/plugins/useFlash';
 
@@ -72,21 +74,30 @@ export default () => {
             })}
         >
             {({ isSubmitting, setSubmitting, submitForm }) => (
-                <LoginFormContainer title={'Request Password Reset'} css={tw`w-full flex`}>
-                    <Field
-                        light
-                        label={'Email'}
-                        description={
-                            'Enter your account email address to receive instructions on resetting your password.'
-                        }
-                        name={'email'}
-                        type={'email'}
-                    />
-                    <div css={tw`mt-6`}>
-                        <Button type={'submit'} size={'xlarge'} disabled={isSubmitting} isLoading={isSubmitting}>
-                            Send Email
-                        </Button>
-                    </div>
+                <LoginFormContainer
+                    title={'Reset your password'}
+                    subtitle={"Enter your account email and we'll send you a secure link to reset your password."}
+                >
+                    <FormStack>
+                        <AuthField
+                            name={'email'}
+                            label={'Email Address'}
+                            placeholder={'you@example.com'}
+                            icon={<MailIcon />}
+                            type={'email'}
+                            autoComplete={'email'}
+                            autoCapitalize={'none'}
+                            autoCorrect={'off'}
+                            spellCheck={false}
+                            disabled={isSubmitting}
+                            description={
+                                'Enter your account email address to receive instructions on resetting your password.'
+                            }
+                        />
+                        <AuthButton isLoading={isSubmitting} disabled={isSubmitting}>
+                            Send reset link
+                        </AuthButton>
+                    </FormStack>
                     {recaptchaEnabled && (
                         <Reaptcha
                             ref={ref}
@@ -102,14 +113,14 @@ export default () => {
                             }}
                         />
                     )}
-                    <div css={tw`mt-6 text-center`}>
-                        <Link
-                            to={'/auth/login'}
-                            css={tw`text-xs text-neutral-500 tracking-wide uppercase no-underline hover:text-neutral-700`}
-                        >
-                            Return to Login
-                        </Link>
-                    </div>
+                    <AuthFootLinks>
+                        <AuthLink to={'/auth/login'}>
+                            <ArrowLeftIcon
+                                style={{ display: 'inline-block', width: 14, height: 14, verticalAlign: '-2px' }}
+                            />{' '}
+                            Back to login
+                        </AuthLink>
+                    </AuthFootLinks>
                 </LoginFormContainer>
             )}
         </Formik>

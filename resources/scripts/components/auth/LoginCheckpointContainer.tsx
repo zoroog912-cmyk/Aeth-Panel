@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
-import { Link, RouteComponentProps } from 'react-router-dom';
+import { RouteComponentProps } from 'react-router-dom';
 import loginCheckpoint from '@/api/auth/loginCheckpoint';
-import LoginFormContainer from '@/components/auth/LoginFormContainer';
+import LoginFormContainer, {
+    AuthButton,
+    AuthFootLinks,
+    AuthLink,
+    AuthTextButton,
+    FormStack,
+} from '@/components/auth/LoginFormContainer';
+import AuthField from '@/components/auth/AuthField';
+import { KeyIcon, ShieldCheckIcon } from '@/components/auth/AuthIcons';
 import { ActionCreator } from 'easy-peasy';
 import { StaticContext } from 'react-router';
 import { useFormikContext, withFormik } from 'formik';
 import useFlash from '@/plugins/useFlash';
 import { FlashStore } from '@/state/flashes';
-import Field from '@/components/elements/Field';
-import tw from 'twin.macro';
-import Button from '@/components/elements/Button';
 
 interface Values {
     code: string;
@@ -27,12 +32,16 @@ const LoginCheckpointContainer = () => {
     const [isMissingDevice, setIsMissingDevice] = useState(false);
 
     return (
-        <LoginFormContainer title={'Device Checkpoint'} css={tw`w-full flex`}>
-            <div css={tw`mt-6`}>
-                <Field
-                    light
+        <LoginFormContainer
+            title={'Two-factor verification'}
+            subtitle={'Enter the code from your authenticator app to finish signing in.'}
+        >
+            <FormStack>
+                <AuthField
                     name={isMissingDevice ? 'recoveryCode' : 'code'}
-                    title={isMissingDevice ? 'Recovery Code' : 'Authentication Code'}
+                    label={isMissingDevice ? 'Recovery Code' : 'Authentication Code'}
+                    placeholder={isMissingDevice ? 'Enter a recovery code' : 'Enter your 6-digit code'}
+                    icon={isMissingDevice ? <KeyIcon /> : <ShieldCheckIcon />}
                     description={
                         isMissingDevice
                             ? 'Enter one of the recovery codes generated when you setup 2-Factor authentication on this account in order to continue.'
@@ -41,33 +50,25 @@ const LoginCheckpointContainer = () => {
                     type={'text'}
                     autoComplete={'one-time-code'}
                     autoFocus
+                    disabled={isSubmitting}
                 />
-            </div>
-            <div css={tw`mt-6`}>
-                <Button size={'xlarge'} type={'submit'} disabled={isSubmitting} isLoading={isSubmitting}>
-                    Continue
-                </Button>
-            </div>
-            <div css={tw`mt-6 text-center`}>
-                <span
+                <AuthButton isLoading={isSubmitting} disabled={isSubmitting}>
+                    Verify &amp; continue
+                </AuthButton>
+            </FormStack>
+            <AuthFootLinks>
+                <AuthTextButton
+                    type={'button'}
                     onClick={() => {
                         setFieldValue('code', '');
                         setFieldValue('recoveryCode', '');
-                        setIsMissingDevice((s) => !s);
+                        setIsMissingDevice((value) => !value);
                     }}
-                    css={tw`cursor-pointer text-xs text-neutral-500 tracking-wide uppercase no-underline hover:text-neutral-700`}
                 >
-                    {!isMissingDevice ? "I've Lost My Device" : 'I Have My Device'}
-                </span>
-            </div>
-            <div css={tw`mt-6 text-center`}>
-                <Link
-                    to={'/auth/login'}
-                    css={tw`text-xs text-neutral-500 tracking-wide uppercase no-underline hover:text-neutral-700`}
-                >
-                    Return to Login
-                </Link>
-            </div>
+                    {!isMissingDevice ? 'Use a recovery code instead' : 'Use authenticator code'}
+                </AuthTextButton>
+                <AuthLink to={'/auth/login'}>Return to login</AuthLink>
+            </AuthFootLinks>
         </LoginFormContainer>
     );
 };

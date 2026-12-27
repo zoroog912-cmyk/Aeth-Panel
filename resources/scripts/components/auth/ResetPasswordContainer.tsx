@@ -1,36 +1,39 @@
 import React, { useState } from 'react';
 import { RouteComponentProps } from 'react-router';
-import { Link } from 'react-router-dom';
 import performPasswordReset from '@/api/auth/performPasswordReset';
 import { httpErrorToHuman } from '@/api/http';
-import LoginFormContainer from '@/components/auth/LoginFormContainer';
+import LoginFormContainer, {
+    AuthButton,
+    AuthFootLinks,
+    AuthLink,
+    FormStack,
+} from '@/components/auth/LoginFormContainer';
+import AuthField, { PasswordToggleButton } from '@/components/auth/AuthField';
+import { EyeIcon, EyeOffIcon, LockIcon, MailIcon } from '@/components/auth/AuthIcons';
 import { Actions, useStoreActions } from 'easy-peasy';
 import { ApplicationStore } from '@/state';
 import { Formik, FormikHelpers } from 'formik';
 import { object, ref, string } from 'yup';
-import Field from '@/components/elements/Field';
-import Input from '@/components/elements/Input';
-import tw from 'twin.macro';
-import Button from '@/components/elements/Button';
 
 interface Values {
+    email: string;
     password: string;
     passwordConfirmation: string;
 }
 
 export default ({ match, location }: RouteComponentProps<{ token: string }>) => {
-    const [email, setEmail] = useState('');
+    const [email] = useState(() => new URLSearchParams(location.search).get('email') || '');
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmation, setShowConfirmation] = useState(false);
 
     const { clearFlashes, addFlash } = useStoreActions((actions: Actions<ApplicationStore>) => actions.flashes);
 
-    const parsed = new URLSearchParams(location.search);
-    if (email.length === 0 && parsed.get('email')) {
-        setEmail(parsed.get('email') || '');
-    }
-
-    const submit = ({ password, passwordConfirmation }: Values, { setSubmitting }: FormikHelpers<Values>) => {
+    const submit = (
+        { email: submittedEmail, password, passwordConfirmation }: Values,
+        { setSubmitting }: FormikHelpers<Values>
+    ) => {
         clearFlashes();
-        performPasswordReset(email, { token: match.params.token, password, passwordConfirmation })
+        performPasswordReset(submittedEmail, { token: match.params.token, password, passwordConfirmation })
             .then(() => {
                 // @ts-expect-error this is valid
                 window.location = '/';
@@ -47,6 +50,7 @@ export default ({ match, location }: RouteComponentProps<{ token: string }>) => 
         <Formik
             onSubmit={submit}
             initialValues={{
+                email,
                 password: '',
                 passwordConfirmation: '',
             }}
@@ -61,36 +65,62 @@ export default ({ match, location }: RouteComponentProps<{ token: string }>) => 
             })}
         >
             {({ isSubmitting }) => (
-                <LoginFormContainer title={'Reset Password'} css={tw`w-full flex`}>
-                    <div>
-                        <label>Email</label>
-                        <Input value={email} isLight disabled />
-                    </div>
-                    <div css={tw`mt-6`}>
-                        <Field
-                            light
-                            label={'New Password'}
+                <LoginFormContainer
+                    title={'Set a new password'}
+                    subtitle={'Choose a strong password to secure your AethCloud account.'}
+                >
+                    <FormStack>
+                        <AuthField name={'email'} label={'Email Address'} icon={<MailIcon />} type={'email'} disabled />
+                        <AuthField
                             name={'password'}
-                            type={'password'}
+                            label={'New Password'}
+                            placeholder={'At least 8 characters'}
+                            icon={<LockIcon />}
+                            type={showPassword ? 'text' : 'password'}
+                            autoComplete={'new-password'}
+                            disabled={isSubmitting}
                             description={'Passwords must be at least 8 characters in length.'}
+                            rightElement={
+                                <PasswordToggleButton
+                                    type={'button'}
+                                    onMouseDown={(event) => event.preventDefault()}
+                                    onClick={() => setShowPassword((value) => !value)}
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                    aria-pressed={showPassword}
+                                    disabled={isSubmitting}
+                                >
+                                    {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+                                </PasswordToggleButton>
+                            }
                         />
-                    </div>
-                    <div css={tw`mt-6`}>
-                        <Field light label={'Confirm New Password'} name={'passwordConfirmation'} type={'password'} />
-                    </div>
-                    <div css={tw`mt-6`}>
-                        <Button size={'xlarge'} type={'submit'} disabled={isSubmitting} isLoading={isSubmitting}>
-                            Reset Password
-                        </Button>
-                    </div>
-                    <div css={tw`mt-6 text-center`}>
-                        <Link
-                            to={'/auth/login'}
-                            css={tw`text-xs text-neutral-500 tracking-wide no-underline uppercase hover:text-neutral-600`}
-                        >
-                            Return to Login
-                        </Link>
-                    </div>
+                        <AuthField
+                            name={'passwordConfirmation'}
+                            label={'Confirm New Password'}
+                            placeholder={'Repeat your new password'}
+                            icon={<LockIcon />}
+                            type={showConfirmation ? 'text' : 'password'}
+                            autoComplete={'new-password'}
+                            disabled={isSubmitting}
+                            rightElement={
+                                <PasswordToggleButton
+                                    type={'button'}
+                                    onMouseDown={(event) => event.preventDefault()}
+                                    onClick={() => setShowConfirmation((value) => !value)}
+                                    aria-label={showConfirmation ? 'Hide password' : 'Show password'}
+                                    aria-pressed={showConfirmation}
+                                    disabled={isSubmitting}
+                                >
+                                    {showConfirmation ? <EyeOffIcon /> : <EyeIcon />}
+                                </PasswordToggleButton>
+                            }
+                        />
+                        <AuthButton isLoading={isSubmitting} disabled={isSubmitting}>
+                            Update password
+                        </AuthButton>
+                    </FormStack>
+                    <AuthFootLinks>
+                        <AuthLink to={'/auth/login'}>Return to login</AuthLink>
+                    </AuthFootLinks>
                 </LoginFormContainer>
             )}
         </Formik>
