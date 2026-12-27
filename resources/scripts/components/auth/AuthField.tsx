@@ -10,7 +10,6 @@ interface OwnProps {
     icon?: React.ReactNode;
     labelAction?: React.ReactNode;
     rightElement?: React.ReactNode;
-    validate?: (value: any) => undefined | string | Promise<any>;
 }
 
 type Props = OwnProps & Omit<React.InputHTMLAttributes<HTMLInputElement>, 'name'>;
@@ -79,7 +78,7 @@ const StyledInput = styled.input<{ $hasIcon: boolean; $hasTrailing: boolean }>`
     font-family: inherit;
     font-size: 16px;
     letter-spacing: 0.01em;
-    padding: 0 ${(props) => (props.$hasTrailing ? '50px' : '16px')} 0 ${(props) => (props.$hasIcon ? '46px' : '16px')};
+    padding: 0 ${(props) => (props.$hasTrailing ? '54px' : '16px')} 0 ${(props) => (props.$hasIcon ? '46px' : '16px')};
     transition: color 150ms ease;
 
     &::placeholder {
@@ -120,7 +119,7 @@ const IconSlot = styled.span`
 
 const TrailingSlot = styled.span`
     position: absolute;
-    right: 7px;
+    right: 4px;
     top: 50%;
     transform: translateY(-50%);
     display: inline-flex;
@@ -139,11 +138,11 @@ export const PasswordToggleButton = styled.button`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 0;
-    border-radius: 11px;
+    border-radius: 12px;
     background: transparent;
     color: rgba(166, 194, 232, 0.75);
     cursor: pointer;
@@ -171,8 +170,8 @@ export const PasswordToggleButton = styled.button`
 `;
 
 const AuthField = forwardRef<HTMLInputElement, Props>(
-    ({ id, name, label, description, notice, icon, labelAction, rightElement, validate, ...props }, ref) => (
-        <FormikField innerRef={ref} name={name} validate={validate}>
+    ({ id, name, label, description, notice, icon, labelAction, rightElement, ...props }, ref) => (
+        <FormikField innerRef={ref} name={name}>
             {({ field, form: { errors, touched } }: FieldProps) => {
                 const inputId = id || name;
                 const hasError = Boolean(touched[field.name] && errors[field.name]);

@@ -81,10 +81,7 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
             })}
         >
             {({ isSubmitting, setSubmitting, submitForm }) => (
-                <LoginFormContainer
-                    title={'Welcome back'}
-                    subtitle={'Sign in to manage your game servers from one calm, fast control panel.'}
-                >
+                <LoginFormContainer title={'Welcome back'} subtitle={'Sign in to your AethCloud account to continue.'}>
                     <FormStack>
                         <AuthField
                             name={'username'}

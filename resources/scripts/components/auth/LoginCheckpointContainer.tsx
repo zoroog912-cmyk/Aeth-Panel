@@ -18,7 +18,7 @@ import { FlashStore } from '@/state/flashes';
 
 interface Values {
     code: string;
-    recoveryCode: '';
+    recoveryCode: string;
 }
 
 type OwnProps = RouteComponentProps<Record<string, string | undefined>, StaticContext, { token?: string }>;
