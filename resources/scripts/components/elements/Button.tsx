@@ -11,7 +11,24 @@ interface Props {
 }
 
 const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
-    ${tw`relative inline-block rounded p-2 uppercase tracking-wide text-sm transition-all duration-150 border`};
+    ${tw`relative inline-block rounded-lg p-2 uppercase tracking-wide text-sm border`};
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.18));
+    box-shadow: 0 4px 0 rgba(3, 10, 24, 0.5), 0 14px 24px -14px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    text-shadow: 0 1px 1px rgba(3, 12, 28, 0.4);
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease,
+        border-color 160ms ease, color 160ms ease;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 0 rgba(3, 10, 24, 0.45), 0 20px 30px -14px rgba(37, 99, 235, 0.55),
+            inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(1px);
+        box-shadow: 0 2px 0 rgba(3, 10, 24, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
 
     ${(props) =>
         ((!props.isSecondary && !props.color) || props.color === 'primary') &&
@@ -78,9 +95,13 @@ const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
         props.isSecondary &&
         css<Props>`
             ${tw`border-neutral-600 bg-transparent text-neutral-200`};
+            background-image: none;
+            box-shadow: none;
+            text-shadow: none;
 
             &:hover:not(:disabled) {
                 ${tw`border-neutral-500 text-neutral-100`};
+                box-shadow: 0 10px 22px -14px rgba(37, 99, 235, 0.65);
                 ${(props) => props.color === 'red' && tw`bg-red-500 border-red-600 text-red-50`};
                 ${(props) => props.color === 'primary' && tw`bg-primary-500 border-primary-600 text-primary-50`};
                 ${(props) => props.color === 'green' && tw`bg-green-500 border-green-600 text-green-50`};

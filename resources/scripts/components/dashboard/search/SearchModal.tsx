@@ -22,10 +22,19 @@ interface Values {
 }
 
 const ServerResult = styled(Link)`
-    ${tw`flex items-center bg-neutral-900 p-4 rounded border-l-4 border-neutral-900 no-underline transition-all duration-150`};
+    ${tw`flex items-center p-4 rounded-xl border no-underline`};
+    border-color: rgba(126, 176, 255, 0.12);
+    background: linear-gradient(158deg, rgba(20, 50, 94, 0.62) 0%, rgba(8, 26, 54, 0.82) 100%);
+    box-shadow: 0 14px 28px -22px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease,
+        background 180ms ease;
 
     &:hover {
-        ${tw`shadow border-cyan-500`};
+        transform: translateY(-2px);
+        border-color: rgba(147, 197, 253, 0.4);
+        background: linear-gradient(158deg, rgba(31, 72, 132, 0.75) 0%, rgba(9, 29, 60, 0.9) 100%);
+        box-shadow: 0 22px 40px -24px rgba(0, 0, 0, 0.95), 0 14px 30px -20px rgba(37, 99, 235, 0.55),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     &:not(:last-of-type) {
@@ -119,7 +128,9 @@ export default ({ ...props }: Props) => {
                                         </p>
                                     </div>
                                     <div css={tw`flex-none text-right`}>
-                                        <span css={tw`text-xs py-1 px-2 bg-cyan-800 text-cyan-100 rounded`}>
+                                        <span
+                                            css={tw`text-xs py-1 px-2 bg-blue-500/20 text-blue-100 rounded-lg border border-blue-400/30`}
+                                        >
                                             {server.node}
                                         </span>
                                     </div>

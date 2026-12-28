@@ -22,7 +22,29 @@ export interface ModalProps extends RequiredModalProps {
 
 export const ModalMask = styled.div`
     ${tw`fixed z-50 overflow-auto flex w-full inset-0`};
-    background: rgba(0, 0, 0, 0.7);
+    background: radial-gradient(800px 500px at 50% 0%, rgba(37, 99, 235, 0.16), transparent 65%), rgba(2, 9, 22, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+`;
+
+const ModalPanel = styled.div`
+    position: relative;
+    ${tw`p-3 sm:p-4 md:p-6 rounded-2xl overflow-y-scroll transition-all duration-150`};
+    border: 1px solid rgba(126, 176, 255, 0.2);
+    background: linear-gradient(158deg, rgba(18, 46, 88, 0.96) 0%, rgba(7, 23, 49, 0.98) 100%);
+    box-shadow: 0 46px 90px -34px rgba(0, 0, 0, 0.95), 0 26px 60px -30px rgba(37, 99, 235, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 10%;
+        right: 10%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.65), transparent);
+        pointer-events: none;
+    }
 `;
 
 const ModalContainer = styled.div<{ alignTop?: boolean }>`
@@ -42,15 +64,23 @@ const ModalContainer = styled.div<{ alignTop?: boolean }>`
     margin-bottom: auto;
 
     & > .close-icon {
-        ${tw`absolute right-0 p-2 text-white cursor-pointer opacity-50 transition-all duration-150 ease-linear hover:opacity-100`};
-        top: -2.5rem;
+        ${tw`absolute right-0 p-2 text-white cursor-pointer transition-all duration-200 ease-out`};
+        top: -2.75rem;
+        border-radius: 999px;
+        border: 1px solid rgba(147, 197, 253, 0.26);
+        background: linear-gradient(160deg, rgba(30, 64, 128, 0.7), rgba(6, 20, 44, 0.85));
+        box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        opacity: 0.85;
 
         &:hover {
             ${tw`transform rotate-90`}
+            opacity: 1;
+            border-color: rgba(147, 197, 253, 0.55);
+            box-shadow: 0 14px 26px -12px rgba(37, 99, 235, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
         & > svg {
-            ${tw`w-6 h-6`};
+            ${tw`w-5 h-5`};
         }
     }
 `;
@@ -129,11 +159,7 @@ const Modal: React.FC<ModalProps> = ({
                             </div>
                         </Fade>
                     )}
-                    <div
-                        css={tw`bg-neutral-800 p-3 sm:p-4 md:p-6 rounded shadow-md overflow-y-scroll transition-all duration-150`}
-                    >
-                        {children}
-                    </div>
+                    <ModalPanel>{children}</ModalPanel>
                 </ModalContainer>
             </ModalMask>
         </Fade>

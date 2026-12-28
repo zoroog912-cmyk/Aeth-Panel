@@ -32,6 +32,33 @@ const spin = keyframes`
     to { transform: rotate(360deg) }
 `;
 
+const ErrorCard = styled.div`
+    position: relative;
+    ${tw`w-full sm:w-3/4 md:w-1/2 p-12 md:p-20 rounded-2xl text-center relative`};
+    border: 1px solid rgba(126, 176, 255, 0.16);
+    background: linear-gradient(158deg, rgba(20, 50, 94, 0.78) 0%, rgba(8, 26, 54, 0.9) 100%);
+    box-shadow: 0 34px 68px -32px rgba(0, 0, 0, 0.95), 0 20px 44px -26px rgba(37, 99, 235, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 12%;
+        right: 12%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.6), transparent);
+    }
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: rgba(147, 197, 253, 0.36);
+        box-shadow: 0 42px 76px -32px rgba(0, 0, 0, 0.96), 0 26px 54px -26px rgba(37, 99, 235, 0.58),
+            inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+`;
+
 const ActionButton = styled(Button)`
     ${tw`rounded-full w-8 h-8 flex items-center justify-center p-0`};
 
@@ -43,9 +70,7 @@ const ActionButton = styled(Button)`
 const ScreenBlock = ({ title, image, message, onBack, onRetry }: ScreenBlockProps) => (
     <PageContentBlock>
         <div css={tw`flex justify-center`}>
-            <div
-                css={tw`w-full sm:w-3/4 md:w-1/2 p-12 md:p-20 bg-neutral-100 rounded-lg shadow-lg text-center relative`}
-            >
+            <ErrorCard>
                 {(typeof onBack === 'function' || typeof onRetry === 'function') && (
                     <div css={tw`absolute left-0 top-0 ml-4 mt-4`}>
                         <ActionButton
@@ -56,10 +81,10 @@ const ScreenBlock = ({ title, image, message, onBack, onRetry }: ScreenBlockProp
                         </ActionButton>
                     </div>
                 )}
-                <img src={image} css={tw`w-2/3 h-auto select-none mx-auto`} />
-                <h2 css={tw`mt-10 text-neutral-900 font-bold text-4xl`}>{title}</h2>
-                <p css={tw`text-sm text-neutral-700 mt-2`}>{message}</p>
-            </div>
+                <img src={image} css={tw`w-2/3 h-auto select-none mx-auto drop-shadow-2xl`} />
+                <h2 css={tw`mt-10 text-neutral-50 font-bold text-4xl tracking-tight`}>{title}</h2>
+                <p css={tw`text-sm text-neutral-300 mt-2`}>{message}</p>
+            </ErrorCard>
         </div>
     </PageContentBlock>
 );

@@ -9,12 +9,31 @@ interface Props {
 }
 
 export const DropdownButtonRow = styled.button<{ danger?: boolean }>`
-    ${tw`p-2 flex items-center rounded w-full text-neutral-500`};
-    transition: 150ms all ease;
+    ${tw`p-2 flex items-center rounded-lg w-full text-neutral-300`};
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background 150ms ease, color 150ms ease,
+        box-shadow 150ms ease;
 
     &:hover {
-        ${(props) => (props.danger ? tw`text-red-700 bg-red-100` : tw`text-neutral-700 bg-neutral-100`)};
+        transform: translateX(2px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 18px -12px rgba(0, 0, 0, 0.9);
+        ${(props) => (props.danger ? tw`text-red-100 bg-red-500/25` : tw`text-white bg-blue-500/25`)};
     }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+    }
+`;
+
+const Menu = styled.div`
+    ${tw`absolute p-2 rounded-xl z-50`};
+    border: 1px solid rgba(126, 176, 255, 0.2);
+    background: linear-gradient(160deg, rgba(18, 46, 88, 0.98) 0%, rgba(7, 23, 49, 0.99) 100%);
+    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.95), 0 18px 40px -24px rgba(37, 99, 235, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    color: #cfe3ff;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 `;
 
 interface State {
@@ -87,17 +106,16 @@ class DropdownMenu extends React.PureComponent<Props, State> {
             <div>
                 {this.props.renderToggle(this.onClickHandler)}
                 <Fade timeout={150} in={this.state.visible} unmountOnExit>
-                    <div
+                    <Menu
                         ref={this.menu}
                         onClick={(e) => {
                             e.stopPropagation();
                             this.setState({ visible: false });
                         }}
                         style={{ width: '12rem' }}
-                        css={tw`absolute bg-white p-2 rounded border border-neutral-700 shadow-lg text-neutral-500 z-50`}
                     >
                         {this.props.children}
-                    </div>
+                    </Menu>
                 </Fade>
             </div>
         );

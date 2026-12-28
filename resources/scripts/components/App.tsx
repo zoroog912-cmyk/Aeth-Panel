@@ -18,6 +18,9 @@ import Spinner from '@/components/elements/Spinner';
 const DashboardRouter = lazy(() => import(/* webpackChunkName: "dashboard" */ '@/routers/DashboardRouter'));
 const ServerRouter = lazy(() => import(/* webpackChunkName: "server" */ '@/routers/ServerRouter'));
 const AuthenticationRouter = lazy(() => import(/* webpackChunkName: "auth" */ '@/routers/AuthenticationRouter'));
+const ServerStatusContainer = lazy(
+    () => import(/* webpackChunkName: "status" */ '@/components/status/ServerStatusContainer')
+);
 
 interface ExtendedWindow extends Window {
     SiteConfiguration?: SiteSettings;
@@ -64,6 +67,11 @@ const App = () => {
                 <div css={tw`mx-auto w-auto`}>
                     <Router history={history}>
                         <Switch>
+                            <Route path={'/servers/status/:uuid'}>
+                                <Spinner.Suspense>
+                                    <ServerStatusContainer />
+                                </Spinner.Suspense>
+                            </Route>
                             <Route path={'/auth'}>
                                 <Spinner.Suspense>
                                     <AuthenticationRouter />

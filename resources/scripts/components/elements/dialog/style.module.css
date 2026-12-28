@@ -3,12 +3,18 @@
 }
 
 .panel {
-    @apply relative bg-gray-600 rounded max-w-xl w-full mx-auto shadow-lg text-left;
-    @apply ring-4 ring-gray-800 ring-opacity-80;
+    @apply relative rounded-2xl max-w-xl w-full mx-auto shadow-lg text-left;
+    border: 1px solid rgba(126, 176, 255, 0.2);
+    background: linear-gradient(158deg, rgba(18, 46, 88, 0.97) 0%, rgba(7, 23, 49, 0.99) 100%);
+    box-shadow: 0 46px 90px -34px rgba(0, 0, 0, 0.95), 0 26px 60px -30px rgba(37, 99, 235, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 }
 
 .title {
     @apply font-header text-xl font-medium mb-2 text-gray-50 pr-4;
+    text-shadow: 0 8px 22px rgba(2, 10, 24, 0.6);
 }
 
 .close_icon {
@@ -16,21 +22,26 @@
 }
 
 .dialog_icon {
-    @apply flex items-center justify-center w-10 h-10 rounded-full mr-4;
+    @apply flex items-center justify-center w-10 h-10 rounded-xl mr-4;
+    box-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 
     &.danger {
-        @apply bg-red-500 text-red-50;
+        background: linear-gradient(160deg, #fb7185, #e11d48);
+        @apply text-red-50;
     }
 
     &.warning {
-        @apply bg-yellow-600 text-yellow-50;
+        background: linear-gradient(160deg, #fbbf24, #d97706);
+        @apply text-yellow-50;
     }
 
     &.success {
-        @apply bg-green-600 text-green-50;
+        background: linear-gradient(160deg, #34d399, #059669);
+        @apply text-green-50;
     }
 
     &.info {
-        @apply bg-primary-500 text-primary-50;
+        background: linear-gradient(160deg, #60a5fa, #2563eb);
+        @apply text-primary-50;
     }
 }

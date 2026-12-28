@@ -1,7 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { RouteComponentProps } from 'react-router-dom';
 import login from '@/api/auth/login';
-import LoginFormContainer, { AuthButton, AuthLink, FormStack } from '@/components/auth/LoginFormContainer';
+import LoginFormContainer, {
+    AuthButton,
+    AuthFootLinks,
+    AuthLink,
+    AuthPrompt,
+    FormStack,
+} from '@/components/auth/LoginFormContainer';
 import AuthField, { PasswordToggleButton } from '@/components/auth/AuthField';
 import { EyeIcon, EyeOffIcon, LockIcon, UserIcon } from '@/components/auth/AuthIcons';
 import { useStoreState } from 'easy-peasy';
@@ -139,6 +145,12 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
                             }}
                         />
                     )}
+                    <AuthFootLinks>
+                        <AuthPrompt>
+                            New to AethCloud?
+                            <AuthLink to={'/auth/register'}>Create an account</AuthLink>
+                        </AuthPrompt>
+                    </AuthFootLinks>
                 </LoginFormContainer>
             )}
         </Formik>

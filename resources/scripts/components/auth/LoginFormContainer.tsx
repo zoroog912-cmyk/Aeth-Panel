@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import { Form } from 'formik';
-import styled, { keyframes } from 'styled-components/macro';
+import styled, { createGlobalStyle, keyframes } from 'styled-components/macro';
 import { Link } from 'react-router-dom';
 import FlashMessageRender from '@/components/FlashMessageRender';
 import { ArrowRightIcon, CloudGlyphIcon, LockIcon } from '@/components/auth/AuthIcons';
@@ -8,7 +8,16 @@ import { ArrowRightIcon, CloudGlyphIcon, LockIcon } from '@/components/auth/Auth
 type Props = React.DetailedHTMLProps<React.FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> & {
     title?: string;
     subtitle?: string;
+    eyebrow?: string;
 };
+
+const HideRecaptchaBadge = createGlobalStyle`
+    .grecaptcha-badge {
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+`;
 
 const drift = keyframes`
     0% {
@@ -352,6 +361,21 @@ export const FormStack = styled.div`
     display: flex;
     flex-direction: column;
     gap: 18px;
+
+    @media (max-width: 639px) {
+        gap: 14px;
+    }
+`;
+
+export const AuthPrompt = styled.div`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    color: rgba(180, 205, 240, 0.72);
+    font-size: 12px;
+    line-height: 1.4;
 `;
 
 export const AuthFootLinks = styled.div`
@@ -494,8 +518,9 @@ export const AuthButton = ({ children, isLoading = false, disabled, type = 'subm
     </SubmitButton>
 );
 
-export default forwardRef<HTMLFormElement, Props>(({ title, subtitle, children, ...props }, ref) => (
+export default forwardRef<HTMLFormElement, Props>(({ title, subtitle, eyebrow, children, ...props }, ref) => (
     <Page>
+        <HideRecaptchaBadge />
         <Backdrop />
         <GridOverlay />
         <OrbOne />
@@ -515,7 +540,7 @@ export default forwardRef<HTMLFormElement, Props>(({ title, subtitle, children, 
                 <CardHeader>
                     <CardEyebrow>
                         <CardEyebrowDot />
-                        Secure Access
+                        {eyebrow || 'Secure Access'}
                     </CardEyebrow>
                     {title ? <Title>{title}</Title> : null}
                     {subtitle ? <Subtitle>{subtitle}</Subtitle> : null}
@@ -524,7 +549,7 @@ export default forwardRef<HTMLFormElement, Props>(({ title, subtitle, children, 
                     <FlashMessageRender />
                 </FlashArea>
                 <FormContainer>
-                    <Form {...props} ref={ref}>
+                    <Form noValidate {...props} ref={ref}>
                         {children}
                     </Form>
                 </FormContainer>

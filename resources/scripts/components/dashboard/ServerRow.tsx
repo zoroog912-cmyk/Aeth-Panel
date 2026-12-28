@@ -17,33 +17,37 @@ const isAlarmState = (current: number, limit: number): boolean => limit > 0 && c
 
 const Icon = memo(
     styled(FontAwesomeIcon)<{ $alarm: boolean }>`
-        ${(props) => (props.$alarm ? tw`text-red-400` : tw`text-neutral-500`)};
+        ${(props) => (props.$alarm ? tw`text-red-400` : tw`text-blue-300/70`)};
     `,
     isEqual
 );
 
 const IconDescription = styled.p<{ $alarm: boolean }>`
     ${tw`text-sm ml-2`};
-    ${(props) => (props.$alarm ? tw`text-white` : tw`text-neutral-400`)};
+    ${(props) => (props.$alarm ? tw`text-white` : tw`text-neutral-300`)};
 `;
 
 const StatusIndicatorBox = styled(GreyRowBox)<{ $status: ServerPowerState | undefined }>`
     ${tw`grid grid-cols-12 gap-4 relative`};
 
     & .status-bar {
-        ${tw`w-2 bg-red-500 absolute right-0 z-20 rounded-full m-1 opacity-50 transition-all duration-150`};
-        height: calc(100% - 0.5rem);
+        ${tw`w-1.5 bg-red-500 absolute right-1.5 z-20 rounded-full opacity-60 transition-all duration-200`};
+        top: 0.75rem;
+        bottom: 0.75rem;
+        height: auto;
+        box-shadow: 0 0 14px currentColor;
 
         ${({ $status }) =>
             !$status || $status === 'offline'
-                ? tw`bg-red-500`
+                ? tw`bg-red-500 text-red-500`
                 : $status === 'running'
-                ? tw`bg-green-500`
-                : tw`bg-yellow-500`};
+                ? tw`bg-green-500 text-green-500`
+                : tw`bg-yellow-500 text-yellow-500`};
     }
 
     &:hover .status-bar {
-        ${tw`opacity-75`};
+        ${tw`opacity-100`};
+        transform: scaleY(1.04);
     }
 `;
 

@@ -36,9 +36,15 @@ import { Dialog } from '@/components/elements/dialog';
 type ModalType = 'rename' | 'move' | 'chmod';
 
 const StyledRow = styled.div<{ $danger?: boolean }>`
-    ${tw`p-2 flex items-center rounded`};
-    ${(props) =>
-        props.$danger ? tw`hover:bg-red-100 hover:text-red-700` : tw`hover:bg-neutral-100 hover:text-neutral-700`};
+    ${tw`p-2 flex items-center rounded-lg cursor-pointer text-neutral-200`};
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background 150ms ease, color 150ms ease,
+        box-shadow 150ms ease;
+
+    &:hover {
+        transform: translateX(2px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 18px -12px rgba(0, 0, 0, 0.9);
+        ${(props) => (props.$danger ? tw`bg-red-500/25 text-red-100` : tw`bg-blue-500/25 text-white`)};
+    }
 `;
 
 interface RowProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -142,7 +148,10 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
             <DropdownMenu
                 ref={onClickRef}
                 renderToggle={(onClick) => (
-                    <div css={tw`px-4 py-2 hover:text-white`} onClick={onClick}>
+                    <div
+                        css={tw`px-4 py-2 cursor-pointer transition-colors duration-150 hover:text-white`}
+                        onClick={onClick}
+                    >
                         <FontAwesomeIcon icon={faEllipsisH} />
                         {modal ? (
                             modal === 'chmod' ? (
