@@ -31,7 +31,7 @@ class RegisterController extends AbstractLoginController
             'name_last' => $request->input('last_name'),
             'password' => $request->input('password'),
             'root_admin' => false,
-        ]);
+        ], false);
 
         return $this->sendLoginResponse($user, $request);
     }

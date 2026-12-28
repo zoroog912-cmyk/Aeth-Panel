@@ -12,7 +12,7 @@ import AuthField, { PasswordToggleButton } from '@/components/auth/AuthField';
 import { EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserIcon } from '@/components/auth/AuthIcons';
 import { useStoreState } from 'easy-peasy';
 import { Formik, FormikHelpers } from 'formik';
-import { object, ref, string } from 'yup';
+import { object, ref as yupRef, string } from 'yup';
 import Reaptcha from 'reaptcha';
 import useFlash from '@/plugins/useFlash';
 
@@ -38,20 +38,34 @@ const fieldMap: Record<string, keyof Values> = {
 
 const getFieldErrors = (error: any): Partial<Record<keyof Values, string>> => {
     const errors = error?.response?.data?.errors;
+    const result: Partial<Record<keyof Values, string>> = {};
 
-    if (!Array.isArray(errors)) {
-        return {};
-    }
+    if (Array.isArray(errors)) {
+        errors.forEach((entry: any) => {
+            const sourceField = entry?.meta?.source_field || entry?.source_field;
+            const field = sourceField ? fieldMap[sourceField] : undefined;
 
-    return errors.reduce((result: Partial<Record<keyof Values, string>>, entry: any) => {
-        const field = fieldMap[entry?.meta?.source_field] || fieldMap[entry?.source_field];
-
-        if (field && entry?.detail && !result[field]) {
-            result[field] = String(entry.detail);
-        }
+            if (field && entry?.detail && !result[field]) {
+                result[field] = String(entry.detail);
+            }
+        });
 
         return result;
-    }, {});
+    }
+
+    if (errors && typeof errors === 'object') {
+        Object.keys(errors).forEach((key) => {
+            const field = fieldMap[key];
+            const value = errors[key];
+            const message = Array.isArray(value) ? value[0] : value;
+
+            if (field && message && !result[field]) {
+                result[field] = String(message);
+            }
+        });
+    }
+
+    return result;
 };
 
 const NameGrid = styled.div`
@@ -65,8 +79,8 @@ const NameGrid = styled.div`
 `;
 
 export default () => {
-    const ref = useRef<Reaptcha>(null);
-    const [token, setToken] = useState('');
+    const recaptchaRef = useRef<Reaptcha>(null);
+    const tokenRef = useRef('');
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmation, setShowConfirmation] = useState(false);
 
@@ -77,13 +91,21 @@ export default () => {
         clearFlashes();
     }, []);
 
-    const handleSubmission = (values: Values, { setSubmitting, setErrors }: FormikHelpers<Values>) => {
+    const handleSubmission = (values: Values, { setSubmitting, setErrors, setTouched }: FormikHelpers<Values>) => {
         clearFlashes();
 
-        // If there is no token in the state yet, request the token and then abort this submit request
-        // since it will be re-submitted when the recaptcha data is returned by the component.
-        if (recaptchaEnabled && !token) {
-            ref.current!.execute().catch((error) => {
+        // If there is no token yet, request one and abort this submit attempt. The form is
+        // submitted again once reCAPTCHA hands us a response token.
+        if (recaptchaEnabled && !tokenRef.current) {
+            if (!recaptchaRef.current) {
+                setSubmitting(false);
+                clearAndAddHttpError({
+                    error: new Error('Unable to start reCAPTCHA verification. Refresh and try again.'),
+                });
+                return;
+            }
+
+            recaptchaRef.current.execute().catch((error) => {
                 console.error(error);
 
                 setSubmitting(false);
@@ -93,19 +115,18 @@ export default () => {
             return;
         }
 
-        register({
+        return register({
             username: values.username.toLowerCase(),
             email: values.email.toLowerCase(),
             firstName: values.firstName,
             lastName: values.lastName,
             password: values.password,
             passwordConfirmation: values.passwordConfirmation,
-            recaptchaData: token,
+            recaptchaData: tokenRef.current,
         })
             .then((response) => {
                 if (response.complete) {
-                    // @ts-expect-error this is valid
-                    window.location = response.intended || '/';
+                    window.location.href = response.intended || '/';
                     return;
                 }
 
@@ -114,12 +135,19 @@ export default () => {
             .catch((error) => {
                 console.error(error);
 
-                setToken('');
-                if (ref.current) ref.current.reset();
+                tokenRef.current = '';
+                if (recaptchaRef.current) recaptchaRef.current.reset();
 
                 const fieldErrors = getFieldErrors(error);
-                if (Object.keys(fieldErrors).length > 0) {
+                const fields = Object.keys(fieldErrors) as (keyof Values)[];
+                if (fields.length > 0) {
                     setErrors(fieldErrors);
+                    setTouched(
+                        fields.reduce<Partial<Record<keyof Values, boolean>>>(
+                            (touched, field) => ({ ...touched, [field]: true }),
+                            {}
+                        )
+                    );
                 } else {
                     clearAndAddHttpError({ error });
                 }
@@ -164,8 +192,7 @@ export default () => {
                     .max(191, 'Password must not exceed 191 characters.'),
                 passwordConfirmation: string()
                     .required('Please confirm your password.')
-                    // @ts-expect-error this is valid
-                    .oneOf([ref('password'), null], 'Passwords do not match.'),
+                    .oneOf([yupRef('password'), null], 'Passwords do not match.'),
             })}
         >
             {({ isSubmitting, setSubmitting, submitForm }) => (
@@ -265,16 +292,16 @@ export default () => {
                     </FormStack>
                     {recaptchaEnabled && (
                         <Reaptcha
-                            ref={ref}
+                            ref={recaptchaRef}
                             size={'invisible'}
                             sitekey={siteKey || '_invalid_key'}
                             onVerify={(response) => {
-                                setToken(response);
+                                tokenRef.current = response;
                                 submitForm();
                             }}
                             onExpire={() => {
                                 setSubmitting(false);
-                                setToken('');
+                                tokenRef.current = '';
                             }}
                         />
                     )}
