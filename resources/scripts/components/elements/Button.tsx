@@ -12,78 +12,87 @@ interface Props {
 
 const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
     ${tw`relative inline-block rounded-lg p-2 uppercase tracking-wide text-sm border`};
-    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.18));
-    box-shadow: 0 4px 0 rgba(3, 10, 24, 0.5), 0 14px 24px -14px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    text-shadow: 0 1px 1px rgba(3, 12, 28, 0.4);
+    --aeth-spinner-head: currentColor;
+    --aeth-spinner-track: rgba(127, 135, 150, 0.28);
     transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease,
         border-color 160ms ease, color 160ms ease;
-
-    &:hover:not(:disabled) {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 0 rgba(3, 10, 24, 0.45), 0 20px 30px -14px rgba(37, 99, 235, 0.55),
-            inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    }
+    text-shadow: 0 1px 1px rgba(3, 12, 28, 0.35);
 
     &:active:not(:disabled) {
         transform: translateY(1px);
-        box-shadow: 0 2px 0 rgba(3, 10, 24, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     ${(props) =>
         ((!props.isSecondary && !props.color) || props.color === 'primary') &&
         css<Props>`
-            ${(props) => !props.isSecondary && tw`bg-primary-500 border-primary-600 border text-primary-50`};
+            border-color: rgba(147, 197, 253, 0.45);
+            background-color: #2563eb;
+            background-image: linear-gradient(160deg, #3b82f6 0%, #2563eb 48%, #1d4ed8 100%);
+            color: #f8fbff;
+            box-shadow: 0 4px 0 rgba(30, 58, 138, 0.75), 0 14px 24px -14px rgba(37, 99, 235, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
 
             &:hover:not(:disabled) {
-                ${tw`bg-primary-600 border-primary-700`};
+                transform: translateY(-2px);
+                background-image: linear-gradient(160deg, #60a5fa 0%, #3b82f6 48%, #2563eb 100%);
+                box-shadow: 0 6px 0 rgba(30, 58, 138, 0.7), 0 20px 30px -14px rgba(37, 99, 235, 0.85),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
             }
         `};
 
     ${(props) =>
         props.color === 'grey' &&
         css`
-            ${tw`border-neutral-600 bg-neutral-500 text-neutral-50`};
+            border-color: var(--aeth-btn-text-border);
+            background: var(--aeth-btn-text-bg);
+            color: var(--aeth-btn-text-color);
+            box-shadow: var(--aeth-btn-text-shadow);
 
             &:hover:not(:disabled) {
-                ${tw`bg-neutral-600 border-neutral-700`};
+                transform: translateY(-2px);
+                background: var(--aeth-btn-text-hover-bg);
+                box-shadow: var(--aeth-btn-text-hover-shadow);
+            }
+
+            &:active:not(:disabled) {
+                box-shadow: var(--aeth-btn-text-active-shadow);
             }
         `};
 
     ${(props) =>
         props.color === 'green' &&
         css<Props>`
-            ${tw`border-green-600 bg-green-500 text-green-50`};
+            border-color: rgba(110, 231, 183, 0.45);
+            background-color: #10b981;
+            background-image: linear-gradient(160deg, #34d399 0%, #10b981 50%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 0 rgba(6, 95, 70, 0.75), 0 14px 24px -14px rgba(5, 150, 105, 0.75),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
 
             &:hover:not(:disabled) {
-                ${tw`bg-green-600 border-green-700`};
+                transform: translateY(-2px);
+                background-image: linear-gradient(160deg, #6ee7b7 0%, #34d399 48%, #059669 100%);
+                box-shadow: 0 6px 0 rgba(6, 95, 70, 0.7), 0 20px 30px -14px rgba(5, 150, 105, 0.8),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
             }
-
-            ${(props) =>
-                props.isSecondary &&
-                css`
-                    &:active:not(:disabled) {
-                        ${tw`bg-green-600 border-green-700`};
-                    }
-                `};
         `};
 
     ${(props) =>
         props.color === 'red' &&
         css<Props>`
-            ${tw`border-red-600 bg-red-500 text-red-50`};
+            border-color: rgba(253, 164, 175, 0.45);
+            background-color: #e11d48;
+            background-image: linear-gradient(160deg, #fb7185 0%, #e11d48 50%, #be123c 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 0 rgba(136, 19, 55, 0.75), 0 14px 24px -14px rgba(225, 29, 72, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
 
             &:hover:not(:disabled) {
-                ${tw`bg-red-600 border-red-700`};
+                transform: translateY(-2px);
+                background-image: linear-gradient(160deg, #fda4af 0%, #fb7185 48%, #e11d48 100%);
+                box-shadow: 0 6px 0 rgba(136, 19, 55, 0.7), 0 20px 30px -14px rgba(225, 29, 72, 0.85),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
             }
-
-            ${(props) =>
-                props.isSecondary &&
-                css`
-                    &:active:not(:disabled) {
-                        ${tw`bg-red-600 border-red-700`};
-                    }
-                `};
         `};
 
     ${(props) => props.size === 'xsmall' && tw`px-2 py-1 text-xs`};
@@ -94,23 +103,92 @@ const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
     ${(props) =>
         props.isSecondary &&
         css<Props>`
-            ${tw`border-neutral-600 bg-transparent text-neutral-200`};
+            border-color: var(--aeth-field-border);
+            background: transparent;
+            color: var(--aeth-text);
             background-image: none;
             box-shadow: none;
             text-shadow: none;
 
             &:hover:not(:disabled) {
-                ${tw`border-neutral-500 text-neutral-100`};
-                box-shadow: 0 10px 22px -14px rgba(37, 99, 235, 0.65);
-                ${(props) => props.color === 'red' && tw`bg-red-500 border-red-600 text-red-50`};
-                ${(props) => props.color === 'primary' && tw`bg-primary-500 border-primary-600 text-primary-50`};
-                ${(props) => props.color === 'green' && tw`bg-green-500 border-green-600 text-green-50`};
+                transform: translateY(-2px);
+                border-color: var(--aeth-field-border-hover);
+                background: var(--aeth-hover-bg);
+                color: var(--aeth-text-strong);
+                box-shadow: 0 10px 22px -14px var(--aeth-glow);
             }
+
+            ${(props) =>
+                props.color === 'grey' &&
+                css`
+                    border-color: var(--aeth-btn-secondary-border);
+                    background: var(--aeth-btn-secondary-bg);
+                    color: var(--aeth-btn-secondary-text);
+                    box-shadow: var(--aeth-btn-secondary-shadow);
+
+                    &:hover:not(:disabled) {
+                        border-color: var(--aeth-btn-secondary-hover-border);
+                        background: var(--aeth-btn-secondary-hover-bg);
+                        color: var(--aeth-btn-secondary-hover-color);
+                        box-shadow: var(--aeth-btn-secondary-hover-shadow);
+                    }
+                `};
+
+            ${(props) =>
+                props.color === 'primary' &&
+                css`
+                    border-color: var(--aeth-btn-primary-secondary-border);
+                    background: var(--aeth-btn-primary-secondary-bg);
+                    color: var(--aeth-btn-primary-secondary-text);
+                    box-shadow: var(--aeth-btn-primary-secondary-shadow);
+
+                    &:hover:not(:disabled) {
+                        border-color: rgba(147, 197, 253, 0.55);
+                        background: linear-gradient(160deg, #3b82f6 0%, #2563eb 100%);
+                        color: #ffffff;
+                        box-shadow: 0 6px 0 rgba(30, 58, 138, 0.7), 0 20px 30px -14px rgba(37, 99, 235, 0.85),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.28);
+                    }
+                `};
+
+            ${(props) =>
+                props.color === 'red' &&
+                css`
+                    border-color: var(--aeth-btn-danger-secondary-border);
+                    background: var(--aeth-btn-danger-secondary-bg);
+                    color: var(--aeth-btn-danger-secondary-text);
+                    box-shadow: var(--aeth-btn-danger-secondary-shadow);
+
+                    &:hover:not(:disabled) {
+                        border-color: rgba(253, 164, 175, 0.55);
+                        background: linear-gradient(160deg, #f43f5e 0%, #e11d48 100%);
+                        color: #ffffff;
+                        box-shadow: 0 6px 0 rgba(136, 19, 55, 0.7), 0 20px 30px -14px rgba(225, 29, 72, 0.85),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.28);
+                    }
+                `};
+
+            ${(props) =>
+                props.color === 'green' &&
+                css`
+                    border-color: rgba(16, 185, 129, 0.38);
+                    background: rgba(16, 185, 129, 0.08);
+                    color: #047857;
+
+                    &:hover:not(:disabled) {
+                        border-color: rgba(110, 231, 183, 0.55);
+                        background: linear-gradient(160deg, #10b981 0%, #059669 100%);
+                        color: #ffffff;
+                        box-shadow: 0 6px 0 rgba(6, 95, 70, 0.7), 0 20px 30px -14px rgba(5, 150, 105, 0.85),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.28);
+                    }
+                `};
         `};
 
     &:disabled {
         opacity: 0.55;
         cursor: default;
+        transform: none;
     }
 `;
 

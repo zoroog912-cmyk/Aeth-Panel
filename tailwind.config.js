@@ -1,16 +1,16 @@
 const colors = require('tailwindcss/colors');
 
 const gray = {
-    50: '#f4f8ff',
-    100: '#e6effc',
-    200: '#c9dbf2',
-    300: '#a1bcdd',
-    400: '#7896bc',
-    500: '#58779e',
-    600: '#3e5f86',
-    700: '#294566',
-    800: '#152b48',
-    900: '#081930',
+    50: 'rgb(var(--aeth-neutral-50) / <alpha-value>)',
+    100: 'rgb(var(--aeth-neutral-100) / <alpha-value>)',
+    200: 'rgb(var(--aeth-neutral-200) / <alpha-value>)',
+    300: 'rgb(var(--aeth-neutral-300) / <alpha-value>)',
+    400: 'rgb(var(--aeth-neutral-400) / <alpha-value>)',
+    500: 'rgb(var(--aeth-neutral-500) / <alpha-value>)',
+    600: 'rgb(var(--aeth-neutral-600) / <alpha-value>)',
+    700: 'rgb(var(--aeth-neutral-700) / <alpha-value>)',
+    800: 'rgb(var(--aeth-neutral-800) / <alpha-value>)',
+    900: 'rgb(var(--aeth-neutral-900) / <alpha-value>)',
 };
 
 const primary = {

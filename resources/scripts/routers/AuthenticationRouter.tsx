@@ -7,6 +7,7 @@ import ResetPasswordContainer from '@/components/auth/ResetPasswordContainer';
 import LoginCheckpointContainer from '@/components/auth/LoginCheckpointContainer';
 import { NotFound } from '@/components/elements/ScreenBlock';
 import { useHistory, useLocation } from 'react-router';
+import ThemeToggle from '@/components/elements/ThemeToggle';
 
 export default () => {
     const history = useHistory();
@@ -14,18 +15,21 @@ export default () => {
     const { path } = useRouteMatch();
 
     return (
-        <Switch location={location}>
-            <Route path={`${path}/login`} component={LoginContainer} exact />
-            <Route path={`${path}/register`} component={RegisterContainer} exact />
-            <Route path={`${path}/login/checkpoint`} component={LoginCheckpointContainer} />
-            <Route path={`${path}/password`} component={ForgotPasswordContainer} exact />
-            <Route path={`${path}/password/reset/:token`} component={ResetPasswordContainer} />
-            <Route path={`${path}/checkpoint`} />
-            <Route path={'*'}>
-                <div className={'px-4 py-16'}>
-                    <NotFound onBack={() => history.push('/auth/login')} />
-                </div>
-            </Route>
-        </Switch>
+        <>
+            <ThemeToggle floating />
+            <Switch location={location}>
+                <Route path={`${path}/login`} component={LoginContainer} exact />
+                <Route path={`${path}/register`} component={RegisterContainer} exact />
+                <Route path={`${path}/login/checkpoint`} component={LoginCheckpointContainer} />
+                <Route path={`${path}/password`} component={ForgotPasswordContainer} exact />
+                <Route path={`${path}/password/reset/:token`} component={ResetPasswordContainer} />
+                <Route path={`${path}/checkpoint`} />
+                <Route path={'*'}>
+                    <div className={'px-4 py-16'}>
+                        <NotFound onBack={() => history.push('/auth/login')} />
+                    </div>
+                </Route>
+            </Switch>
+        </>
     );
 };

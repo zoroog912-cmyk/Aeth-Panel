@@ -19,8 +19,8 @@ export const CloudGlyphIcon = (props: IconProps) => (
         <path
             d={'M8.1 13.6a2.75 2.75 0 0 1 2.65-3.45 4.2 4.2 0 0 1 7.55 1.45'}
             fill={'none'}
-            stroke={'#ffffff'}
-            strokeOpacity={0.6}
+            stroke={'currentColor'}
+            strokeOpacity={0.45}
             strokeWidth={1.25}
             strokeLinecap={'round'}
         />

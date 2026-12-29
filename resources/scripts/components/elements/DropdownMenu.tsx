@@ -1,5 +1,5 @@
 import React, { createRef } from 'react';
-import styled from 'styled-components/macro';
+import styled, { css } from 'styled-components/macro';
 import tw from 'twin.macro';
 import Fade from '@/components/elements/Fade';
 
@@ -15,23 +15,31 @@ export const DropdownButtonRow = styled.button<{ danger?: boolean }>`
 
     &:hover {
         transform: translateX(2px);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 18px -12px rgba(0, 0, 0, 0.9);
-        ${(props) => (props.danger ? tw`text-red-100 bg-red-500/25` : tw`text-white bg-blue-500/25`)};
+        box-shadow: var(--aeth-card-shadow);
+        ${(props) =>
+            props.danger
+                ? css`
+                      color: var(--aeth-tone-offline-text);
+                      background: var(--aeth-tone-offline-bg);
+                  `
+                : css`
+                      color: var(--aeth-active-color);
+                      background: var(--aeth-active-bg);
+                  `};
     }
 
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+        box-shadow: 0 0 0 3px var(--aeth-focus-ring);
     }
 `;
 
 const Menu = styled.div`
     ${tw`absolute p-2 rounded-xl z-50`};
-    border: 1px solid rgba(126, 176, 255, 0.2);
-    background: linear-gradient(160deg, rgba(18, 46, 88, 0.98) 0%, rgba(7, 23, 49, 0.99) 100%);
-    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.95), 0 18px 40px -24px rgba(37, 99, 235, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.09);
-    color: #cfe3ff;
+    border: 1px solid var(--aeth-card-border);
+    background: var(--aeth-menu-bg);
+    box-shadow: var(--aeth-modal-shadow);
+    color: var(--aeth-text);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 `;

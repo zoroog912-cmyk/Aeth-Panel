@@ -31,17 +31,25 @@ const getBackground = (type?: FlashMessageType) => {
             return css`
                 background: linear-gradient(160deg, #fbbf24 0%, #d97706 100%);
                 box-shadow: 0 6px 14px -8px rgba(217, 119, 6, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+                color: #2b1602;
             `;
         default:
-            return css``;
+            return css`
+                background: var(--aeth-tone-neutral-bg);
+                color: var(--aeth-tone-neutral-text);
+                box-shadow: none;
+            `;
     }
 };
 
 const Container = styled.div<{ $type?: FlashMessageType }>`
-    ${tw`relative p-3 px-4 border items-center leading-normal rounded-xl flex w-full text-sm text-white overflow-hidden`};
+    ${tw`relative p-3 px-4 border items-center leading-normal rounded-xl flex w-full text-sm overflow-hidden`};
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    color: var(--aeth-text-strong);
+    background: var(--aeth-modal-bg);
+    border-color: var(--aeth-modal-border);
+    box-shadow: var(--aeth-card-shadow);
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
 
     &::before {
@@ -50,42 +58,64 @@ const Container = styled.div<{ $type?: FlashMessageType }>`
         inset: 1px 1px auto 1px;
         height: 44%;
         border-radius: inherit;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent);
+        opacity: 0.55;
         pointer-events: none;
     }
 
     &:hover {
         transform: translateY(-1px);
-        box-shadow: 0 22px 42px -22px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        box-shadow: var(--aeth-card-shadow-hover);
     }
 
     ${(props) => {
         switch (props.$type) {
             case 'error':
                 return css`
-                    background: linear-gradient(150deg, rgba(225, 29, 72, 0.8) 0%, rgba(136, 19, 55, 0.72) 100%);
-                    border-color: rgba(253, 164, 175, 0.45);
+                    color: #ffffff;
+                    background: linear-gradient(150deg, rgba(244, 63, 94, 0.96) 0%, rgba(190, 18, 60, 0.96) 100%);
+                    border-color: rgba(253, 164, 175, 0.6);
+                    box-shadow: 0 18px 36px -22px rgba(190, 18, 60, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+                    &:hover {
+                        box-shadow: 0 22px 42px -22px rgba(190, 18, 60, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+                    }
                 `;
             case 'info':
                 return css`
-                    background: linear-gradient(150deg, rgba(37, 99, 235, 0.82) 0%, rgba(30, 58, 138, 0.72) 100%);
-                    border-color: rgba(147, 197, 253, 0.45);
+                    color: #ffffff;
+                    background: linear-gradient(150deg, rgba(59, 130, 246, 0.96) 0%, rgba(29, 78, 216, 0.96) 100%);
+                    border-color: rgba(147, 197, 253, 0.55);
+                    box-shadow: 0 18px 36px -22px rgba(37, 99, 235, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+                    &:hover {
+                        box-shadow: 0 22px 42px -22px rgba(37, 99, 235, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+                    }
                 `;
             case 'success':
                 return css`
-                    background: linear-gradient(150deg, rgba(5, 150, 105, 0.8) 0%, rgba(6, 78, 59, 0.72) 100%);
-                    border-color: rgba(110, 231, 183, 0.42);
+                    color: #ffffff;
+                    background: linear-gradient(150deg, rgba(16, 185, 129, 0.96) 0%, rgba(5, 150, 105, 0.96) 100%);
+                    border-color: rgba(110, 231, 183, 0.5);
+                    box-shadow: 0 18px 36px -22px rgba(5, 150, 105, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+                    &:hover {
+                        box-shadow: 0 22px 42px -22px rgba(5, 150, 105, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+                    }
                 `;
             case 'warning':
                 return css`
-                    background: linear-gradient(150deg, rgba(217, 119, 6, 0.82) 0%, rgba(120, 53, 15, 0.72) 100%);
-                    border-color: rgba(252, 211, 77, 0.42);
+                    color: #2b1602;
+                    background: linear-gradient(150deg, rgba(251, 191, 36, 0.98) 0%, rgba(217, 119, 6, 0.98) 100%);
+                    border-color: rgba(252, 211, 77, 0.55);
+                    box-shadow: 0 18px 36px -22px rgba(217, 119, 6, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+
+                    &:hover {
+                        box-shadow: 0 22px 42px -22px rgba(217, 119, 6, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+                    }
                 `;
             default:
-                return css`
-                    background: linear-gradient(150deg, rgba(37, 99, 235, 0.7) 0%, rgba(8, 26, 54, 0.78) 100%);
-                    border-color: rgba(126, 176, 255, 0.24);
-                `;
+                return null;
         }
     }}
 `;

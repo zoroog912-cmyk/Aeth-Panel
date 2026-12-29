@@ -8,7 +8,7 @@ import { bytesToString, ip, mbToBytes } from '@/lib/formatters';
 import tw from 'twin.macro';
 import GreyRowBox from '@/components/elements/GreyRowBox';
 import Spinner from '@/components/elements/Spinner';
-import styled from 'styled-components/macro';
+import styled, { css } from 'styled-components/macro';
 import isEqual from 'react-fast-compare';
 
 // Determines if the current value is in an alarm threshold so we can show it in red rather
@@ -17,14 +17,36 @@ const isAlarmState = (current: number, limit: number): boolean => limit > 0 && c
 
 const Icon = memo(
     styled(FontAwesomeIcon)<{ $alarm: boolean }>`
-        ${(props) => (props.$alarm ? tw`text-red-400` : tw`text-blue-300/70`)};
+        ${(props) =>
+            props.$alarm
+                ? css`
+                      color: var(--aeth-tone-offline-text);
+                  `
+                : css`
+                      color: var(--aeth-link);
+                      opacity: 0.85;
+                  `};
     `,
     isEqual
 );
 
 const IconDescription = styled.p<{ $alarm: boolean }>`
     ${tw`text-sm ml-2`};
-    ${(props) => (props.$alarm ? tw`text-white` : tw`text-neutral-300`)};
+    ${(props) =>
+        props.$alarm
+            ? css`
+                  color: var(--aeth-tone-offline-text);
+              `
+            : tw`text-neutral-300`};
+`;
+
+const StatusBadge = styled.span<{ $tone: 'offline' | 'pending' | 'neutral' }>`
+    ${tw`rounded px-2 py-1 text-xs border`};
+    ${(props) => css`
+        background: var(--aeth-tone-${props.$tone}-bg);
+        color: var(--aeth-tone-${props.$tone}-text);
+        border-color: var(--aeth-tone-${props.$tone}-border);
+    `};
 `;
 
 const StatusIndicatorBox = styled(GreyRowBox)<{ $status: ServerPowerState | undefined }>`
@@ -123,19 +145,17 @@ export default ({ server, className }: { server: Server; className?: string }) =
                 {!stats || isSuspended || server.isNodeUnderMaintenance ? (
                     isSuspended ? (
                         <div css={tw`flex-1 text-center`}>
-                            <span css={tw`bg-red-500 rounded px-2 py-1 text-red-100 text-xs`}>
+                            <StatusBadge $tone={'offline'}>
                                 {server.status === 'suspended' ? 'Suspended' : 'Connection Error'}
-                            </span>
+                            </StatusBadge>
                         </div>
                     ) : server.isNodeUnderMaintenance ? (
                         <div css={tw`flex-1 text-center`}>
-                            <span css={tw`bg-yellow-500 rounded px-2 py-1 text-yellow-100 text-xs`}>
-                                Under Maintenance
-                            </span>
+                            <StatusBadge $tone={'pending'}>Under Maintenance</StatusBadge>
                         </div>
                     ) : server.isTransferring || server.status ? (
                         <div css={tw`flex-1 text-center`}>
-                            <span css={tw`bg-neutral-500 rounded px-2 py-1 text-neutral-100 text-xs`}>
+                            <StatusBadge $tone={'neutral'}>
                                 {server.isTransferring
                                     ? 'Transferring'
                                     : server.status === 'installing'
@@ -143,7 +163,7 @@ export default ({ server, className }: { server: Server; className?: string }) =
                                     : server.status === 'restoring_backup'
                                     ? 'Restoring Backup'
                                     : 'Unavailable'}
-                            </span>
+                            </StatusBadge>
                         </div>
                     ) : (
                         <Spinner size={'small'} />

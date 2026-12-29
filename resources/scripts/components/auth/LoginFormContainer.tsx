@@ -56,8 +56,8 @@ const Page = styled.main`
     min-height: 100dvh;
     overflow-x: hidden;
     padding: 36px 24px;
-    background: #061326;
-    color: #f4f8ff;
+    background: var(--aeth-auth-page-bg);
+    color: var(--aeth-auth-text);
 
     @media (max-width: 639px) {
         padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
@@ -68,9 +68,7 @@ const Backdrop = styled.div`
     position: absolute;
     inset: 0;
     z-index: -3;
-    background: radial-gradient(900px 620px at 50% -10%, rgba(37, 99, 235, 0.34), transparent 62%),
-        radial-gradient(820px 640px at 94% 100%, rgba(14, 165, 233, 0.2), transparent 66%),
-        linear-gradient(155deg, #050f20 0%, #071a36 48%, #051327 100%);
+    background: var(--aeth-auth-backdrop);
 `;
 
 const GridOverlay = styled.div`
@@ -78,8 +76,8 @@ const GridOverlay = styled.div`
     inset: 0;
     z-index: -2;
     pointer-events: none;
-    background-image: linear-gradient(rgba(137, 184, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(137, 184, 255, 0.055) 1px, transparent 1px);
+    background-image: linear-gradient(var(--aeth-auth-grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--aeth-auth-grid-line) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 22%, transparent 86%);
     -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 22%, transparent 86%);
@@ -95,8 +93,8 @@ const OrbOne = styled.div`
     border-radius: 9999px;
     background: radial-gradient(
         circle at 30% 30%,
-        rgba(96, 165, 250, 0.42),
-        rgba(37, 99, 235, 0.08) 60%,
+        var(--aeth-orb-blue),
+        var(--aeth-orb-blue-soft) 60%,
         transparent 72%
     );
     filter: blur(72px);
@@ -124,12 +122,7 @@ const OrbTwo = styled.div`
     width: 480px;
     height: 480px;
     border-radius: 9999px;
-    background: radial-gradient(
-        circle at 60% 40%,
-        rgba(14, 165, 233, 0.28),
-        rgba(29, 78, 216, 0.06) 62%,
-        transparent 74%
-    );
+    background: radial-gradient(circle at 60% 40%, var(--aeth-orb-cyan), var(--aeth-orb-navy) 62%, transparent 74%);
     filter: blur(84px);
     opacity: 0.48;
     animation: ${drift} 20s 1s ease-in-out infinite alternate-reverse;
@@ -181,13 +174,19 @@ const LogoMark = styled.div`
     width: 46px;
     height: 46px;
     border-radius: 13px;
-    background: linear-gradient(145deg, #ffffff 0%, #dbeafe 100%);
-    color: #2563eb;
-    box-shadow: 0 14px 34px -14px rgba(96, 165, 250, 0.9), inset 0 1px 0 #ffffff;
+    background: var(--aeth-logo-bg);
+    color: var(--aeth-logo-color);
+    box-shadow: var(--aeth-logo-shadow);
+    transition: box-shadow 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 
     svg {
         width: 27px;
         height: 27px;
+    }
+
+    &:hover {
+        transform: translateY(-2px) rotate(-4deg);
+        box-shadow: var(--aeth-logo-shadow-hover);
     }
 
     @media (max-width: 639px) {
@@ -213,7 +212,7 @@ const BrandName = styled.div`
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
-    color: #ffffff;
+    color: var(--aeth-auth-brand-name);
 `;
 
 const BrandTagline = styled.div`
@@ -222,7 +221,7 @@ const BrandTagline = styled.div`
     line-height: 1.2;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(168, 203, 255, 0.72);
+    color: var(--aeth-auth-brand-tagline);
 `;
 
 const Card = styled.div`
@@ -231,10 +230,9 @@ const Card = styled.div`
     width: 100%;
     padding: 36px 34px 32px;
     border-radius: 26px;
-    border: 1px solid rgba(132, 181, 255, 0.18);
-    background: linear-gradient(165deg, rgba(13, 39, 78, 0.82) 0%, rgba(6, 22, 47, 0.9) 100%);
-    box-shadow: 0 40px 90px -36px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(3, 10, 24, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--aeth-auth-card-border);
+    background: var(--aeth-auth-card-bg);
+    box-shadow: var(--aeth-auth-card-shadow);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
 
@@ -245,7 +243,7 @@ const Card = styled.div`
         left: 12%;
         right: 12%;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.6), transparent);
+        background: linear-gradient(90deg, transparent, var(--aeth-auth-card-shine), transparent);
     }
 
     &::after {
@@ -256,7 +254,7 @@ const Card = styled.div`
         width: 220px;
         height: 220px;
         border-radius: 9999px;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.24), transparent 68%);
+        background: radial-gradient(circle, var(--aeth-auth-card-orb), transparent 68%);
         pointer-events: none;
     }
 
@@ -285,15 +283,15 @@ const CardEyebrow = styled.div`
     font-weight: 600;
     letter-spacing: 0.17em;
     text-transform: uppercase;
-    color: rgba(147, 197, 253, 0.9);
+    color: var(--aeth-auth-eyebrow);
 `;
 
 const CardEyebrowDot = styled.span`
     width: 5px;
     height: 5px;
     border-radius: 999px;
-    background: #60a5fa;
-    box-shadow: 0 0 10px rgba(96, 165, 250, 0.9);
+    background: var(--aeth-tone-neutral-dot);
+    box-shadow: 0 0 10px var(--aeth-tone-neutral-border);
 `;
 
 const Title = styled.h2`
@@ -302,7 +300,7 @@ const Title = styled.h2`
     font-weight: 600;
     line-height: 1.15;
     letter-spacing: -0.025em;
-    color: #ffffff;
+    color: var(--aeth-auth-title);
 
     @media (max-width: 639px) {
         font-size: 26px;
@@ -313,7 +311,7 @@ const Subtitle = styled.p`
     margin: 10px 0 0;
     font-size: 14px;
     line-height: 1.65;
-    color: rgba(180, 205, 240, 0.76);
+    color: var(--aeth-auth-subtitle);
 `;
 
 const FlashArea = styled.div`
@@ -341,7 +339,7 @@ const Footer = styled.footer`
     padding: 0 8px;
     font-size: 11px;
     text-align: center;
-    color: rgba(146, 176, 216, 0.6);
+    color: var(--aeth-auth-footer);
 `;
 
 const FooterSecurity = styled.span`
@@ -353,7 +351,7 @@ const FooterSecurity = styled.span`
     svg {
         width: 13px;
         height: 13px;
-        color: rgba(134, 239, 172, 0.75);
+        color: var(--aeth-tone-online-dot);
     }
 `;
 
@@ -373,7 +371,7 @@ export const AuthPrompt = styled.div`
     justify-content: center;
     flex-wrap: wrap;
     gap: 4px 8px;
-    color: rgba(180, 205, 240, 0.72);
+    color: var(--aeth-auth-muted);
     font-size: 12px;
     line-height: 1.4;
 `;
@@ -385,7 +383,7 @@ export const AuthFootLinks = styled.div`
     gap: 10px;
     margin-top: 22px;
     padding-top: 18px;
-    border-top: 1px solid rgba(126, 176, 255, 0.1);
+    border-top: 1px solid var(--aeth-auth-divider);
     text-align: center;
 `;
 
@@ -397,7 +395,7 @@ export const AuthLink = styled(Link)`
     min-height: 32px;
     padding: 4px 6px;
     margin: -4px -6px;
-    color: #9ecbff;
+    color: var(--aeth-auth-link);
     font-size: 12px;
     font-weight: 600;
     line-height: 1.2;
@@ -406,13 +404,13 @@ export const AuthLink = styled(Link)`
     transition: color 150ms ease, opacity 150ms ease;
 
     &:hover {
-        color: #ffffff;
+        color: var(--aeth-auth-link-hover);
     }
 
     &:focus-visible {
         outline: none;
         border-radius: 6px;
-        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.28);
+        box-shadow: 0 0 0 3px var(--aeth-focus-ring);
     }
 `;
 
@@ -426,7 +424,7 @@ export const AuthTextButton = styled.button`
     padding: 4px 6px;
     border: 0;
     background: transparent;
-    color: #9ecbff;
+    color: var(--aeth-auth-link);
     font-family: inherit;
     font-size: 12px;
     font-weight: 600;
@@ -436,13 +434,13 @@ export const AuthTextButton = styled.button`
     transition: color 150ms ease;
 
     &:hover {
-        color: #ffffff;
+        color: var(--aeth-auth-link-hover);
     }
 
     &:focus-visible {
         outline: none;
         border-radius: 6px;
-        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.28);
+        box-shadow: 0 0 0 3px var(--aeth-focus-ring);
     }
 `;
 
@@ -478,7 +476,7 @@ const SubmitButton = styled.button`
 
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.32), 0 16px 32px -16px rgba(37, 99, 235, 0.85);
+        box-shadow: 0 0 0 4px var(--aeth-focus-ring), 0 16px 32px -16px rgba(37, 99, 235, 0.85);
     }
 
     &:disabled {

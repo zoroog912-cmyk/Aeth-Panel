@@ -35,10 +35,9 @@ const spin = keyframes`
 const ErrorCard = styled.div`
     position: relative;
     ${tw`w-full sm:w-3/4 md:w-1/2 p-12 md:p-20 rounded-2xl text-center relative`};
-    border: 1px solid rgba(126, 176, 255, 0.16);
-    background: linear-gradient(158deg, rgba(20, 50, 94, 0.78) 0%, rgba(8, 26, 54, 0.9) 100%);
-    box-shadow: 0 34px 68px -32px rgba(0, 0, 0, 0.95), 0 20px 44px -26px rgba(37, 99, 235, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--aeth-card-border);
+    background: var(--aeth-card-bg);
+    box-shadow: var(--aeth-card-shadow);
     transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
 
     &::before {
@@ -48,14 +47,13 @@ const ErrorCard = styled.div`
         left: 12%;
         right: 12%;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.6), transparent);
+        background: linear-gradient(90deg, transparent, var(--aeth-card-shine), transparent);
     }
 
     &:hover {
         transform: translateY(-4px);
-        border-color: rgba(147, 197, 253, 0.36);
-        box-shadow: 0 42px 76px -32px rgba(0, 0, 0, 0.96), 0 26px 54px -26px rgba(37, 99, 235, 0.58),
-            inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        border-color: var(--aeth-card-border-hover);
+        box-shadow: var(--aeth-card-shadow-hover);
     }
 `;
 

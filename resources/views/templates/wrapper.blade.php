@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="{{ Auth::check() && Auth::user()->theme === 'dark' ? 'dark' : 'light' }}">
     <head>
         @php
             $appName = config('app.name');
@@ -11,6 +11,7 @@
             $siteDescription = 'Deploy, monitor, and manage game servers from one clean, fast control panel. Live console, backups, databases, and real-time status.';
             $siteUrl = rtrim(config('app.url') ?: url('/'), '/');
             $siteImage = $siteUrl . '/og-aethcloud.png';
+            $userTheme = Auth::check() && Auth::user()->theme === 'dark' ? 'dark' : 'light';
         @endphp
         <title>{{ $appName }}</title>
 
@@ -44,8 +45,34 @@
             <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#bc6e3c">
             <link rel="shortcut icon" href="/favicons/favicon.ico">
             <meta name="msapplication-config" content="/favicons/browserconfig.xml">
-            <meta name="theme-color" content="#050c18">
+            <meta name="theme-color" content="{{ $userTheme === 'dark' ? '#050c18' : '#f4f8ff' }}">
         @show
+
+        <link rel="stylesheet" href="/css/aeth-theme.css">
+
+        <script>
+            (function () {
+                var serverTheme = @json(Auth::check() ? $userTheme : null);
+                var theme = serverTheme;
+                if (theme !== 'light' && theme !== 'dark') {
+                    try {
+                        var stored = localStorage.getItem('aeth-theme');
+                        theme = stored === 'dark' || stored === 'light' ? stored : 'light';
+                    } catch (e) {
+                        theme = 'light';
+                    }
+                }
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.style.colorScheme = theme;
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) {
+                    meta.setAttribute('content', theme === 'dark' ? '#050c18' : '#f4f8ff');
+                }
+                try {
+                    localStorage.setItem('aeth-theme', theme);
+                } catch (e) {}
+            })();
+        </script>
 
         @section('user-data')
             @if(!is_null(Auth::user()))

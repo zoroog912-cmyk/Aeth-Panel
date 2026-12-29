@@ -1,55 +1,71 @@
 import React from 'react';
 import tw from 'twin.macro';
+import styled from 'styled-components/macro';
+
+const Column = styled.div`
+    ${tw`md:w-1/2 h-full`};
+    border: 1px solid var(--aeth-card-border);
+    background: var(--aeth-card-bg);
+    box-shadow: var(--aeth-card-shadow);
+`;
+
+const Row = styled.div<{ $odd?: boolean }>`
+    ${tw`flex py-4 px-6`};
+    ${(props) =>
+        props.$odd &&
+        `
+        background: var(--aeth-bg-soft);
+    `};
+`;
+
+const Heading = styled.h2`
+    ${tw`py-4 px-6 font-bold`};
+    border-bottom: 1px solid var(--aeth-card-border);
+    background: var(--aeth-card-header-bg);
+    color: var(--aeth-text-heading);
+    text-shadow: var(--aeth-heading-shadow);
+`;
+
+const examples: Array<[string, string]> = [
+    ['*/5 * * * *', 'every 5 minutes'],
+    ['0 */1 * * *', 'every hour'],
+    ['0 8-12 * * *', 'hour range'],
+    ['0 0 * * *', 'once a day'],
+    ['0 0 * * MON', 'every Monday'],
+];
+
+const specialCharacters: Array<[string, string]> = [
+    ['*', 'any value'],
+    [',', 'value list separator'],
+    ['-', 'range values'],
+    ['/', 'step values'],
+];
 
 export default () => {
     return (
         <>
-            <div css={tw`md:w-1/2 h-full bg-neutral-600`}>
+            <Column>
                 <div css={tw`flex flex-col`}>
-                    <h2 css={tw`py-4 px-6 font-bold`}>Examples</h2>
-                    <div css={tw`flex py-4 px-6 bg-neutral-500`}>
-                        <div css={tw`w-1/2`}>*/5 * * * *</div>
-                        <div css={tw`w-1/2`}>every 5 minutes</div>
-                    </div>
-                    <div css={tw`flex py-4 px-6`}>
-                        <div css={tw`w-1/2`}>0 */1 * * *</div>
-                        <div css={tw`w-1/2`}>every hour</div>
-                    </div>
-                    <div css={tw`flex py-4 px-6 bg-neutral-500`}>
-                        <div css={tw`w-1/2`}>0 8-12 * * *</div>
-                        <div css={tw`w-1/2`}>hour range</div>
-                    </div>
-                    <div css={tw`flex py-4 px-6`}>
-                        <div css={tw`w-1/2`}>0 0 * * *</div>
-                        <div css={tw`w-1/2`}>once a day</div>
-                    </div>
-                    <div css={tw`flex py-4 px-6 bg-neutral-500`}>
-                        <div css={tw`w-1/2`}>0 0 * * MON</div>
-                        <div css={tw`w-1/2`}>every Monday</div>
-                    </div>
+                    <Heading>Examples</Heading>
+                    {examples.map(([expression, description], index) => (
+                        <Row key={expression} $odd={index % 2 === 0}>
+                            <div css={tw`w-1/2 font-mono`}>{expression}</div>
+                            <div css={tw`w-1/2`}>{description}</div>
+                        </Row>
+                    ))}
                 </div>
-            </div>
-            <div css={tw`md:w-1/2 h-full bg-neutral-600`}>
-                <h2 css={tw`py-4 px-6 font-bold`}>Special Characters</h2>
+            </Column>
+            <Column>
                 <div css={tw`flex flex-col`}>
-                    <div css={tw`flex py-4 px-6 bg-neutral-500`}>
-                        <div css={tw`w-1/2`}>*</div>
-                        <div css={tw`w-1/2`}>any value</div>
-                    </div>
-                    <div css={tw`flex py-4 px-6`}>
-                        <div css={tw`w-1/2`}>,</div>
-                        <div css={tw`w-1/2`}>value list separator</div>
-                    </div>
-                    <div css={tw`flex py-4 px-6 bg-neutral-500`}>
-                        <div css={tw`w-1/2`}>-</div>
-                        <div css={tw`w-1/2`}>range values</div>
-                    </div>
-                    <div css={tw`flex py-4 px-6`}>
-                        <div css={tw`w-1/2`}>/</div>
-                        <div css={tw`w-1/2`}>step values</div>
-                    </div>
+                    <Heading>Special Characters</Heading>
+                    {specialCharacters.map(([character, description], index) => (
+                        <Row key={character} $odd={index % 2 === 0}>
+                            <div css={tw`w-1/2 font-mono`}>{character}</div>
+                            <div css={tw`w-1/2`}>{description}</div>
+                        </Row>
+                    ))}
                 </div>
-            </div>
+            </Column>
         </>
     );
 };

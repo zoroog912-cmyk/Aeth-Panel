@@ -7,15 +7,19 @@ export interface Props {
 }
 
 const light = css<Props>`
-    ${tw`bg-white border-neutral-200 text-neutral-800`};
+    background-color: var(--aeth-field-bg);
     background-image: none;
+    border-color: var(--aeth-field-border);
+    color: var(--aeth-field-text);
     box-shadow: none;
+
     &:focus {
-        ${tw`border-primary-400`}
+        border-color: var(--aeth-field-focus-border);
     }
 
     &:disabled {
-        ${tw`bg-neutral-100 border-neutral-200`};
+        background-color: var(--aeth-bg-soft);
+        border-color: var(--aeth-field-border);
     }
 `;
 
@@ -23,16 +27,16 @@ const checkboxStyle = css<Props>`
     ${tw`cursor-pointer appearance-none inline-block align-middle select-none flex-shrink-0 w-4 h-4 rounded`};
     color-adjust: exact;
     background-origin: border-box;
-    border: 1px solid rgba(126, 176, 255, 0.36);
-    background-color: rgba(7, 23, 49, 0.85);
-    background-image: linear-gradient(160deg, rgba(37, 99, 235, 0.32), rgba(6, 20, 44, 0.9));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 4px rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--aeth-checkbox-border);
+    background-color: var(--aeth-field-bg);
+    background-image: var(--aeth-checkbox-bg);
+    box-shadow: var(--aeth-checkbox-shadow);
     transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease, background 120ms ease;
 
     &:hover:not(:disabled) {
-        border-color: rgba(147, 197, 253, 0.6);
+        border-color: var(--aeth-field-border-hover);
         transform: translateY(-1px);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 12px -6px rgba(37, 99, 235, 0.55);
+        box-shadow: 0 6px 12px -6px var(--aeth-glow);
     }
 
     &:checked {
@@ -40,13 +44,13 @@ const checkboxStyle = css<Props>`
         background-color: #2563eb;
         background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M5.707 7.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4a1 1 0 0 0-1.414-1.414L7 8.586 5.707 7.293z'/%3e%3c/svg%3e");
         background-size: 100% 100%;
-        box-shadow: 0 0 12px rgba(59, 130, 246, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        box-shadow: 0 0 12px var(--aeth-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     &:focus {
         outline: none;
-        border-color: rgba(147, 197, 253, 0.8);
-        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.28);
+        border-color: var(--aeth-field-focus-border);
+        box-shadow: 0 0 0 3px var(--aeth-focus-ring);
     }
 `;
 
@@ -55,20 +59,24 @@ const inputStyle = css<Props>`
     resize: none;
     ${tw`appearance-none outline-none w-full min-w-0`};
     ${tw`p-3 border rounded-lg text-sm transition-all duration-150`};
-    background-color: rgba(6, 21, 45, 0.72);
-    background-image: linear-gradient(180deg, rgba(4, 14, 32, 0.55), rgba(8, 26, 54, 0.28));
-    border-color: rgba(126, 176, 255, 0.18);
-    color: #dbeafe;
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04),
-        0 1px 0 rgba(137, 184, 255, 0.06);
+    background-color: var(--aeth-field-bg);
+    background-image: var(--aeth-field-gradient);
+    border-color: var(--aeth-field-border);
+    color: var(--aeth-field-text);
+    box-shadow: var(--aeth-field-shadow);
 
     &::placeholder {
-        color: rgba(148, 175, 214, 0.5);
+        color: var(--aeth-field-placeholder);
     }
 
     & + .input-help {
         ${tw`mt-1 text-xs`};
-        ${(props) => (props.hasError ? tw`text-red-200` : tw`text-neutral-300`)};
+        ${(props) =>
+            props.hasError
+                ? css`
+                      color: var(--aeth-auth-error-text);
+                  `
+                : tw`text-neutral-300`};
     }
 
     &:required,
@@ -77,19 +85,18 @@ const inputStyle = css<Props>`
     }
 
     &:hover:not(:disabled):not(:read-only) {
-        border-color: rgba(147, 197, 253, 0.36);
+        border-color: var(--aeth-field-border-hover);
     }
 
     &:not(:disabled):not(:read-only):focus {
-        border-color: rgba(96, 165, 250, 0.85);
-        background-color: rgba(6, 21, 45, 0.9);
-        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16), inset 0 1px 2px rgba(0, 0, 0, 0.32),
-            0 14px 34px -20px rgba(37, 99, 235, 0.72);
+        border-color: var(--aeth-field-focus-border);
+        background-color: var(--aeth-field-bg-focus);
+        box-shadow: var(--aeth-field-focus-shadow);
         ${(props) =>
             props.hasError &&
             css`
-                border-color: rgba(252, 165, 165, 0.9);
-                box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.14);
+                border-color: var(--aeth-auth-error-focus);
+                box-shadow: 0 0 0 4px var(--aeth-auth-error-ring);
             `};
     }
 
@@ -98,7 +105,16 @@ const inputStyle = css<Props>`
         cursor: not-allowed;
     }
 
-    ${(props) => props.hasError && tw`text-red-100 border-red-400/70 hover:border-red-300`};
+    ${(props) =>
+        props.hasError &&
+        css`
+            border-color: var(--aeth-auth-error-border);
+            color: var(--aeth-auth-error-text);
+
+            &:hover:not(:disabled):not(:read-only) {
+                border-color: var(--aeth-auth-error-border-hover);
+            }
+        `};
     ${(props) => props.isLight && light};
 `;
 

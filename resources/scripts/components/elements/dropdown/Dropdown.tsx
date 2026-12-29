@@ -11,7 +11,10 @@ interface Props {
 }
 
 const DropdownGap = ({ invisible }: { invisible?: boolean }) => (
-    <div className={classNames('border m-2', { 'border-neutral-700': !invisible, 'border-transparent': invisible })} />
+    <div
+        className={classNames('border m-2', { 'border-neutral-700': !invisible, 'border-transparent': invisible })}
+        style={!invisible ? { borderColor: 'var(--aeth-border)' } : undefined}
+    />
 );
 
 type TypedChild = (React.ReactChild | React.ReactFragment | React.ReactPortal) & {

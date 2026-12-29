@@ -15,9 +15,9 @@ const ToggleContainer = styled.div`
     & > label {
         position: relative;
         ${tw`mb-0 block overflow-hidden cursor-pointer rounded-full h-6`};
-        background: linear-gradient(180deg, rgba(4, 14, 30, 0.95), rgba(13, 35, 68, 0.9));
-        border: 1px solid rgba(126, 176, 255, 0.22);
-        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+        background: var(--aeth-field-bg);
+        border: 1px solid var(--aeth-field-border);
+        box-shadow: var(--aeth-field-shadow);
         transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 
         &::before {
@@ -29,25 +29,25 @@ const ToggleContainer = styled.div`
             height: 1.1rem;
             margin-top: -0.55rem;
             border-radius: 999px;
-            background: linear-gradient(160deg, #ffffff, #bfdbfe);
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 #ffffff;
+            background: var(--aeth-logo-bg);
+            box-shadow: var(--aeth-checkbox-shadow);
             transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
         }
     }
 
     & > label:hover {
-        border-color: rgba(147, 197, 253, 0.48);
+        border-color: var(--aeth-field-border-hover);
     }
 
     & > input[type='checkbox']:checked + label {
         background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
         border-color: rgba(147, 197, 253, 0.75);
-        box-shadow: inset 0 2px 5px rgba(3, 12, 28, 0.4), 0 0 18px rgba(59, 130, 246, 0.55);
+        box-shadow: inset 0 2px 5px rgba(3, 12, 28, 0.4), 0 0 18px var(--aeth-glow);
 
         &::before {
             transform: translateX(1.42rem);
             background: linear-gradient(160deg, #ffffff, #dbeafe);
-            box-shadow: 0 0 12px rgba(191, 219, 254, 0.85), inset 0 1px 0 #ffffff;
+            box-shadow: 0 0 12px var(--aeth-focus-ring), inset 0 1px 0 #ffffff;
         }
     }
 `;

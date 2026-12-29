@@ -17,7 +17,7 @@
         height: 44%;
         border-radius: inherit;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0));
-        opacity: 0.85;
+        opacity: 0.7;
         pointer-events: none;
         z-index: -1;
     }
@@ -73,10 +73,10 @@
     @apply focus:ring-blue-400 focus:ring-opacity-75;
 
     &.secondary {
-        background: rgba(37, 99, 235, 0.08);
-        color: #bfdbfe;
-        border-color: rgba(96, 165, 250, 0.38);
-        box-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        background: var(--aeth-btn-primary-secondary-bg);
+        color: var(--aeth-btn-primary-secondary-text);
+        border-color: var(--aeth-btn-primary-secondary-border);
+        box-shadow: var(--aeth-btn-primary-secondary-shadow);
         text-shadow: none;
 
         &:hover:not(:disabled) {
@@ -104,38 +104,39 @@
 }
 
 .text {
-    color: #e6f1ff;
-    background: linear-gradient(160deg, #2b4c7c 0%, #1a3358 55%, #122646 100%);
-    border-color: rgba(147, 197, 253, 0.28);
-    box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.9), 0 3px 0 0 #091a34, inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    color: var(--aeth-btn-text-color);
+    background: var(--aeth-btn-text-bg);
+    border-color: var(--aeth-btn-text-border);
+    box-shadow: var(--aeth-btn-text-shadow);
     @apply focus:ring-gray-300 focus:ring-opacity-50;
 
     &.secondary {
-        background: rgba(43, 76, 124, 0.12);
-        color: #cfe3ff;
-        border-color: rgba(126, 176, 255, 0.24);
-        box-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        background: var(--aeth-btn-secondary-bg);
+        color: var(--aeth-btn-secondary-text);
+        border-color: var(--aeth-btn-secondary-border);
+        box-shadow: var(--aeth-btn-secondary-shadow);
+        text-shadow: none;
 
         &:hover:not(:disabled) {
-            background: linear-gradient(160deg, #2b4c7c 0%, #1a3358 100%);
-            color: #ffffff;
-            border-color: rgba(147, 197, 253, 0.48);
-            box-shadow: 0 18px 32px -14px rgba(0, 0, 0, 0.9), 0 4px 0 0 #091a34, inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            background: var(--aeth-btn-secondary-hover-bg);
+            color: var(--aeth-btn-secondary-hover-color);
+            border-color: var(--aeth-btn-secondary-hover-border);
+            box-shadow: var(--aeth-btn-secondary-hover-shadow);
         }
     }
 
     &:hover:not(:disabled) {
-        background: linear-gradient(160deg, #3b6398 0%, #24456f 55%, #1a3358 100%);
-        box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.9), 0 5px 0 0 #091a34, inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        background: var(--aeth-btn-text-hover-bg);
+        box-shadow: var(--aeth-btn-text-hover-shadow);
     }
 
     &:active:not(:disabled) {
-        box-shadow: 0 5px 12px -10px rgba(0, 0, 0, 0.9), 0 1px 0 0 #091a34, inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        box-shadow: var(--aeth-btn-text-active-shadow);
     }
 
     &:disabled {
-        background: linear-gradient(160deg, #24405f, #132a47);
-        color: rgba(203, 225, 255, 0.55);
+        background: var(--aeth-btn-text-disabled-bg);
+        color: var(--aeth-btn-text-disabled-color);
     }
 }
 
@@ -148,10 +149,10 @@
     @apply focus:ring-red-400 focus:ring-opacity-75;
 
     &.secondary {
-        background: rgba(225, 29, 72, 0.08);
-        color: #fecdd3;
-        border-color: rgba(251, 113, 133, 0.38);
-        box-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        background: var(--aeth-btn-danger-secondary-bg);
+        color: var(--aeth-btn-danger-secondary-text);
+        border-color: var(--aeth-btn-danger-secondary-border);
+        box-shadow: var(--aeth-btn-danger-secondary-shadow);
         text-shadow: none;
 
         &:hover:not(:disabled) {

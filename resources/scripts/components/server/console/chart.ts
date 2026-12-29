@@ -45,13 +45,13 @@ const options: ChartOptions<'line'> = {
             type: 'linear',
             grid: {
                 display: true,
-                color: theme('colors.gray.700'),
+                color: 'rgba(148, 163, 184, 0.22)',
                 drawBorder: false,
             },
             ticks: {
                 display: true,
                 count: 3,
-                color: theme('colors.gray.200'),
+                color: 'rgba(148, 163, 184, 0.95)',
                 font: {
                     family: theme('fontFamily.sans'),
                     size: 11,

@@ -120,11 +120,17 @@ export default ({ className }: WithClassname) => {
                         <div className={'w-full flex items-center justify-center pointer-events-none'}>
                             <div
                                 className={
-                                    'flex items-center space-x-4 bg-black w-full ring-4 ring-blue-200 ring-opacity-60 rounded p-6 mx-10 max-w-sm'
+                                    'flex items-center space-x-4 w-full ring-4 ring-blue-400 ring-opacity-40 rounded-xl p-6 mx-10 max-w-sm'
                                 }
+                                style={{
+                                    background: 'var(--aeth-modal-bg)',
+                                    border: '1px solid var(--aeth-modal-border)',
+                                    boxShadow: 'var(--aeth-modal-shadow)',
+                                    color: 'var(--aeth-text-strong)',
+                                }}
                             >
-                                <CloudUploadIcon className={'w-10 h-10 flex-shrink-0'} />
-                                <p className={'font-header flex-1 text-lg text-neutral-100 text-center'}>
+                                <CloudUploadIcon className={'w-10 h-10 flex-shrink-0 text-blue-400'} />
+                                <p className={'font-header flex-1 text-lg text-center'}>
                                     Drag and drop files to upload.
                                 </p>
                             </div>

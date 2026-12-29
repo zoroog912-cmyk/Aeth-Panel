@@ -18,8 +18,18 @@ import Can from '@/components/elements/Can';
 import useFlash from '@/plugins/useFlash';
 import { ServerContext } from '@/state/server';
 import tw from 'twin.macro';
+import styled, { css } from 'styled-components/macro';
 import ConfirmationModal from '@/components/elements/ConfirmationModal';
 import Icon from '@/components/elements/Icon';
+
+const TonePill = styled.div<{ $tone: 'pending' | 'neutral' }>`
+    ${tw`flex items-center px-2 py-1 text-sm rounded-full border`};
+    ${(props) => css`
+        background: var(--aeth-tone-${props.$tone}-bg);
+        color: var(--aeth-tone-${props.$tone}-text);
+        border-color: var(--aeth-tone-${props.$tone}-border);
+    `};
+`;
 
 interface Props {
     schedule: Schedule;
@@ -84,7 +94,7 @@ export default ({ schedule, task }: Props) => {
             >
                 Are you sure you want to delete this task? This action cannot be undone.
             </ConfirmationModal>
-            <FontAwesomeIcon icon={icon} css={tw`text-lg text-white hidden md:block`} />
+            <FontAwesomeIcon icon={icon} css={tw`text-lg text-neutral-100 hidden md:block`} />
             <div css={tw`flex-none sm:flex-1 w-full sm:w-auto overflow-x-auto`}>
                 <p css={tw`md:ml-6 text-neutral-200 uppercase text-sm`}>{title}</p>
                 {task.payload && (
@@ -103,18 +113,18 @@ export default ({ schedule, task }: Props) => {
             <div css={tw`mt-3 sm:mt-0 flex items-center w-full sm:w-auto`}>
                 {task.continueOnFailure && (
                     <div css={tw`mr-6`}>
-                        <div css={tw`flex items-center px-2 py-1 bg-yellow-500 text-yellow-800 text-sm rounded-full`}>
+                        <TonePill $tone={'pending'}>
                             <Icon icon={faArrowCircleDown} css={tw`w-3 h-3 mr-2`} />
                             Continues on Failure
-                        </div>
+                        </TonePill>
                     </div>
                 )}
                 {task.sequenceId > 1 && task.timeOffset > 0 && (
                     <div css={tw`mr-6`}>
-                        <div css={tw`flex items-center px-2 py-1 bg-neutral-500 text-sm rounded-full`}>
+                        <TonePill $tone={'neutral'}>
                             <Icon icon={faClock} css={tw`w-3 h-3 mr-2`} />
                             {task.timeOffset}s later
-                        </div>
+                        </TonePill>
                     </div>
                 )}
                 <Can action={'schedule.update'}>
@@ -131,7 +141,7 @@ export default ({ schedule, task }: Props) => {
                     <button
                         type={'button'}
                         aria-label={'Delete scheduled task'}
-                        css={tw`block text-sm p-2 text-neutral-500 hover:text-red-600 transition-colors duration-150`}
+                        css={tw`block text-sm p-2 text-neutral-500 hover:text-red-400 transition-colors duration-150`}
                         onClick={() => setVisible(true)}
                     >
                         <FontAwesomeIcon icon={faTrashAlt} />

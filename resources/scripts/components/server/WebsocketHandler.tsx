@@ -109,7 +109,15 @@ export default () => {
 
     return error ? (
         <CSSTransition timeout={150} in appear classNames={'fade'}>
-            <div css={tw`bg-red-500 py-2`}>
+            <div
+                css={tw`bg-red-500 py-2`}
+                style={
+                    {
+                        '--aeth-spinner-head': '#ffffff',
+                        '--aeth-spinner-track': 'rgba(255, 255, 255, 0.3)',
+                    } as React.CSSProperties
+                }
+            >
                 <ContentContainer css={tw`flex items-center justify-center`}>
                     {error === 'connecting' ? (
                         <>

@@ -37,8 +37,8 @@ const SpinnerComponent = styled.div<Props>`
               `
             : null};
 
-    border-color: ${(props) => (!props.isBlue ? 'rgba(255, 255, 255, 0.2)' : 'hsla(212, 92%, 43%, 0.2)')};
-    border-top-color: ${(props) => (!props.isBlue ? 'rgb(255, 255, 255)' : 'hsl(212, 92%, 43%)')};
+    border-color: ${(props) => (props.isBlue ? 'rgba(37, 99, 235, 0.2)' : 'var(--aeth-spinner-track)')};
+    border-top-color: ${(props) => (props.isBlue ? '#2563eb' : 'var(--aeth-spinner-head)')};
 `;
 
 const Spinner: Spinner = ({ centered, ...props }) =>

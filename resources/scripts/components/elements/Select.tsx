@@ -16,30 +16,34 @@ const Select = styled.select<Props>`
 
     -webkit-appearance: none;
     -moz-appearance: none;
-    background-color: rgba(6, 21, 45, 0.72);
-    background-image: linear-gradient(180deg, rgba(4, 14, 32, 0.55), rgba(8, 26, 54, 0.28));
-    border-color: rgba(126, 176, 255, 0.18);
-    color: #dbeafe;
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04),
-        0 1px 0 rgba(137, 184, 255, 0.06);
+    background-color: var(--aeth-field-bg);
+    background-image: var(--aeth-field-gradient);
+    border-color: var(--aeth-field-border);
+    color: var(--aeth-field-text);
+    box-shadow: var(--aeth-field-shadow);
     background-size: auto, 1rem;
     background-repeat: no-repeat;
     background-position-x: 0, calc(100% - 0.75rem);
     background-position-y: 0, center;
+
+    & option {
+        background-color: var(--aeth-bg-elevated);
+        color: var(--aeth-field-text);
+    }
 
     &::-ms-expand {
         display: none;
     }
 
     &:hover:not(:disabled) {
-        border-color: rgba(147, 197, 253, 0.4);
-        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06),
-            0 8px 22px -16px rgba(37, 99, 235, 0.65);
+        border-color: var(--aeth-field-border-hover);
+        box-shadow: var(--aeth-field-shadow), 0 8px 22px -16px var(--aeth-glow);
     }
 
     &:focus {
-        border-color: rgba(96, 165, 250, 0.85);
-        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16), 0 14px 34px -20px rgba(37, 99, 235, 0.72);
+        border-color: var(--aeth-field-focus-border);
+        background-color: var(--aeth-field-bg-focus);
+        box-shadow: var(--aeth-field-focus-shadow);
     }
 
     &:disabled {
@@ -50,8 +54,7 @@ const Select = styled.select<Props>`
     ${(props) =>
         !props.hideDropdownArrow &&
         css`
-            background-image: linear-gradient(180deg, rgba(4, 14, 32, 0.55), rgba(8, 26, 54, 0.28)),
-                url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='%2393C5FD' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3e%3c/svg%3e");
+            background-image: var(--aeth-field-gradient), var(--aeth-select-arrow);
         `};
 `;
 

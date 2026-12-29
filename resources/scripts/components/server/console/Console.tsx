@@ -220,12 +220,7 @@ export default () => {
                         autoCorrect={'off'}
                         autoCapitalize={'none'}
                     />
-                    <div
-                        className={classNames(
-                            'text-gray-100 peer-focus:text-gray-50 peer-focus:animate-pulse',
-                            styles.command_icon
-                        )}
-                    >
+                    <div className={classNames('peer-focus:animate-pulse', styles.command_icon)}>
                         <ChevronDoubleRightIcon className={'w-4 h-4'} />
                     </div>
                 </div>

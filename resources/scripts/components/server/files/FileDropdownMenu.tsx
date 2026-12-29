@@ -42,8 +42,11 @@ const StyledRow = styled.div<{ $danger?: boolean }>`
 
     &:hover {
         transform: translateX(2px);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 18px -12px rgba(0, 0, 0, 0.9);
-        ${(props) => (props.$danger ? tw`bg-red-500/25 text-red-100` : tw`bg-blue-500/25 text-white`)};
+        box-shadow: inset 0 1px 0 var(--aeth-card-highlight), 0 8px 18px -12px var(--aeth-glow);
+        ${(props) =>
+            props.$danger
+                ? `background: var(--aeth-tone-offline-bg); color: var(--aeth-tone-offline-text);`
+                : `background: var(--aeth-tone-neutral-bg); color: var(--aeth-tone-neutral-text);`};
     }
 `;
 
@@ -149,7 +152,7 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
                 ref={onClickRef}
                 renderToggle={(onClick) => (
                     <div
-                        css={tw`px-4 py-2 cursor-pointer transition-colors duration-150 hover:text-white`}
+                        css={tw`px-4 py-2 cursor-pointer transition-colors duration-150 hover:text-neutral-50`}
                         onClick={onClick}
                     >
                         <FontAwesomeIcon icon={faEllipsisH} />

@@ -36,6 +36,7 @@ use Pterodactyl\Notifications\SendPasswordReset as ResetPasswordNotification;
  * @property string $password
  * @property string|null $remember_token
  * @property string $language
+ * @property string $theme
  * @property bool $root_admin
  * @property bool $use_totp
  * @property string|null $totp_secret
@@ -129,6 +130,7 @@ class User extends Model implements
         'name_last',
         'password',
         'language',
+        'theme',
         'use_totp',
         'totp_secret',
         'totp_authenticated_at',
@@ -158,6 +160,7 @@ class User extends Model implements
         'external_id' => null,
         'root_admin' => false,
         'language' => 'en',
+        'theme' => 'light',
         'use_totp' => false,
         'totp_secret' => null,
     ];
@@ -175,6 +178,7 @@ class User extends Model implements
         'password' => 'sometimes|nullable|string',
         'root_admin' => 'boolean',
         'language' => 'string',
+        'theme' => 'sometimes|string|in:light,dark',
         'use_totp' => 'boolean',
         'totp_secret' => 'nullable|string',
     ];

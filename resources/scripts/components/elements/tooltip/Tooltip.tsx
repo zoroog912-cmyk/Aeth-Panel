@@ -90,11 +90,17 @@ export default ({ children, ...props }: Props) => {
                         {...getFloatingProps({
                             ref: floating,
                             className:
-                                'bg-gray-900/95 text-sm text-gray-200 px-3 py-2 rounded-lg border border-neutral-600 shadow-2xl pointer-events-none max-w-[24rem]',
+                                'text-sm px-3 py-2 rounded-lg border shadow-2xl pointer-events-none max-w-[24rem]',
                             style: {
                                 position: strategy,
                                 top: `${y || 0}px`,
                                 left: `${x || 0}px`,
+                                background: 'var(--aeth-menu-bg)',
+                                borderColor: 'var(--aeth-modal-border)',
+                                color: 'var(--aeth-text-strong)',
+                                boxShadow: 'var(--aeth-modal-shadow)',
+                                backdropFilter: 'blur(18px)',
+                                WebkitBackdropFilter: 'blur(18px)',
                             },
                         })}
                     >
@@ -106,8 +112,10 @@ export default ({ children, ...props }: Props) => {
                                     transform: `translate(${Math.round(ax || 0)}px, ${Math.round(
                                         ay || 0
                                     )}px) rotate(45deg)`,
+                                    background: 'var(--aeth-menu-bg)',
+                                    borderColor: 'var(--aeth-modal-border)',
                                 }}
-                                className={classNames('absolute bg-gray-900 w-3 h-3', side)}
+                                className={classNames('absolute border w-3 h-3', side)}
                             />
                         )}
                     </motion.div>

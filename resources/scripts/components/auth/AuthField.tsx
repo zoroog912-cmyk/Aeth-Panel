@@ -33,7 +33,7 @@ const StyledLabel = styled.label`
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(203, 225, 255, 0.78);
+    color: var(--aeth-auth-label);
 `;
 
 const LabelAction = styled.div`
@@ -48,20 +48,25 @@ const InputShell = styled.div<{ $hasError: boolean; $disabled?: boolean }>`
     align-items: center;
     width: 100%;
     border-radius: 14px;
-    background: rgba(5, 17, 36, 0.62);
-    border: 1px solid ${(props) => (props.$hasError ? 'rgba(248, 113, 113, 0.72)' : 'rgba(126, 176, 255, 0.16)')};
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 2px rgba(0, 0, 0, 0.18);
+    background: var(--aeth-auth-field-bg);
+    border: 1px solid
+        ${(props) => (props.$hasError ? 'var(--aeth-auth-error-border)' : 'var(--aeth-auth-field-border)')};
+    box-shadow: var(--aeth-auth-field-shadow);
     transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
 
     &:hover {
-        border-color: ${(props) => (props.$hasError ? 'rgba(248, 113, 113, 0.85)' : 'rgba(126, 176, 255, 0.3)')};
+        border-color: ${(props) =>
+            props.$hasError ? 'var(--aeth-auth-error-border-hover)' : 'var(--aeth-auth-field-border-hover)'};
     }
 
     &:focus-within {
-        border-color: ${(props) => (props.$hasError ? 'rgba(252, 165, 165, 0.95)' : 'rgba(96, 165, 250, 0.85)')};
-        background: rgba(7, 21, 44, 0.88);
-        box-shadow: 0 0 0 4px ${(props) => (props.$hasError ? 'rgba(248, 113, 113, 0.14)' : 'rgba(59, 130, 246, 0.16)')},
-            0 14px 34px -20px rgba(37, 99, 235, 0.7);
+        border-color: ${(props) =>
+            props.$hasError ? 'var(--aeth-auth-error-focus)' : 'var(--aeth-auth-field-focus-border)'};
+        background: var(--aeth-auth-field-bg-focus);
+        box-shadow: ${(props) =>
+            props.$hasError
+                ? '0 0 0 4px var(--aeth-auth-error-ring), 0 14px 34px -20px rgba(37, 99, 235, 0.7)'
+                : 'var(--aeth-auth-field-focus-shadow)'};
     }
 
     ${(props) => props.$disabled && 'opacity: 0.66;'}
@@ -74,7 +79,7 @@ const StyledInput = styled.input<{ $hasIcon: boolean; $hasTrailing: boolean }>`
     border: 0;
     outline: none;
     background: transparent;
-    color: #f5f9ff;
+    color: var(--aeth-auth-field-text);
     font-family: inherit;
     font-size: 16px;
     letter-spacing: 0.01em;
@@ -82,21 +87,21 @@ const StyledInput = styled.input<{ $hasIcon: boolean; $hasTrailing: boolean }>`
     transition: color 150ms ease;
 
     &::placeholder {
-        color: rgba(148, 163, 184, 0.58);
+        color: var(--aeth-auth-field-placeholder);
     }
 
     &:disabled {
         cursor: not-allowed;
-        -webkit-text-fill-color: rgba(226, 238, 255, 0.72);
+        -webkit-text-fill-color: var(--aeth-auth-muted);
     }
 
     &:-webkit-autofill,
     &:-webkit-autofill:hover,
     &:-webkit-autofill:focus {
-        -webkit-text-fill-color: #f5f9ff;
-        caret-color: #f5f9ff;
+        -webkit-text-fill-color: var(--aeth-autofill-text);
+        caret-color: var(--aeth-autofill-text);
         transition: background-color 9999s ease-out 0s;
-        box-shadow: 0 0 0 1000px #081a33 inset;
+        box-shadow: 0 0 0 1000px var(--aeth-autofill-bg) inset;
     }
 `;
 
@@ -108,7 +113,7 @@ const IconSlot = styled.span`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: rgba(148, 184, 232, 0.72);
+    color: var(--aeth-auth-icon);
     pointer-events: none;
 
     svg {
@@ -131,7 +136,12 @@ const HelpText = styled.p<{ $error?: boolean; $notice?: boolean }>`
     margin: 8px 2px 0;
     font-size: 12px;
     line-height: 1.45;
-    color: ${(props) => (props.$error ? '#fca5a5' : props.$notice ? '#fcd34d' : 'rgba(148, 175, 214, 0.72)')};
+    color: ${(props) =>
+        props.$error
+            ? 'var(--aeth-auth-error-text)'
+            : props.$notice
+            ? 'var(--aeth-auth-notice-text)'
+            : 'var(--aeth-auth-help)'};
 `;
 
 export const PasswordToggleButton = styled.button`
@@ -144,18 +154,18 @@ export const PasswordToggleButton = styled.button`
     border: 0;
     border-radius: 12px;
     background: transparent;
-    color: rgba(166, 194, 232, 0.75);
+    color: var(--aeth-auth-icon);
     cursor: pointer;
     transition: background 150ms ease, color 150ms ease;
 
     &:hover:not(:disabled) {
-        background: rgba(126, 176, 255, 0.1);
-        color: #dbeafe;
+        background: var(--aeth-hover-bg);
+        color: var(--aeth-auth-title);
     }
 
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+        box-shadow: 0 0 0 3px var(--aeth-focus-ring);
     }
 
     &:disabled {

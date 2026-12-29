@@ -15,6 +15,7 @@ import { useStoreState } from 'easy-peasy';
 import { ApplicationStore } from '@/state';
 import getPublicServerStatus, { PublicServerStatus, ServerStatusError } from '@/api/server/getPublicServerStatus';
 import { ArrowRightIcon, CloudGlyphIcon, ShieldCheckIcon } from '@/components/auth/AuthIcons';
+import ThemeToggle from '@/components/elements/ThemeToggle';
 
 const POLL_INTERVAL = 10000;
 
@@ -86,17 +87,15 @@ const Page = styled.main`
     min-height: 100vh;
     min-height: 100dvh;
     overflow: hidden;
-    background: #050f20;
-    color: #f4f8ff;
+    background: var(--aeth-status-page-bg);
+    color: var(--aeth-status-text);
 `;
 
 const Backdrop = styled.div`
     position: absolute;
     inset: 0;
     z-index: -4;
-    background: radial-gradient(1000px 660px at 50% -12%, rgba(37, 99, 235, 0.36), transparent 62%),
-        radial-gradient(820px 640px at 96% 100%, rgba(14, 165, 233, 0.2), transparent 66%),
-        linear-gradient(155deg, #040d1c 0%, #071a36 48%, #040f22 100%);
+    background: var(--aeth-status-backdrop);
 `;
 
 const GridOverlay = styled.div`
@@ -104,8 +103,8 @@ const GridOverlay = styled.div`
     inset: 0;
     z-index: -3;
     pointer-events: none;
-    background-image: linear-gradient(rgba(137, 184, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(137, 184, 255, 0.055) 1px, transparent 1px);
+    background-image: linear-gradient(var(--aeth-status-grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--aeth-status-grid-line) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: radial-gradient(ellipse 82% 74% at 50% 40%, #000 20%, transparent 88%);
     -webkit-mask-image: radial-gradient(ellipse 82% 74% at 50% 40%, #000 20%, transparent 88%);
@@ -119,8 +118,8 @@ const Floor = styled.div`
     height: 62%;
     z-index: -3;
     pointer-events: none;
-    background-image: linear-gradient(rgba(96, 165, 250, 0.16) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(96, 165, 250, 0.16) 1px, transparent 1px);
+    background-image: linear-gradient(var(--aeth-status-floor-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--aeth-status-floor-line) 1px, transparent 1px);
     background-size: 64px 64px;
     transform: perspective(560px) rotateX(64deg);
     transform-origin: center top;
@@ -139,8 +138,8 @@ const OrbOne = styled.div`
     border-radius: 9999px;
     background: radial-gradient(
         circle at 30% 30%,
-        rgba(96, 165, 250, 0.42),
-        rgba(37, 99, 235, 0.08) 60%,
+        var(--aeth-orb-blue),
+        var(--aeth-orb-blue-soft) 60%,
         transparent 72%
     );
     filter: blur(76px);
@@ -168,12 +167,7 @@ const OrbTwo = styled.div`
     width: 480px;
     height: 480px;
     border-radius: 9999px;
-    background: radial-gradient(
-        circle at 60% 40%,
-        rgba(14, 165, 233, 0.28),
-        rgba(29, 78, 216, 0.06) 62%,
-        transparent 74%
-    );
+    background: radial-gradient(circle at 60% 40%, var(--aeth-orb-cyan), var(--aeth-orb-navy) 62%, transparent 74%);
     filter: blur(88px);
     opacity: 0.48;
     animation: ${drift} 20s 1s ease-in-out infinite alternate-reverse;
@@ -230,9 +224,9 @@ const CubeFace = styled.span<{ $transform: string }>`
     position: absolute;
     inset: 0;
     border-radius: 10px;
-    border: 1px solid rgba(147, 197, 253, 0.4);
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.32), rgba(14, 165, 233, 0.05));
-    box-shadow: inset 0 0 24px rgba(96, 165, 250, 0.22);
+    border: 1px solid var(--aeth-status-cube-border);
+    background: var(--aeth-status-cube-bg);
+    box-shadow: var(--aeth-status-cube-shadow);
     transform: ${(props) => props.$transform};
 `;
 
@@ -271,7 +265,7 @@ const Header = styled.header`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
     width: 100%;
     max-width: 1120px;
     margin: 0 auto;
@@ -279,6 +273,17 @@ const Header = styled.header`
 
     @media (max-width: 639px) {
         padding: 20px 16px 0;
+    }
+`;
+
+const HeaderActions = styled.div`
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+
+    @media (max-width: 479px) {
+        gap: 6px;
     }
 `;
 
@@ -297,9 +302,9 @@ const LogoMark = styled.span`
     width: 44px;
     height: 44px;
     border-radius: 13px;
-    background: linear-gradient(145deg, #ffffff 0%, #dbeafe 100%);
-    color: #2563eb;
-    box-shadow: 0 14px 34px -14px rgba(96, 165, 250, 0.9), inset 0 1px 0 #ffffff;
+    background: var(--aeth-logo-bg);
+    color: var(--aeth-logo-color);
+    box-shadow: var(--aeth-logo-shadow);
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
 
     svg {
@@ -309,7 +314,7 @@ const LogoMark = styled.span`
 
     ${Brand}:hover & {
         transform: translateY(-2px) rotate(-4deg) scale(1.04);
-        box-shadow: 0 20px 40px -14px rgba(96, 165, 250, 1), inset 0 1px 0 #ffffff;
+        box-shadow: var(--aeth-logo-shadow-hover);
     }
 
     @media (max-width: 639px) {
@@ -335,7 +340,7 @@ const BrandName = styled.span`
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
-    color: #ffffff;
+    color: var(--aeth-status-text);
 `;
 
 const BrandTagline = styled.span`
@@ -344,7 +349,7 @@ const BrandTagline = styled.span`
     line-height: 1.2;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(168, 203, 255, 0.72);
+    color: var(--aeth-auth-brand-tagline);
 `;
 
 const PanelLink = styled(Link)`
@@ -354,14 +359,14 @@ const PanelLink = styled(Link)`
     min-height: 42px;
     padding: 0 18px;
     border-radius: 13px;
-    border: 1px solid rgba(147, 197, 253, 0.22);
-    background: linear-gradient(160deg, rgba(30, 64, 128, 0.62), rgba(7, 24, 52, 0.72));
-    color: #e6f1ff;
+    border: 1px solid var(--aeth-status-action-border);
+    background: var(--aeth-status-action-bg);
+    color: var(--aeth-status-action-text);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.02em;
     text-decoration: none;
-    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: var(--aeth-status-action-shadow);
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease,
         background 180ms ease;
 
@@ -373,10 +378,10 @@ const PanelLink = styled(Link)`
 
     &:hover {
         transform: translateY(-2px);
-        border-color: rgba(147, 197, 253, 0.5);
-        background: linear-gradient(160deg, rgba(37, 99, 235, 0.72), rgba(12, 40, 88, 0.82));
-        box-shadow: 0 18px 34px -14px rgba(37, 99, 235, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-        color: #ffffff;
+        border-color: var(--aeth-status-action-border-hover);
+        background: var(--aeth-status-action-hover-bg);
+        box-shadow: var(--aeth-status-action-hover-shadow);
+        color: var(--aeth-status-action-hover-text);
     }
 
     &:hover svg {
@@ -389,7 +394,7 @@ const PanelLink = styled(Link)`
 
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.28), 0 18px 34px -14px rgba(37, 99, 235, 0.75);
+        box-shadow: 0 0 0 4px var(--aeth-focus-ring), var(--aeth-status-action-hover-shadow);
     }
 
     @media (max-width: 479px) {
@@ -432,15 +437,9 @@ const Card = styled.section`
     width: 100%;
     padding: 34px 34px 26px;
     border-radius: 30px;
-    border: 1px solid rgba(132, 181, 255, 0.2);
-    background: linear-gradient(
-        155deg,
-        rgba(14, 42, 84, 0.86) 0%,
-        rgba(6, 21, 46, 0.94) 62%,
-        rgba(5, 16, 36, 0.97) 100%
-    );
-    box-shadow: 0 50px 110px -44px rgba(0, 0, 0, 0.92), 0 26px 64px -34px rgba(37, 99, 235, 0.55),
-        0 0 0 1px rgba(3, 10, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    border: 1px solid var(--aeth-status-card-border);
+    background: var(--aeth-status-card-bg);
+    box-shadow: var(--aeth-status-card-shadow);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
@@ -456,7 +455,7 @@ const Card = styled.section`
         right: 10%;
         height: 1px;
         border-radius: 999px;
-        background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.7), transparent);
+        background: linear-gradient(90deg, transparent, var(--aeth-status-shine), transparent);
         pointer-events: none;
     }
 
@@ -468,8 +467,8 @@ const Card = styled.section`
         border-radius: inherit;
         background: radial-gradient(
             circle at var(--mx) var(--my),
-            rgba(147, 197, 253, 0.16),
-            rgba(96, 165, 250, 0.04) 28%,
+            var(--aeth-status-glare),
+            var(--aeth-status-glare-soft) 28%,
             transparent 48%
         );
         opacity: 0;
@@ -478,9 +477,8 @@ const Card = styled.section`
     }
 
     &:hover {
-        border-color: rgba(147, 197, 253, 0.38);
-        box-shadow: 0 60px 130px -44px rgba(0, 0, 0, 0.95), 0 34px 74px -32px rgba(37, 99, 235, 0.7),
-            0 0 0 1px rgba(59, 130, 246, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        border-color: var(--aeth-status-card-border-hover);
+        box-shadow: var(--aeth-status-card-shadow-hover);
     }
 
     &:hover::after {
@@ -510,11 +508,36 @@ const CardTop = styled.div`
 `;
 
 const ToneValues = {
-    online: { text: '#6ee7b7', dot: '#34d399', bg: 'rgba(16, 185, 129, 0.14)', border: 'rgba(52, 211, 153, 0.4)' },
-    pending: { text: '#fcd34d', dot: '#fbbf24', bg: 'rgba(245, 158, 11, 0.14)', border: 'rgba(251, 191, 36, 0.42)' },
-    offline: { text: '#fda4af', dot: '#fb7185', bg: 'rgba(244, 63, 94, 0.14)', border: 'rgba(251, 113, 133, 0.42)' },
-    suspended: { text: '#fdba74', dot: '#fb923c', bg: 'rgba(249, 115, 22, 0.14)', border: 'rgba(251, 146, 60, 0.42)' },
-    neutral: { text: '#bfdbfe', dot: '#60a5fa', bg: 'rgba(59, 130, 246, 0.14)', border: 'rgba(96, 165, 250, 0.4)' },
+    online: {
+        text: 'var(--aeth-tone-online-text)',
+        dot: 'var(--aeth-tone-online-dot)',
+        bg: 'var(--aeth-tone-online-bg)',
+        border: 'var(--aeth-tone-online-border)',
+    },
+    pending: {
+        text: 'var(--aeth-tone-pending-text)',
+        dot: 'var(--aeth-tone-pending-dot)',
+        bg: 'var(--aeth-tone-pending-bg)',
+        border: 'var(--aeth-tone-pending-border)',
+    },
+    offline: {
+        text: 'var(--aeth-tone-offline-text)',
+        dot: 'var(--aeth-tone-offline-dot)',
+        bg: 'var(--aeth-tone-offline-bg)',
+        border: 'var(--aeth-tone-offline-border)',
+    },
+    suspended: {
+        text: 'var(--aeth-tone-suspended-text)',
+        dot: 'var(--aeth-tone-suspended-dot)',
+        bg: 'var(--aeth-tone-suspended-bg)',
+        border: 'var(--aeth-tone-suspended-border)',
+    },
+    neutral: {
+        text: 'var(--aeth-tone-neutral-text)',
+        dot: 'var(--aeth-tone-neutral-dot)',
+        bg: 'var(--aeth-tone-neutral-bg)',
+        border: 'var(--aeth-tone-neutral-border)',
+    },
 };
 
 type Tone = keyof typeof ToneValues;
@@ -532,7 +555,7 @@ const StatusBadge = styled.div<{ $tone: Tone }>`
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 22px -14px rgba(0, 0, 0, 0.8);
+    box-shadow: var(--aeth-status-badge-shadow);
 `;
 
 const BadgeDot = styled.span<{ $tone: Tone }>`
@@ -562,16 +585,17 @@ const LiveTag = styled.div<{ $stale: boolean }>`
     gap: 8px;
     padding: 7px 12px;
     border-radius: 999px;
-    border: 1px solid ${(props) => (props.$stale ? 'rgba(251, 191, 36, 0.35)' : 'rgba(126, 176, 255, 0.18)')};
-    background: rgba(5, 17, 36, 0.55);
-    color: ${(props) => (props.$stale ? '#fcd34d' : 'rgba(191, 219, 254, 0.85)')};
+    border: 1px solid
+        ${(props) => (props.$stale ? 'var(--aeth-tone-pending-border)' : 'var(--aeth-status-chip-border)')};
+    background: var(--aeth-status-chip-bg);
+    color: ${(props) => (props.$stale ? 'var(--aeth-tone-pending-text)' : 'var(--aeth-status-chip-text)')};
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
 
     span {
-        color: rgba(148, 184, 232, 0.6);
+        color: var(--aeth-status-chip-muted);
         font-weight: 600;
         letter-spacing: 0.06em;
     }
@@ -581,8 +605,8 @@ const LiveDot = styled.span<{ $stale: boolean }>`
     width: 7px;
     height: 7px;
     border-radius: 999px;
-    background: ${(props) => (props.$stale ? '#fbbf24' : '#34d399')};
-    box-shadow: 0 0 10px ${(props) => (props.$stale ? '#fbbf24' : '#34d399')};
+    background: ${(props) => (props.$stale ? 'var(--aeth-tone-pending-dot)' : 'var(--aeth-tone-online-dot)')};
+    box-shadow: 0 0 10px ${(props) => (props.$stale ? 'var(--aeth-tone-pending-dot)' : 'var(--aeth-tone-online-dot)')};
     animation: ${pulse} 1.8s ease-out infinite;
 
     @media (prefers-reduced-motion: reduce) {
@@ -598,11 +622,11 @@ const RefreshButton = styled.button<{ $spinning?: boolean }>`
     height: 36px;
     padding: 0;
     border-radius: 12px;
-    border: 1px solid rgba(126, 176, 255, 0.18);
-    background: linear-gradient(160deg, rgba(23, 54, 100, 0.7), rgba(6, 19, 40, 0.78));
-    color: rgba(191, 219, 254, 0.85);
+    border: 1px solid var(--aeth-status-panel-border);
+    background: var(--aeth-status-panel-bg);
+    color: var(--aeth-status-chip-text);
     cursor: pointer;
-    box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: var(--aeth-status-panel-shadow);
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, color 180ms ease,
         box-shadow 180ms ease;
 
@@ -614,9 +638,9 @@ const RefreshButton = styled.button<{ $spinning?: boolean }>`
 
     &:hover:not(:disabled) {
         transform: translateY(-2px) rotate(8deg);
-        border-color: rgba(147, 197, 253, 0.5);
-        color: #ffffff;
-        box-shadow: 0 16px 26px -12px rgba(37, 99, 235, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        border-color: var(--aeth-status-panel-hover-border);
+        color: var(--aeth-status-panel-hover-text);
+        box-shadow: var(--aeth-status-panel-hover-shadow);
     }
 
     &:active:not(:disabled) {
@@ -630,7 +654,7 @@ const RefreshButton = styled.button<{ $spinning?: boolean }>`
 
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.28);
+        box-shadow: 0 0 0 4px var(--aeth-focus-ring);
     }
 `;
 
@@ -647,7 +671,7 @@ const ServerName = styled.h1`
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.03em;
-    color: #ffffff;
+    color: var(--aeth-status-text);
     overflow-wrap: anywhere;
 
     @media (max-width: 639px) {
@@ -663,20 +687,20 @@ const ServerMeta = styled.p`
     margin: 10px 0 0;
     font-size: 12px;
     line-height: 1.4;
-    color: rgba(160, 190, 230, 0.72);
+    color: var(--aeth-status-meta);
     letter-spacing: 0.04em;
 
     strong {
-        color: rgba(191, 219, 254, 0.9);
+        color: var(--aeth-status-meta-strong);
         font-weight: 600;
     }
 
     code {
         padding: 2px 7px;
         border-radius: 6px;
-        border: 1px solid rgba(126, 176, 255, 0.14);
-        background: rgba(4, 14, 30, 0.55);
-        color: rgba(147, 197, 253, 0.85);
+        border: 1px solid var(--aeth-status-code-border);
+        background: var(--aeth-status-code-bg);
+        color: var(--aeth-status-code-text);
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 11px;
         letter-spacing: 0.02em;
@@ -709,10 +733,9 @@ const MetricTile = styled.div<{ $tone?: Tone; $interactive?: boolean }>`
     min-height: 148px;
     padding: 18px 18px 16px;
     border-radius: 20px;
-    border: 1px solid rgba(126, 176, 255, 0.14);
-    background: linear-gradient(158deg, rgba(24, 56, 104, 0.62) 0%, rgba(7, 23, 49, 0.82) 100%);
-    box-shadow: 0 22px 40px -26px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        inset 0 -1px 0 rgba(2, 8, 20, 0.6);
+    border: 1px solid var(--aeth-status-tile-border);
+    background: var(--aeth-status-tile-bg);
+    box-shadow: var(--aeth-status-tile-shadow);
     transform: translateZ(36px);
     transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease,
         background 220ms ease;
@@ -724,7 +747,7 @@ const MetricTile = styled.div<{ $tone?: Tone; $interactive?: boolean }>`
         left: 14px;
         right: 14px;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.45), transparent);
+        background: linear-gradient(90deg, transparent, var(--aeth-status-shine), transparent);
         opacity: 0.7;
     }
 
@@ -733,10 +756,9 @@ const MetricTile = styled.div<{ $tone?: Tone; $interactive?: boolean }>`
         css`
             &:hover {
                 transform: translateZ(58px) translateY(-5px);
-                border-color: rgba(147, 197, 253, 0.42);
-                background: linear-gradient(158deg, rgba(33, 76, 138, 0.72) 0%, rgba(8, 28, 60, 0.88) 100%);
-                box-shadow: 0 30px 54px -24px rgba(0, 0, 0, 0.95), 0 20px 44px -22px rgba(37, 99, 235, 0.62),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                border-color: var(--aeth-status-tile-border-hover);
+                background: var(--aeth-status-tile-bg-hover);
+                box-shadow: var(--aeth-status-tile-shadow-hover);
             }
         `}
 
@@ -773,15 +795,15 @@ const IconTile = styled.span<{ $tone: Tone }>`
     height: 34px;
     border-radius: 11px;
     border: 1px solid ${(props) => ToneValues[props.$tone].border};
-    background: linear-gradient(150deg, rgba(37, 99, 235, 0.5), rgba(8, 30, 64, 0.85));
+    background: var(--aeth-status-icon-bg);
     color: ${(props) => ToneValues[props.$tone].text};
     font-size: 14px;
-    box-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    box-shadow: var(--aeth-status-icon-shadow);
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
 
     ${MetricTile}:hover & {
         transform: translateY(-2px) rotate(-4deg) scale(1.05);
-        box-shadow: 0 16px 26px -12px rgba(37, 99, 235, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+        box-shadow: var(--aeth-status-icon-hover-shadow);
     }
 `;
 
@@ -790,7 +812,7 @@ const MetricLabel = styled.span`
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(147, 197, 253, 0.8);
+    color: var(--aeth-status-label);
 `;
 
 const MetricValue = styled.div<{ $tone?: Tone; $mono?: boolean }>`
@@ -800,7 +822,7 @@ const MetricValue = styled.div<{ $tone?: Tone; $mono?: boolean }>`
     font-weight: 700;
     line-height: 1.15;
     letter-spacing: ${(props) => (props.$mono ? '-0.02em' : '-0.025em')};
-    color: ${(props) => (props.$tone ? ToneValues[props.$tone].text : '#ffffff')};
+    color: ${(props) => (props.$tone ? ToneValues[props.$tone].text : 'var(--aeth-status-text)')};
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
     transition: transform 220ms ease;
@@ -817,7 +839,7 @@ const MetricValue = styled.div<{ $tone?: Tone; $mono?: boolean }>`
 const MetricSub = styled.div`
     font-size: 11.5px;
     line-height: 1.45;
-    color: rgba(148, 175, 214, 0.7);
+    color: var(--aeth-status-sub);
 `;
 
 const AddressRow = styled.div`
@@ -841,18 +863,16 @@ const CopyButton = styled.button<{ $copied: boolean }>`
     min-height: 32px;
     padding: 0 11px;
     border-radius: 10px;
-    border: 1px solid ${(props) => (props.$copied ? 'rgba(52, 211, 153, 0.45)' : 'rgba(126, 176, 255, 0.2)')};
-    background: ${(props) =>
-        props.$copied
-            ? 'linear-gradient(160deg, rgba(16, 185, 129, 0.32), rgba(6, 40, 34, 0.8))'
-            : 'linear-gradient(160deg, rgba(30, 64, 128, 0.58), rgba(6, 20, 44, 0.78))'};
-    color: ${(props) => (props.$copied ? '#a7f3d0' : '#c7ddff')};
+    border: 1px solid
+        ${(props) => (props.$copied ? 'var(--aeth-status-copy-copied-border)' : 'var(--aeth-status-copy-border)')};
+    background: ${(props) => (props.$copied ? 'var(--aeth-status-copy-copied-bg)' : 'var(--aeth-status-copy-bg)')};
+    color: ${(props) => (props.$copied ? 'var(--aeth-status-copy-copied-text)' : 'var(--aeth-status-copy-text)')};
     font-family: inherit;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.04em;
     cursor: pointer;
-    box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: var(--aeth-status-copy-shadow);
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, color 180ms ease,
         box-shadow 180ms ease;
 
@@ -863,9 +883,9 @@ const CopyButton = styled.button<{ $copied: boolean }>`
 
     &:hover {
         transform: translateY(-2px);
-        border-color: rgba(147, 197, 253, 0.5);
-        color: #ffffff;
-        box-shadow: 0 14px 22px -10px rgba(37, 99, 235, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        border-color: var(--aeth-status-action-border-hover);
+        color: var(--aeth-status-copy-hover-text);
+        box-shadow: var(--aeth-status-icon-hover-shadow);
     }
 
     &:active {
@@ -874,7 +894,7 @@ const CopyButton = styled.button<{ $copied: boolean }>`
 
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+        box-shadow: 0 0 0 3px var(--aeth-focus-ring);
     }
 
     @media (max-width: 380px) {
@@ -896,10 +916,10 @@ const CardFooter = styled.div`
     gap: 8px 16px;
     margin-top: 24px;
     padding-top: 16px;
-    border-top: 1px solid rgba(126, 176, 255, 0.1);
+    border-top: 1px solid var(--aeth-status-divider);
     font-size: 11.5px;
     line-height: 1.5;
-    color: rgba(146, 176, 216, 0.64);
+    color: var(--aeth-status-footer);
     transform: translateZ(18px);
 `;
 
@@ -911,7 +931,7 @@ const FooterNote = styled.span`
     svg {
         width: 13px;
         height: 13px;
-        color: rgba(134, 239, 172, 0.72);
+        color: var(--aeth-tone-online-dot);
     }
 `;
 
@@ -934,10 +954,10 @@ const StateIcon = styled.div<{ $tone: Tone }>`
     margin-bottom: 20px;
     border-radius: 20px;
     border: 1px solid ${(props) => ToneValues[props.$tone].border};
-    background: linear-gradient(150deg, rgba(37, 99, 235, 0.42), rgba(7, 24, 50, 0.9));
+    background: var(--aeth-status-icon-bg);
     color: ${(props) => ToneValues[props.$tone].text};
     font-size: 26px;
-    box-shadow: 0 24px 44px -20px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    box-shadow: var(--aeth-status-state-icon-shadow);
 `;
 
 const StateTitle = styled.h1`
@@ -945,7 +965,7 @@ const StateTitle = styled.h1`
     font-size: clamp(24px, 4vw, 32px);
     font-weight: 700;
     letter-spacing: -0.025em;
-    color: #ffffff;
+    color: var(--aeth-status-text);
 `;
 
 const StateMessage = styled.p`
@@ -953,7 +973,7 @@ const StateMessage = styled.p`
     margin: 10px 0 0;
     font-size: 14px;
     line-height: 1.65;
-    color: rgba(180, 205, 240, 0.76);
+    color: var(--aeth-status-sub);
 `;
 
 const StateActions = styled.div`
@@ -1000,7 +1020,7 @@ const PrimaryAction = styled.button`
 
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.32), 0 16px 32px -16px rgba(37, 99, 235, 0.85);
+        box-shadow: 0 0 0 4px var(--aeth-focus-ring), 0 16px 32px -16px rgba(37, 99, 235, 0.85);
     }
 `;
 
@@ -1011,9 +1031,9 @@ const GhostAction = styled(Link)`
     min-height: 46px;
     padding: 0 20px;
     border-radius: 13px;
-    border: 1px solid rgba(126, 176, 255, 0.2);
-    background: rgba(7, 24, 52, 0.55);
-    color: #cfe3ff;
+    border: 1px solid var(--aeth-status-action-border);
+    background: var(--aeth-status-ghost-bg);
+    color: var(--aeth-status-ghost-text);
     font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
@@ -1021,14 +1041,14 @@ const GhostAction = styled(Link)`
 
     &:hover {
         transform: translateY(-2px);
-        border-color: rgba(147, 197, 253, 0.45);
-        background: rgba(23, 54, 100, 0.7);
-        color: #ffffff;
+        border-color: var(--aeth-status-action-border-hover);
+        background: var(--aeth-status-ghost-hover-bg);
+        color: var(--aeth-status-ghost-hover-text);
     }
 
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.28);
+        box-shadow: 0 0 0 4px var(--aeth-focus-ring);
     }
 `;
 
@@ -1037,9 +1057,9 @@ const LoaderRing = styled.span`
     height: 46px;
     margin-bottom: 20px;
     border-radius: 999px;
-    border: 3px solid rgba(126, 176, 255, 0.18);
-    border-top-color: #60a5fa;
-    box-shadow: 0 0 26px -6px rgba(96, 165, 250, 0.55);
+    border: 3px solid var(--aeth-status-loader-border);
+    border-top-color: var(--aeth-tone-neutral-dot);
+    box-shadow: var(--aeth-status-loader-shadow);
     animation: ${spin} 900ms linear infinite;
 
     @media (prefers-reduced-motion: reduce) {
@@ -1059,7 +1079,7 @@ const Footer = styled.footer`
     padding: 0 20px max(22px, env(safe-area-inset-bottom));
     font-size: 11px;
     text-align: center;
-    color: rgba(146, 176, 216, 0.58);
+    color: var(--aeth-status-footer);
 `;
 
 const formatUptime = (totalSeconds: number): string => {
@@ -1475,10 +1495,13 @@ const ServerStatusContainer = () => {
                         <BrandTagline>Live Server Status</BrandTagline>
                     </BrandCopy>
                 </Brand>
-                <PanelLink to={isAuthenticated ? '/' : '/auth/login'}>
-                    {isAuthenticated ? 'Open Panel' : 'Sign In'}
-                    <ArrowRightIcon />
-                </PanelLink>
+                <HeaderActions>
+                    <ThemeToggle compact />
+                    <PanelLink to={isAuthenticated ? '/' : '/auth/login'}>
+                        {isAuthenticated ? 'Open Panel' : 'Sign In'}
+                        <ArrowRightIcon />
+                    </PanelLink>
+                </HeaderActions>
             </Header>
 
             <Main>

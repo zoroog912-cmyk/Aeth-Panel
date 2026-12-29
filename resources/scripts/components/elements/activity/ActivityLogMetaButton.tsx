@@ -11,8 +11,13 @@ export default ({ meta }: { meta: Record<string, unknown> }) => {
             <Dialog open={open} onClose={() => setOpen(false)} hideCloseIcon title={'Metadata'}>
                 <pre
                     className={
-                        'bg-gray-900 rounded p-2 font-mono text-sm leading-relaxed overflow-x-scroll whitespace-pre-wrap'
+                        'rounded-xl p-3 font-mono text-sm leading-relaxed overflow-x-auto whitespace-pre-wrap border'
                     }
+                    style={{
+                        background: 'var(--aeth-bg-soft)',
+                        borderColor: 'var(--aeth-card-border)',
+                        color: 'var(--aeth-text)',
+                    }}
                 >
                     {JSON.stringify(meta, null, 2)}
                 </pre>
@@ -23,7 +28,7 @@ export default ({ meta }: { meta: Record<string, unknown> }) => {
             <button
                 aria-describedby={'View additional event metadata'}
                 className={
-                    'p-2 transition-colors duration-100 text-gray-400 group-hover:text-gray-300 group-hover:hover:text-gray-50'
+                    'p-2 rounded-lg transition-all duration-150 text-neutral-400 hover:text-neutral-50 hover:-translate-y-0.5'
                 }
                 onClick={() => setOpen(true)}
             >

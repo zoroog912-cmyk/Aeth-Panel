@@ -4,7 +4,19 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendarAlt } from '@fortawesome/free-solid-svg-icons';
 import { format } from 'date-fns';
 import tw from 'twin.macro';
+import styled, { css } from 'styled-components/macro';
 import ScheduleCronRow from '@/components/server/schedules/ScheduleCronRow';
+
+type Tone = 'online' | 'pending' | 'neutral';
+
+const StatusPill = styled.p<{ $tone: Tone }>`
+    ${tw`py-1 px-3 rounded-full text-xs uppercase border`};
+    ${(props) => css`
+        background: var(--aeth-tone-${props.$tone}-bg);
+        color: var(--aeth-tone-${props.$tone}-text);
+        border-color: var(--aeth-tone-${props.$tone}-border);
+    `};
+`;
 
 export default ({ schedule }: { schedule: Schedule }) => (
     <>
@@ -18,25 +30,27 @@ export default ({ schedule }: { schedule: Schedule }) => (
             </p>
         </div>
         <div>
-            <p
-                css={[
-                    tw`py-1 px-3 rounded text-xs uppercase text-white sm:hidden`,
-                    schedule.isActive ? tw`bg-green-600` : tw`bg-neutral-400`,
-                ]}
+            <StatusPill
+                $tone={schedule.isActive ? (schedule.isProcessing ? 'pending' : 'online') : 'neutral'}
+                css={tw`sm:hidden`}
             >
                 {schedule.isActive ? 'Active' : 'Inactive'}
-            </p>
+            </StatusPill>
         </div>
         <ScheduleCronRow cron={schedule.cron} css={tw`mx-auto sm:mx-8 w-full sm:w-auto mt-4 sm:mt-0`} />
         <div>
-            <p
-                css={[
-                    tw`py-1 px-3 rounded text-xs uppercase text-white hidden sm:block`,
-                    schedule.isActive && !schedule.isProcessing ? tw`bg-green-600` : tw`bg-neutral-400`,
-                ]}
+            <StatusPill
+                $tone={
+                    schedule.isActive && !schedule.isProcessing
+                        ? 'online'
+                        : schedule.isProcessing
+                        ? 'pending'
+                        : 'neutral'
+                }
+                css={tw`hidden sm:block`}
             >
                 {schedule.isProcessing ? 'Processing' : schedule.isActive ? 'Active' : 'Inactive'}
-            </p>
+            </StatusPill>
         </div>
     </>
 );

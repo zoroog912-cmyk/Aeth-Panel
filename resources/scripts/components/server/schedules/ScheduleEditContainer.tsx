@@ -11,6 +11,7 @@ import useFlash from '@/plugins/useFlash';
 import { ServerContext } from '@/state/server';
 import PageContentBlock from '@/components/elements/PageContentBlock';
 import tw from 'twin.macro';
+import styled, { css } from 'styled-components/macro';
 import { Button } from '@/components/elements/button/index';
 import ScheduleTaskRow from '@/components/server/schedules/ScheduleTaskRow';
 import isEqual from 'react-fast-compare';
@@ -29,15 +30,19 @@ const CronBox = ({ title, value }: { title: string; value: string }) => (
     </div>
 );
 
+type Tone = 'online' | 'offline' | 'neutral';
+
+const TonePill = styled.span<{ $tone: Tone }>`
+    ${tw`inline-flex items-center rounded-full px-2 py-px text-xs ml-4 uppercase border`};
+    ${(props) => css`
+        background: var(--aeth-tone-${props.$tone}-bg);
+        color: var(--aeth-tone-${props.$tone}-text);
+        border-color: var(--aeth-tone-${props.$tone}-border);
+    `};
+`;
+
 const ActivePill = ({ active }: { active: boolean }) => (
-    <span
-        css={[
-            tw`rounded-full px-2 py-px text-xs ml-4 uppercase`,
-            active ? tw`bg-green-600 text-green-100` : tw`bg-red-600 text-red-100`,
-        ]}
-    >
-        {active ? 'Active' : 'Inactive'}
-    </span>
+    <TonePill $tone={active ? 'online' : 'offline'}>{active ? 'Active' : 'Inactive'}</TonePill>
 );
 
 export default () => {
@@ -93,12 +98,10 @@ export default () => {
                                 <h3 css={tw`flex items-center text-neutral-100 text-2xl`}>
                                     {schedule.name}
                                     {schedule.isProcessing ? (
-                                        <span
-                                            css={tw`flex items-center rounded-full px-2 py-px text-xs ml-4 uppercase bg-neutral-600 text-white`}
-                                        >
+                                        <TonePill $tone={'neutral'}>
                                             <Spinner css={tw`w-3! h-3! mr-2`} />
                                             Processing
-                                        </span>
+                                        </TonePill>
                                     ) : (
                                         <ActivePill active={schedule.isActive} />
                                     )}

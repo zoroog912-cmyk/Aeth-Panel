@@ -65,10 +65,7 @@ export default () => {
                         </p>
                     ) : (
                         keys.map((key, index) => (
-                            <GreyRowBox
-                                key={key.identifier}
-                                css={[tw`bg-neutral-600 flex items-center`, index > 0 && tw`mt-2`]}
-                            >
+                            <GreyRowBox key={key.identifier} css={[tw`flex items-center`, index > 0 && tw`mt-2`]}>
                                 <FontAwesomeIcon icon={faKey} css={tw`text-neutral-300`} />
                                 <div css={tw`ml-4 flex-1 overflow-hidden`}>
                                     <p css={tw`text-sm break-words`}>{key.description}</p>

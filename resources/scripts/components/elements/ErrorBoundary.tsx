@@ -24,9 +24,16 @@ class ErrorBoundary extends React.Component<{}, State> {
     render() {
         return this.state.hasError ? (
             <div css={tw`flex items-center justify-center w-full my-4`}>
-                <div css={tw`flex items-center bg-neutral-900 rounded p-3 text-red-500`}>
+                <div
+                    css={tw`flex items-center rounded-xl p-3 border`}
+                    style={{
+                        background: 'var(--aeth-tone-offline-bg)',
+                        borderColor: 'var(--aeth-tone-offline-border)',
+                        color: 'var(--aeth-tone-offline-text)',
+                    }}
+                >
                     <Icon icon={faExclamationTriangle} css={tw`h-4 w-auto mr-2`} />
-                    <p css={tw`text-sm text-neutral-100`}>
+                    <p css={tw`text-sm`}>
                         An error was encountered by the application while rendering this view. Try refreshing the page.
                     </p>
                 </div>
