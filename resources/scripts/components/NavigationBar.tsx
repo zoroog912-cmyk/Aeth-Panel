@@ -1,21 +1,189 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { css } from 'styled-components/macro';
 import { Link, NavLink } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCogs, faLayerGroup, faSignOutAlt, faSearch, faUser } from '@fortawesome/free-solid-svg-icons';
+import { faCogs, faLayerGroup, faSignOutAlt, faUser } from '@fortawesome/free-solid-svg-icons';
 import { useStoreState } from 'easy-peasy';
 import { ApplicationStore } from '@/state';
 import SearchContainer from '@/components/dashboard/search/SearchContainer';
 import tw from 'twin.macro';
-import styled from 'styled-components/macro';
+import styled, { css } from 'styled-components/macro';
 import http from '@/api/http';
 import SpinnerOverlay from '@/components/elements/SpinnerOverlay';
-import Tooltip from '@/components/elements/tooltip/Tooltip';
-import Avatar from '@/components/Avatar';
 import ThemeToggle from '@/components/elements/ThemeToggle';
 
-const NavBar = styled.div`
+interface Props {
+    children?: React.ReactNode;
+}
+
+const SIDEBAR_WIDTH = '230px';
+
+const Sidebar = styled.aside`
+    display: none;
+
+    @media (min-width: 768px) {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        width: ${SIDEBAR_WIDTH};
+        background: var(--aeth-nav-bg);
+        border-right: 1px solid var(--aeth-nav-border);
+        box-shadow: var(--aeth-nav-shadow);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+`;
+
+const SidebarBrand = styled.div`
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 60px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--aeth-border-subtle);
+
+    & > a {
+        padding: 0 10px;
+        font-size: 1.3rem;
+    }
+`;
+
+const SidebarBody = styled.div`
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    padding: 14px 10px;
+    overflow-y: auto;
+`;
+
+const SidebarSection = styled.div`
+    padding: 2px 10px 8px;
+    color: var(--aeth-text-subtle);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+`;
+
+const sidebarItemStyles = css`
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--aeth-nav-text);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, border-color 180ms ease,
+        box-shadow 180ms ease, color 180ms ease;
+
+    svg {
+        width: 15px;
+        height: 15px;
+        flex: none;
+        color: var(--aeth-link);
+        transition: transform 180ms ease;
+    }
+
+    span {
+        color: inherit;
+    }
+
+    &:hover,
+    &.active {
+        color: var(--aeth-active-color);
+        background: var(--aeth-hover-bg);
+        border-color: var(--aeth-card-border);
+        box-shadow: var(--aeth-card-shadow);
+
+        svg {
+            transform: scale(1.12);
+        }
+    }
+
+    &:hover {
+        transform: translateX(2px);
+    }
+
+    &.active {
+        background: var(--aeth-active-bg-gradient);
+        border-color: var(--aeth-active-border);
+        box-shadow: inset 3px 0 0 var(--aeth-link), var(--aeth-card-shadow);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--aeth-focus-ring);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+`;
+
+const SidebarLink = styled.a`
+    ${sidebarItemStyles}
+`;
+
+const SidebarButton = styled.button`
+    ${sidebarItemStyles}
+`;
+
+const SidebarSearch = styled.div`
+    & .navigation-link {
+        ${sidebarItemStyles}
+    }
+`;
+
+const SidebarFooter = styled.div`
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 10px 14px;
+    border-top: 1px solid var(--aeth-border-subtle);
+`;
+
+const SidebarTheme = styled.div`
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 4px 2px 10px;
+    color: var(--aeth-text-subtle);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+`;
+
+const MainContent = styled.div`
+    min-height: 100vh;
+
+    @media (min-width: 768px) {
+        margin-left: ${SIDEBAR_WIDTH};
+    }
+`;
+
+const MobileBar = styled.div`
     position: sticky;
     top: 0;
     z-index: 30;
@@ -25,6 +193,10 @@ const NavBar = styled.div`
     box-shadow: var(--aeth-nav-shadow);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
+
+    @media (min-width: 768px) {
+        display: none;
+    }
 `;
 
 const NavInner = styled.div`
@@ -73,75 +245,18 @@ const Logo = styled(Link)`
     }
 
     @media (max-width: 767px) {
-        padding-left: 6px;
+        padding: 0 8px;
         font-size: 1.32rem;
     }
 `;
 
-const DesktopNavigation = styled.div`
-    ${tw`flex h-full items-center justify-center`};
-
-    & > a,
-    & > button,
-    & > div > .navigation-link,
-    & > .navigation-link {
-        position: relative;
-        ${tw`flex items-center h-full no-underline px-5 cursor-pointer`};
-        color: var(--aeth-nav-text);
-        transition: color 180ms ease, background 180ms ease, transform 180ms ease;
-
-        &::after {
-            content: '';
-            position: absolute;
-            left: 16px;
-            right: 16px;
-            bottom: 9px;
-            height: 2px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #60a5fa, #22d3ee);
-            box-shadow: 0 0 12px var(--aeth-glow-strong);
-            transform: scaleX(0);
-            transform-origin: center;
-            transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        svg {
-            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
-        }
-
-        &:hover,
-        &.active {
-            color: var(--aeth-nav-text-active);
-            background: var(--aeth-nav-hover-bg);
-        }
-
-        &:hover {
-            transform: translateY(-1px);
-        }
-
-        &:hover svg,
-        &.active svg {
-            transform: scale(1.1);
-            filter: drop-shadow(0 0 10px var(--aeth-glow-strong));
-        }
-
-        &:hover::after,
-        &.active::after {
-            transform: scaleX(1);
-        }
-
-        &:focus-visible {
-            outline: none;
-            box-shadow: inset 0 0 0 2px var(--aeth-focus-ring);
-        }
-    }
-
-    & .aeth-theme-toggle {
-        margin: 0 8px;
-    }
+const MobileMenuButton = styled.div`
+    display: none;
+    align-items: center;
+    padding-left: 4px;
 
     @media (max-width: 767px) {
-        display: none;
+        display: flex;
     }
 `;
 
@@ -155,6 +270,45 @@ const MobileActions = styled.div`
     }
 `;
 
+const MobileSearch = styled.div`
+    display: inline-flex;
+
+    & .navigation-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 1px solid var(--aeth-card-border);
+        background: var(--aeth-card-bg);
+        color: var(--aeth-text-strong);
+        cursor: pointer;
+        box-shadow: var(--aeth-card-shadow);
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+
+        svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        &:hover {
+            transform: translateY(-1px);
+            border-color: var(--aeth-card-border-hover);
+            box-shadow: var(--aeth-card-shadow-hover);
+        }
+
+        &:active {
+            transform: scale(0.96);
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--aeth-focus-ring);
+        }
+    }
+`;
+
 const MenuButton = styled.button<{ $open: boolean }>`
     position: relative;
     display: inline-flex;
@@ -162,7 +316,7 @@ const MenuButton = styled.button<{ $open: boolean }>`
     align-items: center;
     justify-content: center;
     gap: 5px;
-    width: 42px;
+    width: 40px;
     height: 40px;
     padding: 0;
     border-radius: 12px;
@@ -298,15 +452,7 @@ const MobileDivider = styled.div`
     background: var(--aeth-border-subtle);
 `;
 
-const MobileSearchRow = styled.div`
-    padding: 0;
-
-    & .navigation-link {
-        ${mobileItemStyles}
-    }
-`;
-
-export default () => {
+export default ({ children }: Props) => {
     const name = useStoreState((state: ApplicationStore) => state.settings.data!.name);
     const rootAdmin = useStoreState((state: ApplicationStore) => state.user.data!.rootAdmin);
     const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -322,83 +468,100 @@ export default () => {
     };
 
     return (
-        <NavBar>
+        <>
             <SpinnerOverlay visible={isLoggingOut} fixed />
-            <NavInner>
-                <div id={'logo'} className={'flex-1'}>
-                    <Logo to={'/'} onClick={() => setMenuOpen(false)}>
-                        {name}
-                    </Logo>
-                </div>
-                <DesktopNavigation>
-                    <SearchContainer />
-                    <Tooltip placement={'bottom'} content={'Dashboard'}>
-                        <NavLink to={'/'} exact>
-                            <FontAwesomeIcon icon={faLayerGroup} />
-                        </NavLink>
-                    </Tooltip>
-                    {rootAdmin && (
-                        <Tooltip placement={'bottom'} content={'Admin'}>
-                            <a href={'/admin'} rel={'noreferrer'}>
-                                <FontAwesomeIcon icon={faCogs} />
-                            </a>
-                        </Tooltip>
-                    )}
-                    <Tooltip placement={'bottom'} content={'Account Settings'}>
-                        <NavLink to={'/account'}>
-                            <span className={'flex items-center w-5 h-5'}>
-                                <Avatar.User />
-                            </span>
-                        </NavLink>
-                    </Tooltip>
-                    <ThemeToggle compact />
-                    <Tooltip placement={'bottom'} content={'Sign Out'}>
-                        <button onClick={onTriggerLogout}>
-                            <FontAwesomeIcon icon={faSignOutAlt} />
-                        </button>
-                    </Tooltip>
-                </DesktopNavigation>
-                <MobileActions>
-                    <ThemeToggle compact />
-                    <MenuButton
-                        type={'button'}
-                        $open={menuOpen}
-                        onClick={() => setMenuOpen((open) => !open)}
-                        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                        aria-expanded={menuOpen}
-                        aria-controls={'mobile-navigation'}
-                    >
-                        <span />
-                        <span />
-                        <span />
-                    </MenuButton>
-                </MobileActions>
-                <MobileMenu id={'mobile-navigation'} $open={menuOpen} aria-hidden={!menuOpen}>
-                    <MobileLink as={NavLink} to={'/'} exact onClick={() => setMenuOpen(false)} aria-label={'Dashboard'}>
+            <Sidebar>
+                <SidebarBrand>
+                    <Logo to={'/'}>{name}</Logo>
+                </SidebarBrand>
+                <SidebarBody>
+                    <SidebarSection>Navigation</SidebarSection>
+                    <SidebarSearch>
+                        <SearchContainer withLabel />
+                    </SidebarSearch>
+                    <SidebarLink as={NavLink} to={'/'} exact>
                         <FontAwesomeIcon icon={faLayerGroup} />
                         Dashboard
-                    </MobileLink>
+                    </SidebarLink>
                     {rootAdmin && (
-                        <MobileLink href={'/admin'} rel={'noreferrer'} onClick={() => setMenuOpen(false)}>
+                        <SidebarLink href={'/admin'} rel={'noreferrer'}>
                             <FontAwesomeIcon icon={faCogs} />
                             Admin Area
-                        </MobileLink>
+                        </SidebarLink>
                     )}
-                    <MobileLink as={NavLink} to={'/account'} onClick={() => setMenuOpen(false)}>
+                    <SidebarLink as={NavLink} to={'/account'}>
                         <FontAwesomeIcon icon={faUser} />
                         Account Settings
-                    </MobileLink>
-                    <MobileDivider />
-                    <MobileSearchRow>
-                        <SearchContainer withLabel />
-                    </MobileSearchRow>
-                    <MobileDivider />
-                    <MobileButton type={'button'} onClick={onTriggerLogout}>
+                    </SidebarLink>
+                </SidebarBody>
+                <SidebarFooter>
+                    <SidebarTheme>
+                        <span>Appearance</span>
+                        <ThemeToggle compact />
+                    </SidebarTheme>
+                    <SidebarButton type={'button'} onClick={onTriggerLogout}>
                         <FontAwesomeIcon icon={faSignOutAlt} />
                         Sign Out
-                    </MobileButton>
-                </MobileMenu>
-            </NavInner>
-        </NavBar>
+                    </SidebarButton>
+                </SidebarFooter>
+            </Sidebar>
+            <MobileBar>
+                <NavInner>
+                    <MobileMenuButton>
+                        <MenuButton
+                            type={'button'}
+                            $open={menuOpen}
+                            onClick={() => setMenuOpen((open) => !open)}
+                            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                            aria-expanded={menuOpen}
+                            aria-controls={'mobile-navigation'}
+                        >
+                            <span />
+                            <span />
+                            <span />
+                        </MenuButton>
+                    </MobileMenuButton>
+                    <div id={'logo'} className={'flex-1'}>
+                        <Logo to={'/'} onClick={() => setMenuOpen(false)}>
+                            {name}
+                        </Logo>
+                    </div>
+                    <MobileActions>
+                        <MobileSearch>
+                            <SearchContainer />
+                        </MobileSearch>
+                        <ThemeToggle compact />
+                    </MobileActions>
+                    <MobileMenu id={'mobile-navigation'} $open={menuOpen} aria-hidden={!menuOpen}>
+                        <MobileLink
+                            as={NavLink}
+                            to={'/'}
+                            exact
+                            onClick={() => setMenuOpen(false)}
+                            aria-label={'Dashboard'}
+                        >
+                            <FontAwesomeIcon icon={faLayerGroup} />
+                            Dashboard
+                        </MobileLink>
+                        {rootAdmin && (
+                            <MobileLink href={'/admin'} rel={'noreferrer'} onClick={() => setMenuOpen(false)}>
+                                <FontAwesomeIcon icon={faCogs} />
+                                Admin Area
+                            </MobileLink>
+                        )}
+                        <MobileLink as={NavLink} to={'/account'} onClick={() => setMenuOpen(false)}>
+                            <FontAwesomeIcon icon={faUser} />
+                            Account Settings
+                        </MobileLink>
+                        <MobileDivider />
+                        <MobileButton type={'button'} onClick={onTriggerLogout}>
+                            <FontAwesomeIcon icon={faSignOutAlt} />
+                            Sign Out
+                        </MobileButton>
+                    </MobileMenu>
+                </NavInner>
+            </MobileBar>
+            <MainContent>{children}</MainContent>
+        </>
     );
 };

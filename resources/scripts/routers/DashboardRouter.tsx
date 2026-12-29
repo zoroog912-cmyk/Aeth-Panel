@@ -13,8 +13,7 @@ export default () => {
     const location = useLocation();
 
     return (
-        <>
-            <NavigationBar />
+        <NavigationBar>
             {location.pathname.startsWith('/account') && (
                 <SubNavigation>
                     <div>
@@ -45,6 +44,6 @@ export default () => {
                     </Switch>
                 </React.Suspense>
             </TransitionRouter>
-        </>
+        </NavigationBar>
     );
 };
