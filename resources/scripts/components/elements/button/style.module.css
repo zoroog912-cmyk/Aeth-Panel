@@ -65,12 +65,12 @@
 }
 
 .primary {
-    color: #f8fbff;
-    background: linear-gradient(160deg, #3b82f6 0%, #2563eb 48%, #1d4ed8 100%);
-    border-color: rgba(147, 197, 253, 0.45);
-    box-shadow: 0 12px 24px -12px rgba(37, 99, 235, 0.9), 0 3px 0 0 #1e3a8a, inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    color: var(--aeth-on-accent);
+    background: var(--aeth-accent-gradient);
+    border-color: var(--aeth-accent-border);
+    box-shadow: 0 12px 24px -12px var(--aeth-glow-strong), 0 3px 0 0 var(--aeth-accent-base),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
     text-shadow: 0 1px 1px rgba(3, 12, 28, 0.45);
-    @apply focus:ring-blue-400 focus:ring-opacity-75;
 
     &.secondary {
         background: var(--aeth-btn-primary-secondary-bg);
@@ -80,26 +80,28 @@
         text-shadow: none;
 
         &:hover:not(:disabled) {
-            background: linear-gradient(160deg, #3b82f6 0%, #2563eb 100%);
-            color: #ffffff;
-            border-color: rgba(147, 197, 253, 0.55);
-            box-shadow: 0 18px 32px -12px rgba(37, 99, 235, 0.95), 0 4px 0 0 #1e3a8a,
+            background: var(--aeth-accent-gradient-compact);
+            color: var(--aeth-on-accent);
+            border-color: var(--aeth-accent-border-strong);
+            box-shadow: 0 18px 32px -12px var(--aeth-accent-shadow-strong), 0 4px 0 0 var(--aeth-accent-base),
                 inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
     }
 
     &:hover:not(:disabled) {
-        background: linear-gradient(160deg, #60a5fa 0%, #3b82f6 48%, #2563eb 100%);
-        box-shadow: 0 18px 32px -12px rgba(37, 99, 235, 1), 0 5px 0 0 #1e3a8a, inset 0 1px 0 rgba(255, 255, 255, 0.34);
+        background: var(--aeth-accent-gradient-hover);
+        box-shadow: 0 18px 32px -12px var(--aeth-accent-shadow-strong), 0 5px 0 0 var(--aeth-accent-base),
+            inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
 
     &:active:not(:disabled) {
-        box-shadow: 0 6px 14px -10px rgba(37, 99, 235, 0.9), 0 1px 0 0 #1e3a8a, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        box-shadow: 0 6px 14px -10px var(--aeth-glow-strong), 0 1px 0 0 var(--aeth-accent-base),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     &:disabled {
-        background: linear-gradient(160deg, #2f5a94, #1e3a8a);
-        color: rgba(219, 234, 254, 0.65);
+        background: var(--aeth-btn-primary-secondary-bg);
+        color: var(--aeth-btn-primary-secondary-text);
     }
 }
 

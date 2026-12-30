@@ -993,14 +993,14 @@ const PrimaryAction = styled.button`
     min-height: 46px;
     padding: 0 20px;
     border-radius: 13px;
-    border: 1px solid rgba(147, 197, 253, 0.36);
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1d8cf8 100%);
-    color: #ffffff;
+    border: 1px solid var(--aeth-accent-border);
+    background: var(--aeth-accent-gradient);
+    color: var(--aeth-on-accent);
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 16px 32px -16px rgba(37, 99, 235, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow: 0 16px 32px -16px var(--aeth-glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, filter 160ms ease;
 
     svg {
@@ -1011,7 +1011,7 @@ const PrimaryAction = styled.button`
     &:hover {
         transform: translateY(-2px);
         filter: brightness(1.08);
-        box-shadow: 0 22px 40px -16px rgba(37, 99, 235, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        box-shadow: 0 22px 40px -16px var(--aeth-glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
 
     &:active {
@@ -1020,7 +1020,7 @@ const PrimaryAction = styled.button`
 
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--aeth-focus-ring), 0 16px 32px -16px rgba(37, 99, 235, 0.85);
+        box-shadow: 0 0 0 4px var(--aeth-focus-ring), 0 16px 32px -16px var(--aeth-glow-strong);
     }
 `;
 

@@ -2,6 +2,8 @@ import React, { forwardRef } from 'react';
 import { Form } from 'formik';
 import styled, { createGlobalStyle, keyframes } from 'styled-components/macro';
 import { Link } from 'react-router-dom';
+import { useStoreState } from 'easy-peasy';
+import { ApplicationStore } from '@/state';
 import FlashMessageRender from '@/components/FlashMessageRender';
 import { ArrowRightIcon, CloudGlyphIcon, LockIcon } from '@/components/auth/AuthIcons';
 
@@ -166,7 +168,7 @@ const Brand = styled.div`
     gap: 12px;
 `;
 
-const LogoMark = styled.div`
+const LogoMark = styled.div<{ $hasLogo?: boolean }>`
     display: flex;
     align-items: center;
     justify-content: center;
@@ -174,9 +176,9 @@ const LogoMark = styled.div`
     width: 46px;
     height: 46px;
     border-radius: 13px;
-    background: var(--aeth-logo-bg);
+    background: ${({ $hasLogo }) => ($hasLogo ? 'transparent' : 'var(--aeth-logo-bg)')};
     color: var(--aeth-logo-color);
-    box-shadow: var(--aeth-logo-shadow);
+    box-shadow: ${({ $hasLogo }) => ($hasLogo ? 'none' : 'var(--aeth-logo-shadow)')};
     transition: box-shadow 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 
     svg {
@@ -184,9 +186,16 @@ const LogoMark = styled.div`
         height: 27px;
     }
 
+    img {
+        width: 100%;
+        height: 100%;
+        border-radius: 13px;
+        object-fit: contain;
+    }
+
     &:hover {
-        transform: translateY(-2px) rotate(-4deg);
-        box-shadow: var(--aeth-logo-shadow-hover);
+        transform: ${({ $hasLogo }) => ($hasLogo ? 'none' : 'translateY(-2px) rotate(-4deg)')};
+        box-shadow: ${({ $hasLogo }) => ($hasLogo ? 'none' : 'var(--aeth-logo-shadow-hover)')};
     }
 
     @media (max-width: 639px) {
@@ -197,6 +206,10 @@ const LogoMark = styled.div`
         svg {
             width: 25px;
             height: 25px;
+        }
+
+        img {
+            border-radius: 12px;
         }
     }
 `;
@@ -453,21 +466,21 @@ const SubmitButton = styled.button`
     min-height: 52px;
     padding: 0 22px;
     border-radius: 14px;
-    border: 1px solid rgba(147, 197, 253, 0.35);
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1d8cf8 100%);
-    color: #ffffff;
+    border: 1px solid var(--aeth-accent-border);
+    background: var(--aeth-accent-gradient);
+    color: var(--aeth-on-accent);
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.01em;
     cursor: pointer;
-    box-shadow: 0 16px 32px -16px rgba(37, 99, 235, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow: 0 16px 32px -16px var(--aeth-glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 
     &:hover:not(:disabled) {
         filter: brightness(1.08);
         transform: translateY(-1px);
-        box-shadow: 0 20px 38px -16px rgba(37, 99, 235, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        box-shadow: 0 20px 38px -16px var(--aeth-glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
 
     &:active:not(:disabled) {
@@ -476,7 +489,7 @@ const SubmitButton = styled.button`
 
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--aeth-focus-ring), 0 16px 32px -16px rgba(37, 99, 235, 0.85);
+        box-shadow: 0 0 0 4px var(--aeth-focus-ring), 0 16px 32px -16px var(--aeth-glow-strong);
     }
 
     &:disabled {
@@ -516,50 +529,64 @@ export const AuthButton = ({ children, isLoading = false, disabled, type = 'subm
     </SubmitButton>
 );
 
-export default forwardRef<HTMLFormElement, Props>(({ title, subtitle, eyebrow, children, ...props }, ref) => (
-    <Page>
-        <HideRecaptchaBadge />
-        <Backdrop />
-        <GridOverlay />
-        <OrbOne />
-        <OrbTwo />
-        <Shell>
-            <Brand aria-label={'AethCloud'}>
-                <LogoMark>
-                    <CloudGlyphIcon />
-                </LogoMark>
-                <BrandCopy>
-                    <BrandName>AethCloud</BrandName>
-                    <BrandTagline>Game Server Hosting Panel</BrandTagline>
-                </BrandCopy>
-            </Brand>
+const LoginFormContainer = forwardRef<HTMLFormElement, Props>(
+    ({ title, subtitle, eyebrow, children, ...props }, ref) => {
+        const siteName = useStoreState((state: ApplicationStore) => state.settings.data?.name) || 'AethCloud';
+        const tagline = useStoreState((state: ApplicationStore) => state.settings.data?.tagline) || '';
+        const logoUrl = useStoreState((state: ApplicationStore) => state.settings.data?.logoUrl);
 
-            <Card>
-                <CardHeader>
-                    <CardEyebrow>
-                        <CardEyebrowDot />
-                        {eyebrow || 'Secure Access'}
-                    </CardEyebrow>
-                    {title ? <Title>{title}</Title> : null}
-                    {subtitle ? <Subtitle>{subtitle}</Subtitle> : null}
-                </CardHeader>
-                <FlashArea>
-                    <FlashMessageRender />
-                </FlashArea>
-                <FormContainer>
-                    <Form noValidate {...props} ref={ref}>
-                        {children}
-                    </Form>
-                </FormContainer>
-            </Card>
+        return (
+            <Page>
+                <HideRecaptchaBadge />
+                <Backdrop />
+                <GridOverlay />
+                <OrbOne />
+                <OrbTwo />
+                <Shell>
+                    <Brand aria-label={siteName}>
+                        <LogoMark $hasLogo={Boolean(logoUrl)}>
+                            {logoUrl ? <img src={logoUrl} alt={''} /> : <CloudGlyphIcon />}
+                        </LogoMark>
+                        <BrandCopy>
+                            <BrandName>{siteName}</BrandName>
+                            {tagline ? <BrandTagline>{tagline}</BrandTagline> : null}
+                        </BrandCopy>
+                    </Brand>
 
-            <Footer>
-                <span>&copy; {new Date().getFullYear()} AethCloud</span>
-                <FooterSecurity>
-                    <LockIcon />
-                    Secure control panel
-                </FooterSecurity>
-            </Footer>
-        </Shell>
-    </Page>
-));
+                    <Card>
+                        <CardHeader>
+                            <CardEyebrow>
+                                <CardEyebrowDot />
+                                {eyebrow || 'Secure Access'}
+                            </CardEyebrow>
+                            {title ? <Title>{title}</Title> : null}
+                            {subtitle ? <Subtitle>{subtitle}</Subtitle> : null}
+                        </CardHeader>
+                        <FlashArea>
+                            <FlashMessageRender />
+                        </FlashArea>
+                        <FormContainer>
+                            <Form noValidate {...props} ref={ref}>
+                                {children}
+                            </Form>
+                        </FormContainer>
+                    </Card>
+
+                    <Footer>
+                        <span>
+                            &copy; {new Date().getFullYear()} {siteName}
+                        </span>
+                        <FooterSecurity>
+                            <LockIcon />
+                            Secure control panel
+                        </FooterSecurity>
+                    </Footer>
+                </Shell>
+            </Page>
+        );
+    }
+);
+
+LoginFormContainer.displayName = 'LoginFormContainer';
+
+export default LoginFormContainer;

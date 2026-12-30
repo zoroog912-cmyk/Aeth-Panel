@@ -205,7 +205,7 @@ const NavInner = styled.div`
     max-width: 1200px;
 `;
 
-const Logo = styled(Link)`
+const Logo = styled(Link)<{ $hasLogo?: boolean }>`
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -222,26 +222,38 @@ const Logo = styled(Link)`
     filter: drop-shadow(0 6px 14px var(--aeth-nav-logo-glow));
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
 
-    &::before {
-        content: '';
-        width: 26px;
-        height: 26px;
+    img {
+        width: 28px;
+        height: 28px;
         flex: none;
-        border-radius: 9px;
-        background: var(--aeth-logo-bg);
-        box-shadow: var(--aeth-logo-shadow);
-        transform: rotate(-6deg);
-        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+        border-radius: 8px;
+        object-fit: contain;
     }
+
+    ${({ $hasLogo }) =>
+        !$hasLogo &&
+        css`
+            &::before {
+                content: '';
+                width: 26px;
+                height: 26px;
+                flex: none;
+                border-radius: 9px;
+                background: var(--aeth-logo-bg);
+                box-shadow: var(--aeth-logo-shadow);
+                transform: rotate(-6deg);
+                transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+            }
+
+            &:hover::before {
+                transform: rotate(6deg) scale(1.06);
+                box-shadow: var(--aeth-logo-shadow-hover);
+            }
+        `}
 
     &:hover {
         transform: translateY(-1px);
         filter: drop-shadow(0 10px 20px var(--aeth-nav-logo-glow));
-    }
-
-    &:hover::before {
-        transform: rotate(6deg) scale(1.06);
-        box-shadow: var(--aeth-logo-shadow-hover);
     }
 
     @media (max-width: 767px) {
@@ -454,6 +466,7 @@ const MobileDivider = styled.div`
 
 export default ({ children }: Props) => {
     const name = useStoreState((state: ApplicationStore) => state.settings.data!.name);
+    const logoUrl = useStoreState((state: ApplicationStore) => state.settings.data!.logoUrl);
     const rootAdmin = useStoreState((state: ApplicationStore) => state.user.data!.rootAdmin);
     const [isLoggingOut, setIsLoggingOut] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
@@ -472,7 +485,10 @@ export default ({ children }: Props) => {
             <SpinnerOverlay visible={isLoggingOut} fixed />
             <Sidebar>
                 <SidebarBrand>
-                    <Logo to={'/'}>{name}</Logo>
+                    <Logo to={'/'} $hasLogo={Boolean(logoUrl)}>
+                        {logoUrl ? <img src={logoUrl} alt={''} /> : null}
+                        {name}
+                    </Logo>
                 </SidebarBrand>
                 <SidebarBody>
                     <SidebarSection>Navigation</SidebarSection>
@@ -522,7 +538,8 @@ export default ({ children }: Props) => {
                         </MenuButton>
                     </MobileMenuButton>
                     <div id={'logo'} className={'flex-1'}>
-                        <Logo to={'/'} onClick={() => setMenuOpen(false)}>
+                        <Logo to={'/'} $hasLogo={Boolean(logoUrl)} onClick={() => setMenuOpen(false)}>
+                            {logoUrl ? <img src={logoUrl} alt={''} /> : null}
                             {name}
                         </Logo>
                     </div>

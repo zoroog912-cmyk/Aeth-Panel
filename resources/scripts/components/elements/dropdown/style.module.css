@@ -57,7 +57,7 @@
     &:focus {
         @apply bg-blue-500 text-blue-50;
         transform: translateX(2px);
-        box-shadow: 0 8px 16px -10px rgba(37, 99, 235, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        box-shadow: 0 8px 16px -10px var(--aeth-glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 
         & svg {
             @apply text-blue-50;

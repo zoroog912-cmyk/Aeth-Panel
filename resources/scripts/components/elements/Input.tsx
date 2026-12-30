@@ -40,8 +40,8 @@ const checkboxStyle = css<Props>`
     }
 
     &:checked {
-        border-color: rgba(147, 197, 253, 0.9);
-        background-color: #2563eb;
+        border-color: var(--aeth-accent-border-strong);
+        background-color: var(--aeth-accent);
         background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M5.707 7.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4a1 1 0 0 0-1.414-1.414L7 8.586 5.707 7.293z'/%3e%3c/svg%3e");
         background-size: 100% 100%;
         box-shadow: 0 0 12px var(--aeth-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);

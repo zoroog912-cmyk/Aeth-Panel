@@ -25,17 +25,17 @@ const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
     ${(props) =>
         ((!props.isSecondary && !props.color) || props.color === 'primary') &&
         css<Props>`
-            border-color: rgba(147, 197, 253, 0.45);
-            background-color: #2563eb;
-            background-image: linear-gradient(160deg, #3b82f6 0%, #2563eb 48%, #1d4ed8 100%);
-            color: #f8fbff;
-            box-shadow: 0 4px 0 rgba(30, 58, 138, 0.75), 0 14px 24px -14px rgba(37, 99, 235, 0.8),
+            border-color: var(--aeth-accent-border);
+            background-color: var(--aeth-accent);
+            background-image: var(--aeth-accent-gradient);
+            color: var(--aeth-on-accent);
+            box-shadow: 0 4px 0 var(--aeth-accent-base-soft), var(--aeth-accent-shadow),
                 inset 0 1px 0 rgba(255, 255, 255, 0.24);
 
             &:hover:not(:disabled) {
                 transform: translateY(-2px);
-                background-image: linear-gradient(160deg, #60a5fa 0%, #3b82f6 48%, #2563eb 100%);
-                box-shadow: 0 6px 0 rgba(30, 58, 138, 0.7), 0 20px 30px -14px rgba(37, 99, 235, 0.85),
+                background-image: var(--aeth-accent-gradient-hover);
+                box-shadow: 0 6px 0 var(--aeth-accent-base-soft), var(--aeth-accent-shadow-strong),
                     inset 0 1px 0 rgba(255, 255, 255, 0.3);
             }
         `};
@@ -143,10 +143,10 @@ const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
                     box-shadow: var(--aeth-btn-primary-secondary-shadow);
 
                     &:hover:not(:disabled) {
-                        border-color: rgba(147, 197, 253, 0.55);
-                        background: linear-gradient(160deg, #3b82f6 0%, #2563eb 100%);
-                        color: #ffffff;
-                        box-shadow: 0 6px 0 rgba(30, 58, 138, 0.7), 0 20px 30px -14px rgba(37, 99, 235, 0.85),
+                        border-color: var(--aeth-accent-border-strong);
+                        background: var(--aeth-accent-gradient-compact);
+                        color: var(--aeth-on-accent);
+                        box-shadow: 0 6px 0 var(--aeth-accent-base-soft), var(--aeth-accent-shadow-strong),
                             inset 0 1px 0 rgba(255, 255, 255, 0.28);
                     }
                 `};

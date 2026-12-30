@@ -40,8 +40,8 @@ const ToggleContainer = styled.div`
     }
 
     & > input[type='checkbox']:checked + label {
-        background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
-        border-color: rgba(147, 197, 253, 0.75);
+        background: var(--aeth-accent-gradient-compact);
+        border-color: var(--aeth-accent-border-strong);
         box-shadow: inset 0 2px 5px rgba(3, 12, 28, 0.4), 0 0 18px var(--aeth-glow);
 
         &::before {

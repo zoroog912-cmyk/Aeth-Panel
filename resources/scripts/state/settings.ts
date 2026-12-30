@@ -1,8 +1,27 @@
 import { action, Action } from 'easy-peasy';
 
+export interface SiteTheme {
+    id: string;
+    name: string;
+    description?: string;
+    mode: 'light' | 'dark';
+    icon?: string;
+    adminIcon?: string;
+    swatches?: string[];
+    themeColor?: string;
+}
+
+export interface SiteThemes {
+    enabled: SiteTheme[];
+    default: string;
+}
+
 export interface SiteSettings {
     name: string;
+    tagline?: string;
+    logoUrl?: string | null;
     locale: string;
+    themes?: SiteThemes;
     recaptcha: {
         enabled: boolean;
         siteKey: string;

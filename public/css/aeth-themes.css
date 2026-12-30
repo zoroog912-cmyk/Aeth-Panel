@@ -1,0 +1,2791 @@
+/*
+ * AethCloud theme presets.
+ * Additional palettes generated from the base light/dark token set.
+ * Loaded after aeth-theme.css; the active preset is selected via html[data-theme].
+ */
+
+html[data-theme='purple'] {
+    color-scheme: light;
+
+    color-scheme: light;
+
+    /* Neutral scale (inverted so existing neutral/gray utilities flip with the theme). */
+    --aeth-neutral-50: 10 31 61;
+    --aeth-neutral-100: 18 44 78;
+    --aeth-neutral-200: 39 66 99;
+    --aeth-neutral-300: 68 96 128;
+    --aeth-neutral-400: 94 122 156;
+    --aeth-neutral-500: 127 151 180;
+    --aeth-neutral-600: 184 203 224;
+    --aeth-neutral-700: 255 255 255;
+    --aeth-neutral-800: 238 244 252;
+    --aeth-neutral-900: 226 237 249;
+
+    --aeth-bg: #f9f2ff;
+    --aeth-bg-soft: #f2e8fc;
+    --aeth-bg-elevated: #ffffff;
+    --aeth-page-backdrop: radial-gradient(1100px 720px at 10% -12%, rgba(160, 61, 250, 0.16), transparent 60%),
+        radial-gradient(940px 680px at 100% 0%, rgba(93, 19, 228, 0.1), transparent 58%),
+        radial-gradient(1000px 820px at 50% 122%, rgba(157, 64, 241, 0.08), transparent 62%),
+        linear-gradient(rgba(148, 42, 230, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 42, 230, 0.035) 1px, transparent 1px);
+    --aeth-grid-line: rgba(148, 42, 230, 0.04);
+
+    --aeth-text: #42255e;
+    --aeth-text-strong: #240b3c;
+    --aeth-text-heading: #240b3c;
+    --aeth-text-muted: #7a5f97;
+    --aeth-text-subtle: #9981b2;
+    --aeth-link: #7c21cc;
+    --aeth-link-hover: #5a1296;
+
+    --aeth-border: rgba(148, 42, 230, 0.16);
+    --aeth-border-strong: rgba(148, 42, 230, 0.34);
+    --aeth-border-subtle: rgba(148, 42, 230, 0.09);
+
+    --aeth-card-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.97) 0%, rgba(247, 240, 255, 0.94) 100%);
+    --aeth-card-bg-hover: linear-gradient(158deg, #ffffff 0%, rgba(242, 231, 254, 0.98) 100%);
+    --aeth-card-header-bg: linear-gradient(180deg, rgba(246, 238, 255, 0.95) 0%, rgba(255, 255, 255, 0.65) 100%);
+    --aeth-card-border: rgba(148, 42, 230, 0.16);
+    --aeth-card-border-hover: rgba(148, 42, 230, 0.4);
+    --aeth-card-highlight: rgba(255, 255, 255, 0.95);
+    --aeth-card-shine: rgba(185, 128, 252, 0.9);
+    --aeth-card-orb: rgba(157, 64, 241, 0.12);
+    --aeth-card-shadow: 0 24px 48px -28px rgba(76, 26, 118, 0.28), 0 10px 22px -18px rgba(148, 42, 230, 0.16),
+        inset 0 1px 0 #ffffff;
+    --aeth-card-shadow-hover: 0 34px 62px -28px rgba(76, 26, 118, 0.34), 0 20px 44px -24px rgba(148, 42, 230, 0.3),
+        inset 0 1px 0 #ffffff;
+
+    --aeth-field-bg: rgba(251, 247, 255, 0.92);
+    --aeth-field-bg-focus: #ffffff;
+    --aeth-field-border: rgba(148, 42, 230, 0.2);
+    --aeth-field-border-hover: rgba(148, 42, 230, 0.42);
+    --aeth-field-text: #2f134a;
+    --aeth-field-placeholder: rgba(114, 84, 143, 0.62);
+    --aeth-field-shadow: inset 0 2px 5px rgba(76, 26, 118, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 0 #ffffff;
+    --aeth-field-focus-shadow: 0 0 0 4px rgba(148, 42, 230, 0.14), 0 12px 30px -20px rgba(148, 42, 230, 0.4);
+    --aeth-field-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(246, 238, 255, 0.55));
+    --aeth-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='%238b22d3' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3e%3c/svg%3e");
+    --aeth-spinner-track: rgba(148, 42, 230, 0.18);
+    --aeth-spinner-head: #942ae6;
+    --aeth-autofill-bg: #f4ebfe;
+    --aeth-autofill-text: #2f134a;
+    --aeth-checkbox-bg: linear-gradient(160deg, #ffffff, #f3e9fe);
+    --aeth-checkbox-border: rgba(148, 42, 230, 0.32);
+    --aeth-checkbox-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(76, 26, 118, 0.16);
+
+    /* AdminLTE code editor (Ace) tokens. */
+    --aeth-editor-bg: #fbf7ff;
+    --aeth-editor-gutter-bg: #f2e8fc;
+    --aeth-editor-gutter-text: #7a5f97;
+    --aeth-editor-text: #2f134a;
+    --aeth-editor-cursor: #942ae6;
+    --aeth-editor-selection: rgba(148, 42, 230, 0.2);
+    --aeth-editor-active-line: rgba(148, 42, 230, 0.07);
+    --aeth-editor-selected-word: rgba(148, 42, 230, 0.12);
+    --aeth-editor-bracket: rgba(148, 42, 230, 0.45);
+    --aeth-editor-keyword: #7c3aed;
+    --aeth-editor-string: #b91c1c;
+    --aeth-editor-comment: #826c98;
+    --aeth-editor-number: #b45309;
+    --aeth-editor-function: #8b22d3;
+    --aeth-editor-variable: #0f766e;
+    --aeth-editor-attribute: #b45309;
+    --aeth-editor-invalid-bg: rgba(220, 38, 38, 0.14);
+    --aeth-editor-invalid-text: #b91c1c;
+
+    --aeth-admin-logo-bg: linear-gradient(160deg, #942ae6 0%, #8b22d3 100%);
+    --aeth-admin-logo-bg-hover: linear-gradient(160deg, #9d40f1 0%, #942ae6 100%);
+    --aeth-admin-logo-color: #ffffff;
+
+    --aeth-nav-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 242, 255, 0.9) 100%);
+    --aeth-nav-border: rgba(148, 42, 230, 0.14);
+    --aeth-nav-shadow: 0 18px 40px -26px rgba(76, 26, 118, 0.3), inset 0 1px 0 #ffffff;
+    --aeth-nav-text: #4a2d66;
+    --aeth-nav-text-active: #240b3c;
+    --aeth-nav-hover-bg: rgba(148, 42, 230, 0.09);
+    --aeth-nav-logo-gradient: linear-gradient(180deg, #461575 0%, #942ae6 100%);
+    --aeth-nav-logo-glow: rgba(148, 42, 230, 0.24);
+
+    --aeth-hover-bg: rgba(148, 42, 230, 0.08);
+    --aeth-hover-bg-strong: rgba(148, 42, 230, 0.14);
+    --aeth-active-bg: rgba(148, 42, 230, 0.15);
+    --aeth-active-border: rgba(148, 42, 230, 0.42);
+    --aeth-active-color: #240b3c;
+
+    --aeth-modal-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(246, 238, 255, 0.99) 100%);
+    --aeth-modal-border: rgba(148, 42, 230, 0.2);
+    --aeth-modal-shadow: 0 46px 90px -34px rgba(48, 16, 74, 0.42), 0 26px 60px -30px rgba(148, 42, 230, 0.26),
+        inset 0 1px 0 #ffffff;
+    --aeth-menu-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.99) 0%, rgba(246, 238, 255, 0.99) 100%);
+    --aeth-overlay-bg: rgba(33, 13, 51, 0.48);
+    --aeth-overlay-glow: rgba(148, 42, 230, 0.12);
+    --aeth-overlay-panel-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(246, 238, 255, 0.99) 100%);
+
+    /* Accent system (primary actions, active states, and focus highlights). */
+    --aeth-accent: #942ae6;
+    --aeth-accent-light: #ab64f6;
+    --aeth-accent-strong: #8b22d3;
+    --aeth-accent-deep: #5d2187;
+    --aeth-accent-soft: rgba(148, 42, 230, 0.14);
+    --aeth-accent-border: rgba(198, 150, 250, 0.45);
+    --aeth-accent-border-strong: rgba(198, 150, 250, 0.55);
+    --aeth-accent-gradient: linear-gradient(160deg, #9d40f1 0%, #942ae6 48%, #8b22d3 100%);
+    --aeth-accent-gradient-hover: linear-gradient(160deg, #ab64f6 0%, #9d40f1 48%, #942ae6 100%);
+    --aeth-accent-gradient-compact: linear-gradient(160deg, #9d40f1 0%, #942ae6 100%);
+    --aeth-accent-gradient-hover-compact: linear-gradient(160deg, #ab64f6 0%, #9d40f1 100%);
+    --aeth-accent-shadow: 0 14px 24px -14px rgba(148, 42, 230, 0.8);
+    --aeth-accent-shadow-strong: 0 20px 30px -14px rgba(148, 42, 230, 0.85);
+    --aeth-accent-base: #5d2187;
+    --aeth-accent-base-soft: rgba(93, 33, 135, 0.75);
+    --aeth-on-accent: #fbf8ff;
+
+    --aeth-glow: rgba(148, 42, 230, 0.3);
+    --aeth-glow-strong: rgba(148, 42, 230, 0.45);
+    --aeth-focus-ring: rgba(148, 42, 230, 0.28);
+    --aeth-heading-shadow: 0 6px 18px rgba(76, 26, 118, 0.08);
+    --aeth-icon-tile-color: #8b22d3;
+    --aeth-active-bg-gradient: linear-gradient(160deg, rgba(148, 42, 230, 0.18), rgba(236, 220, 253, 0.92));
+    --aeth-field-focus-border: rgba(148, 42, 230, 0.85);
+
+    --aeth-mark-bg: rgba(148, 42, 230, 0.18);
+    --aeth-mark-color: #240b3c;
+    --aeth-scroll-track: rgba(230, 215, 246, 0.65);
+    --aeth-scroll-thumb-1: #c8abe6;
+    --aeth-scroll-thumb-2: #ae81da;
+    --aeth-scroll-thumb-hover-1: #ab64f6;
+    --aeth-scroll-thumb-hover-2: #942ae6;
+
+    --aeth-pill-bg: rgba(148, 42, 230, 0.08);
+    --aeth-pill-border: rgba(148, 42, 230, 0.16);
+
+    --aeth-logo-bg: linear-gradient(145deg, #ffffff 0%, #ecdcfd 100%);
+    --aeth-logo-color: #942ae6;
+    --aeth-logo-shadow: 0 14px 34px -14px rgba(148, 42, 230, 0.45), inset 0 1px 0 #ffffff;
+    --aeth-logo-shadow-hover: 0 20px 40px -14px rgba(148, 42, 230, 0.55), inset 0 1px 0 #ffffff;
+
+    /* Shared auth/status hero tokens. */
+    --aeth-auth-page-bg: #f9f2ff;
+    --aeth-auth-text: #240b3c;
+    --aeth-auth-backdrop: radial-gradient(900px 620px at 50% -10%, rgba(160, 61, 250, 0.24), transparent 62%),
+        radial-gradient(820px 640px at 94% 100%, rgba(93, 19, 228, 0.14), transparent 66%),
+        linear-gradient(155deg, #f7eeff 0%, #f0e2fe 48%, #faf6ff 100%);
+    --aeth-auth-grid-line: rgba(148, 42, 230, 0.06);
+    --aeth-auth-brand-name: #240b3c;
+    --aeth-auth-brand-tagline: rgba(84, 50, 118, 0.72);
+    --aeth-auth-card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(247, 241, 255, 0.96) 100%);
+    --aeth-auth-card-border: rgba(148, 42, 230, 0.18);
+    --aeth-auth-card-shadow: 0 40px 90px -36px rgba(48, 16, 74, 0.42), 0 18px 44px -28px rgba(148, 42, 230, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #ffffff;
+    --aeth-auth-card-shine: rgba(185, 128, 252, 0.9);
+    --aeth-auth-card-orb: rgba(157, 64, 241, 0.12);
+    --aeth-auth-eyebrow: rgba(124, 33, 204, 0.9);
+    --aeth-auth-title: #240b3c;
+    --aeth-auth-subtitle: rgba(85, 50, 120, 0.78);
+    --aeth-auth-muted: rgba(111, 80, 140, 0.78);
+    --aeth-auth-label: rgba(72, 38, 106, 0.82);
+    --aeth-auth-field-bg: rgba(250, 247, 255, 0.94);
+    --aeth-auth-field-bg-focus: #ffffff;
+    --aeth-auth-field-border: rgba(148, 42, 230, 0.2);
+    --aeth-auth-field-border-hover: rgba(148, 42, 230, 0.4);
+    --aeth-auth-field-focus-border: rgba(148, 42, 230, 0.85);
+    --aeth-auth-field-text: #2e124a;
+    --aeth-auth-field-placeholder: rgba(114, 84, 143, 0.6);
+    --aeth-auth-icon: rgba(113, 67, 158, 0.78);
+    --aeth-auth-footer: rgba(109, 78, 138, 0.7);
+    --aeth-auth-divider: rgba(148, 42, 230, 0.12);
+    --aeth-auth-link: #7c21cc;
+    --aeth-auth-link-hover: #310c53;
+    --aeth-auth-help: rgba(104, 72, 134, 0.78);
+    --aeth-auth-field-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(76, 26, 118, 0.08);
+    --aeth-auth-field-focus-shadow: 0 0 0 4px rgba(148, 42, 230, 0.14), 0 14px 30px -20px rgba(148, 42, 230, 0.4);
+    --aeth-auth-error-text: #d64545;
+    --aeth-auth-notice-text: #a16207;
+    --aeth-auth-error-border: rgba(220, 38, 38, 0.65);
+    --aeth-auth-error-border-hover: rgba(220, 38, 38, 0.8);
+    --aeth-auth-error-focus: rgba(220, 38, 38, 0.85);
+    --aeth-auth-error-ring: rgba(220, 38, 38, 0.14);
+    --aeth-orb-blue: rgba(171, 100, 246, 0.24);
+    --aeth-orb-blue-soft: rgba(148, 42, 230, 0.06);
+    --aeth-orb-cyan: rgba(93, 19, 228, 0.16);
+    --aeth-orb-navy: rgba(139, 34, 211, 0.04);
+
+    /* Public server status page tokens. */
+    --aeth-status-page-bg: #f9f3ff;
+    --aeth-status-text: #240b3c;
+    --aeth-status-backdrop: radial-gradient(1000px 660px at 50% -12%, rgba(160, 61, 250, 0.26), transparent 62%),
+        radial-gradient(820px 640px at 96% 100%, rgba(93, 19, 228, 0.16), transparent 66%),
+        linear-gradient(155deg, #f7eeff 0%, #f0e3fe 48%, #fbf7ff 100%);
+    --aeth-status-grid-line: rgba(148, 42, 230, 0.07);
+    --aeth-status-floor-line: rgba(148, 42, 230, 0.16);
+    --aeth-status-cube-border: rgba(148, 42, 230, 0.32);
+    --aeth-status-cube-bg: linear-gradient(135deg, rgba(157, 64, 241, 0.2), rgba(93, 19, 228, 0.04));
+    --aeth-status-cube-shadow: inset 0 0 24px rgba(171, 100, 246, 0.16);
+    --aeth-status-card-bg: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(247, 240, 255, 0.94) 62%,
+        rgba(243, 233, 254, 0.96) 100%
+    );
+    --aeth-status-card-border: rgba(148, 42, 230, 0.18);
+    --aeth-status-card-border-hover: rgba(148, 42, 230, 0.42);
+    --aeth-status-card-shadow: 0 50px 110px -44px rgba(48, 16, 74, 0.36), 0 26px 64px -34px rgba(148, 42, 230, 0.26),
+        0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #ffffff;
+    --aeth-status-card-shadow-hover: 0 60px 130px -44px rgba(48, 16, 74, 0.42),
+        0 34px 74px -32px rgba(148, 42, 230, 0.34), 0 0 0 1px rgba(148, 42, 230, 0.2), inset 0 1px 0 #ffffff;
+    --aeth-status-shine: rgba(185, 128, 252, 0.92);
+    --aeth-status-glare: rgba(198, 150, 250, 0.16);
+    --aeth-status-glare-soft: rgba(171, 100, 246, 0.05);
+    --aeth-status-panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(246, 238, 255, 0.92));
+    --aeth-status-panel-border: rgba(148, 42, 230, 0.16);
+    --aeth-status-panel-hover-border: rgba(148, 42, 230, 0.42);
+    --aeth-status-panel-shadow: 0 16px 30px -16px rgba(48, 16, 74, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-panel-hover-shadow: 0 20px 36px -14px rgba(148, 42, 230, 0.3), inset 0 1px 0 #ffffff;
+    --aeth-status-panel-hover-text: #240b3c;
+    --aeth-status-label: #6c2ea5;
+    --aeth-status-badge-shadow: inset 0 1px 0 #ffffff, 0 10px 22px -14px rgba(48, 16, 74, 0.22);
+    --aeth-status-divider: rgba(148, 42, 230, 0.12);
+    --aeth-status-copy-hover-text: #240b3c;
+    --aeth-status-state-icon-shadow: 0 24px 44px -20px rgba(48, 16, 74, 0.25), inset 0 1px 0 #ffffff;
+    --aeth-status-ghost-hover-text: #240b3c;
+    --aeth-status-action-hover-text: #5a1296;
+    --aeth-status-tile-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 236, 255, 0.9) 100%);
+    --aeth-status-tile-bg-hover: linear-gradient(158deg, #ffffff 0%, rgba(239, 226, 254, 0.96) 100%);
+    --aeth-status-tile-border: rgba(148, 42, 230, 0.14);
+    --aeth-status-tile-border-hover: rgba(148, 42, 230, 0.42);
+    --aeth-status-tile-shadow: 0 22px 40px -26px rgba(48, 16, 74, 0.3), inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(148, 42, 230, 0.06);
+    --aeth-status-tile-shadow-hover: 0 30px 54px -24px rgba(48, 16, 74, 0.34), 0 20px 44px -22px rgba(148, 42, 230, 0.26),
+        inset 0 1px 0 #ffffff;
+    --aeth-status-chip-bg: rgba(255, 255, 255, 0.85);
+    --aeth-status-chip-border: rgba(148, 42, 230, 0.18);
+    --aeth-status-chip-text: rgba(67, 26, 106, 0.9);
+    --aeth-status-chip-muted: rgba(111, 80, 140, 0.75);
+    --aeth-status-code-bg: rgba(148, 42, 230, 0.06);
+    --aeth-status-code-border: rgba(148, 42, 230, 0.14);
+    --aeth-status-code-text: #7c21cc;
+    --aeth-status-meta: rgba(99, 68, 130, 0.9);
+    --aeth-status-meta-strong: #3a185c;
+    --aeth-status-sub: rgba(111, 80, 140, 0.8);
+    --aeth-status-footer: rgba(115, 85, 143, 0.78);
+    --aeth-status-action-bg: linear-gradient(160deg, #ffffff, #f6ecff);
+    --aeth-status-action-text: #3a165c;
+    --aeth-status-action-shadow: 0 12px 26px -14px rgba(48, 16, 74, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-action-hover-bg: linear-gradient(160deg, #f7efff, #ecdcfd);
+    --aeth-status-action-hover-shadow: 0 18px 34px -14px rgba(148, 42, 230, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-action-border: rgba(148, 42, 230, 0.2);
+    --aeth-status-action-border-hover: rgba(148, 42, 230, 0.5);
+    --aeth-status-ghost-bg: rgba(255, 255, 255, 0.75);
+    --aeth-status-ghost-hover-bg: rgba(236, 220, 253, 0.9);
+    --aeth-status-ghost-text: #3a185c;
+    --aeth-status-icon-bg: linear-gradient(150deg, rgba(157, 64, 241, 0.22), rgba(255, 255, 255, 0.9));
+    --aeth-status-icon-shadow: 0 12px 22px -12px rgba(48, 16, 74, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-icon-hover-shadow: 0 16px 26px -12px rgba(148, 42, 230, 0.34), inset 0 1px 0 #ffffff;
+    --aeth-status-copy-bg: linear-gradient(160deg, #ffffff, #f6ecff);
+    --aeth-status-copy-border: rgba(148, 42, 230, 0.2);
+    --aeth-status-copy-text: #3a185c;
+    --aeth-status-copy-shadow: 0 8px 16px -10px rgba(48, 16, 74, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-copy-copied-bg: linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(236, 253, 245, 0.95));
+    --aeth-status-copy-copied-border: rgba(16, 185, 129, 0.45);
+    --aeth-status-copy-copied-text: #047857;
+    --aeth-status-loader-border: rgba(148, 42, 230, 0.16);
+    --aeth-status-loader-shadow: 0 0 26px -6px rgba(148, 42, 230, 0.4);
+    --aeth-status-live-text: #3a185c;
+    --aeth-status-live-muted: rgba(111, 80, 140, 0.7);
+
+    --aeth-tone-online-text: #047857;
+    --aeth-tone-online-dot: #10b981;
+    --aeth-tone-online-bg: rgba(16, 185, 129, 0.12);
+    --aeth-tone-online-border: rgba(16, 185, 129, 0.35);
+    --aeth-tone-pending-text: #b45309;
+    --aeth-tone-pending-dot: #f59e0b;
+    --aeth-tone-pending-bg: rgba(245, 158, 11, 0.12);
+    --aeth-tone-pending-border: rgba(245, 158, 11, 0.38);
+    --aeth-tone-offline-text: #be123c;
+    --aeth-tone-offline-dot: #f43f5e;
+    --aeth-tone-offline-bg: rgba(244, 63, 94, 0.1);
+    --aeth-tone-offline-border: rgba(251, 113, 133, 0.38);
+    --aeth-tone-suspended-text: #c2410c;
+    --aeth-tone-suspended-dot: #f97316;
+    --aeth-tone-suspended-bg: rgba(249, 115, 22, 0.1);
+    --aeth-tone-suspended-border: rgba(251, 146, 60, 0.38);
+    --aeth-tone-neutral-text: #8b22d3;
+    --aeth-tone-neutral-dot: #9d40f1;
+    --aeth-tone-neutral-bg: rgba(148, 42, 230, 0.1);
+    --aeth-tone-neutral-border: rgba(171, 100, 246, 0.38);
+
+    /* Elevated secondary button tokens. */
+    --aeth-btn-text-1: #ffffff;
+    --aeth-btn-text-2: #f4ebfe;
+    --aeth-btn-text-3: #ecd9fe;
+    --aeth-btn-text-color: #2f134a;
+    --aeth-btn-text-border: rgba(148, 42, 230, 0.24);
+    --aeth-btn-text-base: #d2bae9;
+    --aeth-btn-text-bg: linear-gradient(160deg, #ffffff 0%, #f5ebfe 55%, #eedcfe 100%);
+    --aeth-btn-text-hover-bg: linear-gradient(160deg, #fbf7ff 0%, #f0e3fe 55%, #e5d0fa 100%);
+    --aeth-btn-text-disabled-bg: linear-gradient(160deg, #f0e8f7, #e3d8ef);
+    --aeth-btn-text-shadow: 0 12px 24px -14px rgba(48, 16, 74, 0.24), 0 3px 0 0 #d2bae9, inset 0 1px 0 #ffffff;
+    --aeth-btn-text-hover-1: #ffffff;
+    --aeth-btn-text-hover-2: #f2e5fe;
+    --aeth-btn-text-hover-3: #e5d0fa;
+    --aeth-btn-text-disabled-1: #f0e8f7;
+    --aeth-btn-text-disabled-2: #e3d8ef;
+    --aeth-btn-text-disabled-color: rgba(104, 73, 134, 0.6);
+    --aeth-btn-text-hover-shadow: 0 18px 30px -14px rgba(48, 16, 74, 0.26), 0 5px 0 0 #c4aade, inset 0 1px 0 #ffffff;
+    --aeth-btn-text-active-shadow: 0 5px 12px -10px rgba(48, 16, 74, 0.3), 0 1px 0 0 #d2bae9,
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --aeth-btn-secondary-text: #8b22d3;
+    --aeth-btn-secondary-border: rgba(148, 42, 230, 0.3);
+    --aeth-btn-secondary-bg: rgba(148, 42, 230, 0.07);
+    --aeth-btn-secondary-hover-bg: linear-gradient(160deg, #f7efff, #ecdcfd);
+    --aeth-btn-secondary-hover-color: #240b3c;
+    --aeth-btn-secondary-hover-border: rgba(148, 42, 230, 0.55);
+    --aeth-btn-secondary-hover-shadow: 0 18px 32px -14px rgba(48, 16, 74, 0.26), 0 4px 0 0 #c4aade,
+        inset 0 1px 0 #ffffff;
+    --aeth-btn-secondary-shadow: 0 8px 18px -14px rgba(48, 16, 74, 0.24), inset 0 1px 0 #ffffff;
+    --aeth-btn-primary-secondary-text: #8b22d3;
+    --aeth-btn-primary-secondary-bg: rgba(148, 42, 230, 0.07);
+    --aeth-btn-primary-secondary-border: rgba(148, 42, 230, 0.34);
+    --aeth-btn-primary-secondary-shadow: 0 8px 18px -14px rgba(48, 16, 74, 0.24), inset 0 1px 0 #ffffff;
+    --aeth-btn-danger-secondary-text: #be123c;
+    --aeth-btn-danger-secondary-bg: rgba(225, 29, 72, 0.07);
+    --aeth-btn-danger-secondary-border: rgba(225, 29, 72, 0.34);
+    --aeth-btn-danger-secondary-shadow: 0 8px 18px -14px rgba(48, 16, 74, 0.24), inset 0 1px 0 #ffffff;
+}
+
+html[data-theme='yellow'] {
+    color-scheme: light;
+
+    color-scheme: light;
+
+    /* Neutral scale (inverted so existing neutral/gray utilities flip with the theme). */
+    --aeth-neutral-50: 10 31 61;
+    --aeth-neutral-100: 18 44 78;
+    --aeth-neutral-200: 39 66 99;
+    --aeth-neutral-300: 68 96 128;
+    --aeth-neutral-400: 94 122 156;
+    --aeth-neutral-500: 127 151 180;
+    --aeth-neutral-600: 184 203 224;
+    --aeth-neutral-700: 255 255 255;
+    --aeth-neutral-800: 238 244 252;
+    --aeth-neutral-900: 226 237 249;
+
+    --aeth-bg: #fefbf3;
+    --aeth-bg-soft: #fcf5e8;
+    --aeth-bg-elevated: #ffffff;
+    --aeth-page-backdrop: radial-gradient(1100px 720px at 10% -12%, rgba(219, 155, 12, 0.16), transparent 60%),
+        radial-gradient(940px 680px at 100% 0%, rgba(164, 95, 18, 0.1), transparent 58%),
+        radial-gradient(1000px 820px at 50% 122%, rgba(205, 149, 20, 0.08), transparent 62%),
+        linear-gradient(rgba(176, 135, 25, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(176, 135, 25, 0.035) 1px, transparent 1px);
+    --aeth-grid-line: rgba(176, 135, 25, 0.04);
+
+    --aeth-text: #57492d;
+    --aeth-text-strong: #2f2718;
+    --aeth-text-heading: #2f2718;
+    --aeth-text-muted: #968360;
+    --aeth-text-subtle: #b0a183;
+    --aeth-link: #936f1c;
+    --aeth-link-hover: #52472a;
+
+    --aeth-border: rgba(176, 135, 25, 0.16);
+    --aeth-border-strong: rgba(176, 135, 25, 0.34);
+    --aeth-border-subtle: rgba(176, 135, 25, 0.09);
+
+    --aeth-card-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.97) 0%, rgba(254, 249, 241, 0.94) 100%);
+    --aeth-card-bg-hover: linear-gradient(158deg, #ffffff 0%, rgba(254, 246, 231, 0.98) 100%);
+    --aeth-card-header-bg: linear-gradient(180deg, rgba(254, 249, 239, 0.95) 0%, rgba(255, 255, 255, 0.65) 100%);
+    --aeth-card-border: rgba(176, 135, 25, 0.16);
+    --aeth-card-border-hover: rgba(176, 135, 25, 0.4);
+    --aeth-card-highlight: rgba(255, 255, 255, 0.95);
+    --aeth-card-shine: rgba(248, 205, 132, 0.9);
+    --aeth-card-orb: rgba(205, 149, 20, 0.12);
+    --aeth-card-shadow: 0 24px 48px -28px rgba(70, 60, 36, 0.28), 0 10px 22px -18px rgba(176, 135, 25, 0.16),
+        inset 0 1px 0 #ffffff;
+    --aeth-card-shadow-hover: 0 34px 62px -28px rgba(70, 60, 36, 0.34), 0 20px 44px -24px rgba(176, 135, 25, 0.3),
+        inset 0 1px 0 #ffffff;
+
+    --aeth-field-bg: rgba(255, 252, 247, 0.92);
+    --aeth-field-bg-focus: #ffffff;
+    --aeth-field-border: rgba(176, 135, 25, 0.2);
+    --aeth-field-border-hover: rgba(176, 135, 25, 0.42);
+    --aeth-field-text: #2d2617;
+    --aeth-field-placeholder: rgba(142, 123, 85, 0.62);
+    --aeth-field-shadow: inset 0 2px 5px rgba(70, 60, 36, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 0 #ffffff;
+    --aeth-field-focus-shadow: 0 0 0 4px rgba(176, 135, 25, 0.14), 0 12px 30px -20px rgba(176, 135, 25, 0.4);
+    --aeth-field-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(254, 249, 239, 0.55));
+    --aeth-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='%23997b1c' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3e%3c/svg%3e");
+    --aeth-spinner-track: rgba(176, 135, 25, 0.18);
+    --aeth-spinner-head: #b08719;
+    --aeth-autofill-bg: #fef8eb;
+    --aeth-autofill-text: #2d2617;
+    --aeth-checkbox-bg: linear-gradient(160deg, #ffffff, #fef7e9);
+    --aeth-checkbox-border: rgba(176, 135, 25, 0.32);
+    --aeth-checkbox-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(70, 60, 36, 0.16);
+
+    /* AdminLTE code editor (Ace) tokens. */
+    --aeth-editor-bg: #fffcf7;
+    --aeth-editor-gutter-bg: #fcf5e8;
+    --aeth-editor-gutter-text: #968360;
+    --aeth-editor-text: #2d2617;
+    --aeth-editor-cursor: #b08719;
+    --aeth-editor-selection: rgba(176, 135, 25, 0.2);
+    --aeth-editor-active-line: rgba(176, 135, 25, 0.07);
+    --aeth-editor-selected-word: rgba(176, 135, 25, 0.12);
+    --aeth-editor-bracket: rgba(176, 135, 25, 0.45);
+    --aeth-editor-keyword: #7c3aed;
+    --aeth-editor-string: #b91c1c;
+    --aeth-editor-comment: #97896d;
+    --aeth-editor-number: #b45309;
+    --aeth-editor-function: #997b1c;
+    --aeth-editor-variable: #0f766e;
+    --aeth-editor-attribute: #b45309;
+    --aeth-editor-invalid-bg: rgba(220, 38, 38, 0.14);
+    --aeth-editor-invalid-text: #b91c1c;
+
+    --aeth-admin-logo-bg: linear-gradient(160deg, #b08719 0%, #997b1c 100%);
+    --aeth-admin-logo-bg-hover: linear-gradient(160deg, #cd9514 0%, #b08719 100%);
+    --aeth-admin-logo-color: #ffffff;
+
+    --aeth-nav-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 250, 243, 0.9) 100%);
+    --aeth-nav-border: rgba(176, 135, 25, 0.14);
+    --aeth-nav-shadow: 0 18px 40px -26px rgba(70, 60, 36, 0.3), inset 0 1px 0 #ffffff;
+    --aeth-nav-text: #625232;
+    --aeth-nav-text-active: #2f2718;
+    --aeth-nav-hover-bg: rgba(176, 135, 25, 0.09);
+    --aeth-nav-logo-gradient: linear-gradient(180deg, #433923 0%, #b08719 100%);
+    --aeth-nav-logo-glow: rgba(176, 135, 25, 0.24);
+
+    --aeth-hover-bg: rgba(176, 135, 25, 0.08);
+    --aeth-hover-bg-strong: rgba(176, 135, 25, 0.14);
+    --aeth-active-bg: rgba(176, 135, 25, 0.15);
+    --aeth-active-border: rgba(176, 135, 25, 0.42);
+    --aeth-active-color: #2f2718;
+
+    --aeth-modal-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(254, 249, 239, 0.99) 100%);
+    --aeth-modal-border: rgba(176, 135, 25, 0.2);
+    --aeth-modal-shadow: 0 46px 90px -34px rgba(44, 38, 23, 0.42), 0 26px 60px -30px rgba(176, 135, 25, 0.26),
+        inset 0 1px 0 #ffffff;
+    --aeth-menu-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.99) 0%, rgba(254, 249, 239, 0.99) 100%);
+    --aeth-overlay-bg: rgba(42, 36, 22, 0.48);
+    --aeth-overlay-glow: rgba(176, 135, 25, 0.12);
+    --aeth-overlay-panel-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(254, 249, 239, 0.99) 100%);
+
+    /* Accent system (primary actions, active states, and focus highlights). */
+    --aeth-accent: #b08719;
+    --aeth-accent-light: #eba115;
+    --aeth-accent-strong: #997b1c;
+    --aeth-accent-deep: #52482a;
+    --aeth-accent-soft: rgba(176, 135, 25, 0.14);
+    --aeth-accent-border: rgba(248, 214, 152, 0.45);
+    --aeth-accent-border-strong: rgba(248, 214, 152, 0.55);
+    --aeth-accent-gradient: linear-gradient(160deg, #cd9514 0%, #b08719 48%, #997b1c 100%);
+    --aeth-accent-gradient-hover: linear-gradient(160deg, #eba115 0%, #cd9514 48%, #b08719 100%);
+    --aeth-accent-gradient-compact: linear-gradient(160deg, #cd9514 0%, #b08719 100%);
+    --aeth-accent-gradient-hover-compact: linear-gradient(160deg, #eba115 0%, #cd9514 100%);
+    --aeth-accent-shadow: 0 14px 24px -14px rgba(176, 135, 25, 0.8);
+    --aeth-accent-shadow-strong: 0 20px 30px -14px rgba(176, 135, 25, 0.85);
+    --aeth-accent-base: #52482a;
+    --aeth-accent-base-soft: rgba(82, 72, 42, 0.75);
+    --aeth-on-accent: #fffdf8;
+
+    --aeth-glow: rgba(176, 135, 25, 0.3);
+    --aeth-glow-strong: rgba(176, 135, 25, 0.45);
+    --aeth-focus-ring: rgba(176, 135, 25, 0.28);
+    --aeth-heading-shadow: 0 6px 18px rgba(70, 60, 36, 0.08);
+    --aeth-icon-tile-color: #997b1c;
+    --aeth-active-bg-gradient: linear-gradient(160deg, rgba(176, 135, 25, 0.18), rgba(252, 242, 221, 0.92));
+    --aeth-field-focus-border: rgba(176, 135, 25, 0.85);
+
+    --aeth-mark-bg: rgba(176, 135, 25, 0.18);
+    --aeth-mark-color: #2f2718;
+    --aeth-scroll-track: rgba(245, 235, 216, 0.65);
+    --aeth-scroll-thumb-1: #e5d2ac;
+    --aeth-scroll-thumb-2: #c1973f;
+    --aeth-scroll-thumb-hover-1: #eba115;
+    --aeth-scroll-thumb-hover-2: #b08719;
+
+    --aeth-pill-bg: rgba(176, 135, 25, 0.08);
+    --aeth-pill-border: rgba(176, 135, 25, 0.16);
+
+    --aeth-logo-bg: linear-gradient(145deg, #ffffff 0%, #fcf2dd 100%);
+    --aeth-logo-color: #b08719;
+    --aeth-logo-shadow: 0 14px 34px -14px rgba(176, 135, 25, 0.45), inset 0 1px 0 #ffffff;
+    --aeth-logo-shadow-hover: 0 20px 40px -14px rgba(176, 135, 25, 0.55), inset 0 1px 0 #ffffff;
+
+    /* Shared auth/status hero tokens. */
+    --aeth-auth-page-bg: #fefbf3;
+    --aeth-auth-text: #2f2718;
+    --aeth-auth-backdrop: radial-gradient(900px 620px at 50% -10%, rgba(219, 155, 12, 0.24), transparent 62%),
+        radial-gradient(820px 640px at 94% 100%, rgba(164, 95, 18, 0.14), transparent 66%),
+        linear-gradient(155deg, #fef9ef 0%, #fef4e2 48%, #fffcf6 100%);
+    --aeth-auth-grid-line: rgba(176, 135, 25, 0.06);
+    --aeth-auth-brand-name: #2f2718;
+    --aeth-auth-brand-tagline: rgba(111, 93, 57, 0.72);
+    --aeth-auth-card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(254, 250, 242, 0.96) 100%);
+    --aeth-auth-card-border: rgba(176, 135, 25, 0.18);
+    --aeth-auth-card-shadow: 0 40px 90px -36px rgba(44, 38, 23, 0.42), 0 18px 44px -28px rgba(176, 135, 25, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #ffffff;
+    --aeth-auth-card-shine: rgba(248, 205, 132, 0.9);
+    --aeth-auth-card-orb: rgba(205, 149, 20, 0.12);
+    --aeth-auth-eyebrow: rgba(147, 111, 28, 0.9);
+    --aeth-auth-title: #2f2718;
+    --aeth-auth-subtitle: rgba(112, 94, 58, 0.78);
+    --aeth-auth-muted: rgba(139, 120, 81, 0.78);
+    --aeth-auth-label: rgba(95, 80, 49, 0.82);
+    --aeth-auth-field-bg: rgba(255, 251, 247, 0.94);
+    --aeth-auth-field-bg-focus: #ffffff;
+    --aeth-auth-field-border: rgba(176, 135, 25, 0.2);
+    --aeth-auth-field-border-hover: rgba(176, 135, 25, 0.4);
+    --aeth-auth-field-focus-border: rgba(176, 135, 25, 0.85);
+    --aeth-auth-field-text: #2d2617;
+    --aeth-auth-field-placeholder: rgba(142, 123, 85, 0.6);
+    --aeth-auth-icon: rgba(155, 128, 70, 0.78);
+    --aeth-auth-footer: rgba(137, 118, 79, 0.7);
+    --aeth-auth-divider: rgba(176, 135, 25, 0.12);
+    --aeth-auth-link: #936f1c;
+    --aeth-auth-link-hover: #2e2718;
+    --aeth-auth-help: rgba(133, 114, 73, 0.78);
+    --aeth-auth-field-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(70, 60, 36, 0.08);
+    --aeth-auth-field-focus-shadow: 0 0 0 4px rgba(176, 135, 25, 0.14), 0 14px 30px -20px rgba(176, 135, 25, 0.4);
+    --aeth-auth-error-text: #d64545;
+    --aeth-auth-notice-text: #a16207;
+    --aeth-auth-error-border: rgba(220, 38, 38, 0.65);
+    --aeth-auth-error-border-hover: rgba(220, 38, 38, 0.8);
+    --aeth-auth-error-focus: rgba(220, 38, 38, 0.85);
+    --aeth-auth-error-ring: rgba(220, 38, 38, 0.14);
+    --aeth-orb-blue: rgba(235, 161, 21, 0.24);
+    --aeth-orb-blue-soft: rgba(176, 135, 25, 0.06);
+    --aeth-orb-cyan: rgba(164, 95, 18, 0.16);
+    --aeth-orb-navy: rgba(153, 123, 28, 0.04);
+
+    /* Public server status page tokens. */
+    --aeth-status-page-bg: #fefbf4;
+    --aeth-status-text: #2f2718;
+    --aeth-status-backdrop: radial-gradient(1000px 660px at 50% -12%, rgba(219, 155, 12, 0.26), transparent 62%),
+        radial-gradient(820px 640px at 96% 100%, rgba(164, 95, 18, 0.16), transparent 66%),
+        linear-gradient(155deg, #fef9ef 0%, #fef5e3 48%, #fffcf7 100%);
+    --aeth-status-grid-line: rgba(176, 135, 25, 0.07);
+    --aeth-status-floor-line: rgba(176, 135, 25, 0.16);
+    --aeth-status-cube-border: rgba(176, 135, 25, 0.32);
+    --aeth-status-cube-bg: linear-gradient(135deg, rgba(205, 149, 20, 0.2), rgba(164, 95, 18, 0.04));
+    --aeth-status-cube-shadow: inset 0 0 24px rgba(235, 161, 21, 0.16);
+    --aeth-status-card-bg: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(254, 249, 241, 0.94) 62%,
+        rgba(254, 247, 233, 0.96) 100%
+    );
+    --aeth-status-card-border: rgba(176, 135, 25, 0.18);
+    --aeth-status-card-border-hover: rgba(176, 135, 25, 0.42);
+    --aeth-status-card-shadow: 0 50px 110px -44px rgba(44, 38, 23, 0.36), 0 26px 64px -34px rgba(176, 135, 25, 0.26),
+        0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #ffffff;
+    --aeth-status-card-shadow-hover: 0 60px 130px -44px rgba(44, 38, 23, 0.42),
+        0 34px 74px -32px rgba(176, 135, 25, 0.34), 0 0 0 1px rgba(176, 135, 25, 0.2), inset 0 1px 0 #ffffff;
+    --aeth-status-shine: rgba(248, 205, 132, 0.92);
+    --aeth-status-glare: rgba(248, 214, 152, 0.16);
+    --aeth-status-glare-soft: rgba(235, 161, 21, 0.05);
+    --aeth-status-panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(254, 249, 239, 0.92));
+    --aeth-status-panel-border: rgba(176, 135, 25, 0.16);
+    --aeth-status-panel-hover-border: rgba(176, 135, 25, 0.42);
+    --aeth-status-panel-shadow: 0 16px 30px -16px rgba(44, 38, 23, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-panel-hover-shadow: 0 20px 36px -14px rgba(176, 135, 25, 0.3), inset 0 1px 0 #ffffff;
+    --aeth-status-panel-hover-text: #2f2718;
+    --aeth-status-label: #675735;
+    --aeth-status-badge-shadow: inset 0 1px 0 #ffffff, 0 10px 22px -14px rgba(44, 38, 23, 0.22);
+    --aeth-status-divider: rgba(176, 135, 25, 0.12);
+    --aeth-status-copy-hover-text: #2f2718;
+    --aeth-status-state-icon-shadow: 0 24px 44px -20px rgba(44, 38, 23, 0.25), inset 0 1px 0 #ffffff;
+    --aeth-status-ghost-hover-text: #2f2718;
+    --aeth-status-action-hover-text: #52472a;
+    --aeth-status-tile-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 248, 237, 0.9) 100%);
+    --aeth-status-tile-bg-hover: linear-gradient(158deg, #ffffff 0%, rgba(254, 244, 226, 0.96) 100%);
+    --aeth-status-tile-border: rgba(176, 135, 25, 0.14);
+    --aeth-status-tile-border-hover: rgba(176, 135, 25, 0.42);
+    --aeth-status-tile-shadow: 0 22px 40px -26px rgba(44, 38, 23, 0.3), inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(176, 135, 25, 0.06);
+    --aeth-status-tile-shadow-hover: 0 30px 54px -24px rgba(44, 38, 23, 0.34), 0 20px 44px -22px rgba(176, 135, 25, 0.26),
+        inset 0 1px 0 #ffffff;
+    --aeth-status-chip-bg: rgba(255, 255, 255, 0.85);
+    --aeth-status-chip-border: rgba(176, 135, 25, 0.18);
+    --aeth-status-chip-text: rgba(64, 54, 33, 0.9);
+    --aeth-status-chip-muted: rgba(139, 120, 81, 0.75);
+    --aeth-status-code-bg: rgba(176, 135, 25, 0.06);
+    --aeth-status-code-border: rgba(176, 135, 25, 0.14);
+    --aeth-status-code-text: #936f1c;
+    --aeth-status-meta: rgba(129, 109, 69, 0.9);
+    --aeth-status-meta-strong: #39301d;
+    --aeth-status-sub: rgba(139, 120, 81, 0.8);
+    --aeth-status-footer: rgba(141, 124, 87, 0.78);
+    --aeth-status-action-bg: linear-gradient(160deg, #ffffff, #fef8ed);
+    --aeth-status-action-text: #382f1d;
+    --aeth-status-action-shadow: 0 12px 26px -14px rgba(44, 38, 23, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-action-hover-bg: linear-gradient(160deg, #fef9f0, #fcf2dd);
+    --aeth-status-action-hover-shadow: 0 18px 34px -14px rgba(176, 135, 25, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-action-border: rgba(176, 135, 25, 0.2);
+    --aeth-status-action-border-hover: rgba(176, 135, 25, 0.5);
+    --aeth-status-ghost-bg: rgba(255, 255, 255, 0.75);
+    --aeth-status-ghost-hover-bg: rgba(252, 242, 221, 0.9);
+    --aeth-status-ghost-text: #39301d;
+    --aeth-status-icon-bg: linear-gradient(150deg, rgba(205, 149, 20, 0.22), rgba(255, 255, 255, 0.9));
+    --aeth-status-icon-shadow: 0 12px 22px -12px rgba(44, 38, 23, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-icon-hover-shadow: 0 16px 26px -12px rgba(176, 135, 25, 0.34), inset 0 1px 0 #ffffff;
+    --aeth-status-copy-bg: linear-gradient(160deg, #ffffff, #fef8ed);
+    --aeth-status-copy-border: rgba(176, 135, 25, 0.2);
+    --aeth-status-copy-text: #39301d;
+    --aeth-status-copy-shadow: 0 8px 16px -10px rgba(44, 38, 23, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-copy-copied-bg: linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(236, 253, 245, 0.95));
+    --aeth-status-copy-copied-border: rgba(16, 185, 129, 0.45);
+    --aeth-status-copy-copied-text: #047857;
+    --aeth-status-loader-border: rgba(176, 135, 25, 0.16);
+    --aeth-status-loader-shadow: 0 0 26px -6px rgba(176, 135, 25, 0.4);
+    --aeth-status-live-text: #39301d;
+    --aeth-status-live-muted: rgba(139, 120, 81, 0.7);
+
+    --aeth-tone-online-text: #047857;
+    --aeth-tone-online-dot: #10b981;
+    --aeth-tone-online-bg: rgba(16, 185, 129, 0.12);
+    --aeth-tone-online-border: rgba(16, 185, 129, 0.35);
+    --aeth-tone-pending-text: #b45309;
+    --aeth-tone-pending-dot: #f59e0b;
+    --aeth-tone-pending-bg: rgba(245, 158, 11, 0.12);
+    --aeth-tone-pending-border: rgba(245, 158, 11, 0.38);
+    --aeth-tone-offline-text: #be123c;
+    --aeth-tone-offline-dot: #f43f5e;
+    --aeth-tone-offline-bg: rgba(244, 63, 94, 0.1);
+    --aeth-tone-offline-border: rgba(251, 113, 133, 0.38);
+    --aeth-tone-suspended-text: #c2410c;
+    --aeth-tone-suspended-dot: #f97316;
+    --aeth-tone-suspended-bg: rgba(249, 115, 22, 0.1);
+    --aeth-tone-suspended-border: rgba(251, 146, 60, 0.38);
+    --aeth-tone-neutral-text: #997b1c;
+    --aeth-tone-neutral-dot: #cd9514;
+    --aeth-tone-neutral-bg: rgba(176, 135, 25, 0.1);
+    --aeth-tone-neutral-border: rgba(235, 161, 21, 0.38);
+
+    /* Elevated secondary button tokens. */
+    --aeth-btn-text-1: #ffffff;
+    --aeth-btn-text-2: #fef8eb;
+    --aeth-btn-text-3: #fdf2da;
+    --aeth-btn-text-color: #2d2617;
+    --aeth-btn-text-border: rgba(176, 135, 25, 0.24);
+    --aeth-btn-text-base: #e8d9bb;
+    --aeth-btn-text-bg: linear-gradient(160deg, #ffffff 0%, #fef8eb 55%, #fdf3dd 100%);
+    --aeth-btn-text-hover-bg: linear-gradient(160deg, #fffcf7 0%, #fef5e3 55%, #f9ecd1 100%);
+    --aeth-btn-text-disabled-bg: linear-gradient(160deg, #f6f2e9, #efe7d8);
+    --aeth-btn-text-shadow: 0 12px 24px -14px rgba(44, 38, 23, 0.24), 0 3px 0 0 #e8d9bb, inset 0 1px 0 #ffffff;
+    --aeth-btn-text-hover-1: #ffffff;
+    --aeth-btn-text-hover-2: #fef6e5;
+    --aeth-btn-text-hover-3: #f9ecd1;
+    --aeth-btn-text-disabled-1: #f6f2e9;
+    --aeth-btn-text-disabled-2: #efe7d8;
+    --aeth-btn-text-disabled-color: rgba(133, 114, 74, 0.6);
+    --aeth-btn-text-hover-shadow: 0 18px 30px -14px rgba(44, 38, 23, 0.26), 0 5px 0 0 #dcccac, inset 0 1px 0 #ffffff;
+    --aeth-btn-text-active-shadow: 0 5px 12px -10px rgba(44, 38, 23, 0.3), 0 1px 0 0 #e8d9bb,
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --aeth-btn-secondary-text: #997b1c;
+    --aeth-btn-secondary-border: rgba(176, 135, 25, 0.3);
+    --aeth-btn-secondary-bg: rgba(176, 135, 25, 0.07);
+    --aeth-btn-secondary-hover-bg: linear-gradient(160deg, #fef9f0, #fcf2dd);
+    --aeth-btn-secondary-hover-color: #2f2718;
+    --aeth-btn-secondary-hover-border: rgba(176, 135, 25, 0.55);
+    --aeth-btn-secondary-hover-shadow: 0 18px 32px -14px rgba(44, 38, 23, 0.26), 0 4px 0 0 #dcccac,
+        inset 0 1px 0 #ffffff;
+    --aeth-btn-secondary-shadow: 0 8px 18px -14px rgba(44, 38, 23, 0.24), inset 0 1px 0 #ffffff;
+    --aeth-btn-primary-secondary-text: #997b1c;
+    --aeth-btn-primary-secondary-bg: rgba(176, 135, 25, 0.07);
+    --aeth-btn-primary-secondary-border: rgba(176, 135, 25, 0.34);
+    --aeth-btn-primary-secondary-shadow: 0 8px 18px -14px rgba(44, 38, 23, 0.24), inset 0 1px 0 #ffffff;
+    --aeth-btn-danger-secondary-text: #be123c;
+    --aeth-btn-danger-secondary-bg: rgba(225, 29, 72, 0.07);
+    --aeth-btn-danger-secondary-border: rgba(225, 29, 72, 0.34);
+    --aeth-btn-danger-secondary-shadow: 0 8px 18px -14px rgba(44, 38, 23, 0.24), inset 0 1px 0 #ffffff;
+}
+
+html[data-theme='emerald'] {
+    color-scheme: light;
+
+    color-scheme: light;
+
+    /* Neutral scale (inverted so existing neutral/gray utilities flip with the theme). */
+    --aeth-neutral-50: 10 31 61;
+    --aeth-neutral-100: 18 44 78;
+    --aeth-neutral-200: 39 66 99;
+    --aeth-neutral-300: 68 96 128;
+    --aeth-neutral-400: 94 122 156;
+    --aeth-neutral-500: 127 151 180;
+    --aeth-neutral-600: 184 203 224;
+    --aeth-neutral-700: 255 255 255;
+    --aeth-neutral-800: 238 244 252;
+    --aeth-neutral-900: 226 237 249;
+
+    --aeth-bg: #f3fefa;
+    --aeth-bg-soft: #e8fcf4;
+    --aeth-bg-elevated: #ffffff;
+    --aeth-page-backdrop: radial-gradient(1100px 720px at 10% -12%, rgba(9, 221, 142, 0.16), transparent 60%),
+        radial-gradient(940px 680px at 100% 0%, rgba(17, 166, 85, 0.1), transparent 58%),
+        radial-gradient(1000px 820px at 50% 122%, rgba(18, 208, 137, 0.08), transparent 62%),
+        linear-gradient(rgba(24, 178, 126, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 178, 126, 0.035) 1px, transparent 1px);
+    --aeth-grid-line: rgba(24, 178, 126, 0.04);
+
+    --aeth-text: #265e48;
+    --aeth-text-strong: #0c3b29;
+    --aeth-text-heading: #0c3b29;
+    --aeth-text-muted: #5f9780;
+    --aeth-text-subtle: #82b19e;
+    --aeth-link: #1b9568;
+    --aeth-link-hover: #0f6d4c;
+
+    --aeth-border: rgba(24, 178, 126, 0.16);
+    --aeth-border-strong: rgba(24, 178, 126, 0.34);
+    --aeth-border-subtle: rgba(24, 178, 126, 0.09);
+
+    --aeth-card-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.97) 0%, rgba(241, 254, 249, 0.94) 100%);
+    --aeth-card-bg-hover: linear-gradient(158deg, #ffffff 0%, rgba(231, 254, 245, 0.98) 100%);
+    --aeth-card-header-bg: linear-gradient(180deg, rgba(239, 254, 248, 0.95) 0%, rgba(255, 255, 255, 0.65) 100%);
+    --aeth-card-border: rgba(24, 178, 126, 0.16);
+    --aeth-card-border-hover: rgba(24, 178, 126, 0.4);
+    --aeth-card-highlight: rgba(255, 255, 255, 0.95);
+    --aeth-card-shine: rgba(130, 250, 197, 0.9);
+    --aeth-card-orb: rgba(18, 208, 137, 0.12);
+    --aeth-card-shadow: 0 24px 48px -28px rgba(21, 86, 62, 0.28), 0 10px 22px -18px rgba(24, 178, 126, 0.16),
+        inset 0 1px 0 #ffffff;
+    --aeth-card-shadow-hover: 0 34px 62px -28px rgba(21, 86, 62, 0.34), 0 20px 44px -24px rgba(24, 178, 126, 0.3),
+        inset 0 1px 0 #ffffff;
+
+    --aeth-field-bg: rgba(247, 255, 251, 0.92);
+    --aeth-field-bg-focus: #ffffff;
+    --aeth-field-border: rgba(24, 178, 126, 0.2);
+    --aeth-field-border-hover: rgba(24, 178, 126, 0.42);
+    --aeth-field-text: #0f3627;
+    --aeth-field-placeholder: rgba(85, 142, 120, 0.62);
+    --aeth-field-shadow: inset 0 2px 5px rgba(21, 86, 62, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 0 #ffffff;
+    --aeth-field-focus-shadow: 0 0 0 4px rgba(24, 178, 126, 0.14), 0 12px 30px -20px rgba(24, 178, 126, 0.4);
+    --aeth-field-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(239, 254, 248, 0.55));
+    --aeth-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='%231b9a73' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3e%3c/svg%3e");
+    --aeth-spinner-track: rgba(24, 178, 126, 0.18);
+    --aeth-spinner-head: #18b27e;
+    --aeth-autofill-bg: #ebfef6;
+    --aeth-autofill-text: #0f3627;
+    --aeth-checkbox-bg: linear-gradient(160deg, #ffffff, #e9fef6);
+    --aeth-checkbox-border: rgba(24, 178, 126, 0.32);
+    --aeth-checkbox-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(21, 86, 62, 0.16);
+
+    /* AdminLTE code editor (Ace) tokens. */
+    --aeth-editor-bg: #f7fffb;
+    --aeth-editor-gutter-bg: #e8fcf4;
+    --aeth-editor-gutter-text: #5f9780;
+    --aeth-editor-text: #0f3627;
+    --aeth-editor-cursor: #18b27e;
+    --aeth-editor-selection: rgba(24, 178, 126, 0.2);
+    --aeth-editor-active-line: rgba(24, 178, 126, 0.07);
+    --aeth-editor-selected-word: rgba(24, 178, 126, 0.12);
+    --aeth-editor-bracket: rgba(24, 178, 126, 0.45);
+    --aeth-editor-keyword: #7c3aed;
+    --aeth-editor-string: #b91c1c;
+    --aeth-editor-comment: #6d9786;
+    --aeth-editor-number: #b45309;
+    --aeth-editor-function: #1b9a73;
+    --aeth-editor-variable: #0f766e;
+    --aeth-editor-attribute: #b45309;
+    --aeth-editor-invalid-bg: rgba(220, 38, 38, 0.14);
+    --aeth-editor-invalid-text: #b91c1c;
+
+    --aeth-admin-logo-bg: linear-gradient(160deg, #18b27e 0%, #1b9a73 100%);
+    --aeth-admin-logo-bg-hover: linear-gradient(160deg, #12d089 0%, #18b27e 100%);
+    --aeth-admin-logo-color: #ffffff;
+
+    --aeth-nav-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(243, 254, 249, 0.9) 100%);
+    --aeth-nav-border: rgba(24, 178, 126, 0.14);
+    --aeth-nav-shadow: 0 18px 40px -26px rgba(21, 86, 62, 0.3), inset 0 1px 0 #ffffff;
+    --aeth-nav-text: #2e664f;
+    --aeth-nav-text-active: #0c3b29;
+    --aeth-nav-hover-bg: rgba(24, 178, 126, 0.09);
+    --aeth-nav-logo-gradient: linear-gradient(180deg, #10563b 0%, #18b27e 100%);
+    --aeth-nav-logo-glow: rgba(24, 178, 126, 0.24);
+
+    --aeth-hover-bg: rgba(24, 178, 126, 0.08);
+    --aeth-hover-bg-strong: rgba(24, 178, 126, 0.14);
+    --aeth-active-bg: rgba(24, 178, 126, 0.15);
+    --aeth-active-border: rgba(24, 178, 126, 0.42);
+    --aeth-active-color: #0c3b29;
+
+    --aeth-modal-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(239, 254, 248, 0.99) 100%);
+    --aeth-modal-border: rgba(24, 178, 126, 0.2);
+    --aeth-modal-shadow: 0 46px 90px -34px rgba(13, 54, 39, 0.42), 0 26px 60px -30px rgba(24, 178, 126, 0.26),
+        inset 0 1px 0 #ffffff;
+    --aeth-menu-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.99) 0%, rgba(239, 254, 248, 0.99) 100%);
+    --aeth-overlay-bg: rgba(14, 50, 37, 0.48);
+    --aeth-overlay-glow: rgba(24, 178, 126, 0.12);
+    --aeth-overlay-panel-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(239, 254, 248, 0.99) 100%);
+
+    /* Accent system (primary actions, active states, and focus highlights). */
+    --aeth-accent: #18b27e;
+    --aeth-accent-light: #12ee93;
+    --aeth-accent-strong: #1b9a73;
+    --aeth-accent-deep: #19634c;
+    --aeth-accent-soft: rgba(24, 178, 126, 0.14);
+    --aeth-accent-border: rgba(151, 249, 207, 0.45);
+    --aeth-accent-border-strong: rgba(151, 249, 207, 0.55);
+    --aeth-accent-gradient: linear-gradient(160deg, #12d089 0%, #18b27e 48%, #1b9a73 100%);
+    --aeth-accent-gradient-hover: linear-gradient(160deg, #12ee93 0%, #12d089 48%, #18b27e 100%);
+    --aeth-accent-gradient-compact: linear-gradient(160deg, #12d089 0%, #18b27e 100%);
+    --aeth-accent-gradient-hover-compact: linear-gradient(160deg, #12ee93 0%, #12d089 100%);
+    --aeth-accent-shadow: 0 14px 24px -14px rgba(24, 178, 126, 0.8);
+    --aeth-accent-shadow-strong: 0 20px 30px -14px rgba(24, 178, 126, 0.85);
+    --aeth-accent-base: #19634c;
+    --aeth-accent-base-soft: rgba(25, 99, 76, 0.75);
+    --aeth-on-accent: #f8fffc;
+
+    --aeth-glow: rgba(24, 178, 126, 0.3);
+    --aeth-glow-strong: rgba(24, 178, 126, 0.45);
+    --aeth-focus-ring: rgba(24, 178, 126, 0.28);
+    --aeth-heading-shadow: 0 6px 18px rgba(21, 86, 62, 0.08);
+    --aeth-icon-tile-color: #1b9a73;
+    --aeth-active-bg-gradient: linear-gradient(160deg, rgba(24, 178, 126, 0.18), rgba(220, 253, 240, 0.92));
+    --aeth-field-focus-border: rgba(24, 178, 126, 0.85);
+
+    --aeth-mark-bg: rgba(24, 178, 126, 0.18);
+    --aeth-mark-color: #0c3b29;
+    --aeth-scroll-track: rgba(215, 246, 233, 0.65);
+    --aeth-scroll-thumb-1: #ace5ce;
+    --aeth-scroll-thumb-2: #3ec38e;
+    --aeth-scroll-thumb-hover-1: #12ee93;
+    --aeth-scroll-thumb-hover-2: #18b27e;
+
+    --aeth-pill-bg: rgba(24, 178, 126, 0.08);
+    --aeth-pill-border: rgba(24, 178, 126, 0.16);
+
+    --aeth-logo-bg: linear-gradient(145deg, #ffffff 0%, #dcfdf0 100%);
+    --aeth-logo-color: #18b27e;
+    --aeth-logo-shadow: 0 14px 34px -14px rgba(24, 178, 126, 0.45), inset 0 1px 0 #ffffff;
+    --aeth-logo-shadow-hover: 0 20px 40px -14px rgba(24, 178, 126, 0.55), inset 0 1px 0 #ffffff;
+
+    /* Shared auth/status hero tokens. */
+    --aeth-auth-page-bg: #f3fefa;
+    --aeth-auth-text: #0c3b29;
+    --aeth-auth-backdrop: radial-gradient(900px 620px at 50% -10%, rgba(9, 221, 142, 0.24), transparent 62%),
+        radial-gradient(820px 640px at 94% 100%, rgba(17, 166, 85, 0.14), transparent 66%),
+        linear-gradient(155deg, #effef8 0%, #e2fef3 48%, #f6fffb 100%);
+    --aeth-auth-grid-line: rgba(24, 178, 126, 0.06);
+    --aeth-auth-brand-name: #0c3b29;
+    --aeth-auth-brand-tagline: rgba(51, 117, 91, 0.72);
+    --aeth-auth-card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(242, 254, 249, 0.96) 100%);
+    --aeth-auth-card-border: rgba(24, 178, 126, 0.18);
+    --aeth-auth-card-shadow: 0 40px 90px -36px rgba(13, 54, 39, 0.42), 0 18px 44px -28px rgba(24, 178, 126, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #ffffff;
+    --aeth-auth-card-shine: rgba(130, 250, 197, 0.9);
+    --aeth-auth-card-orb: rgba(18, 208, 137, 0.12);
+    --aeth-auth-eyebrow: rgba(27, 149, 104, 0.9);
+    --aeth-auth-title: #0c3b29;
+    --aeth-auth-subtitle: rgba(51, 119, 92, 0.78);
+    --aeth-auth-muted: rgba(81, 139, 117, 0.78);
+    --aeth-auth-label: rgba(39, 105, 79, 0.82);
+    --aeth-auth-field-bg: rgba(247, 255, 251, 0.94);
+    --aeth-auth-field-bg-focus: #ffffff;
+    --aeth-auth-field-border: rgba(24, 178, 126, 0.2);
+    --aeth-auth-field-border-hover: rgba(24, 178, 126, 0.4);
+    --aeth-auth-field-focus-border: rgba(24, 178, 126, 0.85);
+    --aeth-auth-field-text: #0e3626;
+    --aeth-auth-field-placeholder: rgba(85, 142, 120, 0.6);
+    --aeth-auth-icon: rgba(69, 156, 122, 0.78);
+    --aeth-auth-footer: rgba(79, 137, 115, 0.7);
+    --aeth-auth-divider: rgba(24, 178, 126, 0.12);
+    --aeth-auth-link: #1b9568;
+    --aeth-auth-link-hover: #0a3d29;
+    --aeth-auth-help: rgba(73, 133, 110, 0.78);
+    --aeth-auth-field-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(21, 86, 62, 0.08);
+    --aeth-auth-field-focus-shadow: 0 0 0 4px rgba(24, 178, 126, 0.14), 0 14px 30px -20px rgba(24, 178, 126, 0.4);
+    --aeth-auth-error-text: #d64545;
+    --aeth-auth-notice-text: #a16207;
+    --aeth-auth-error-border: rgba(220, 38, 38, 0.65);
+    --aeth-auth-error-border-hover: rgba(220, 38, 38, 0.8);
+    --aeth-auth-error-focus: rgba(220, 38, 38, 0.85);
+    --aeth-auth-error-ring: rgba(220, 38, 38, 0.14);
+    --aeth-orb-blue: rgba(18, 238, 147, 0.24);
+    --aeth-orb-blue-soft: rgba(24, 178, 126, 0.06);
+    --aeth-orb-cyan: rgba(17, 166, 85, 0.16);
+    --aeth-orb-navy: rgba(27, 154, 115, 0.04);
+
+    /* Public server status page tokens. */
+    --aeth-status-page-bg: #f3fffa;
+    --aeth-status-text: #0c3b29;
+    --aeth-status-backdrop: radial-gradient(1000px 660px at 50% -12%, rgba(9, 221, 142, 0.26), transparent 62%),
+        radial-gradient(820px 640px at 96% 100%, rgba(17, 166, 85, 0.16), transparent 66%),
+        linear-gradient(155deg, #effef8 0%, #e3fef3 48%, #f7fffb 100%);
+    --aeth-status-grid-line: rgba(24, 178, 126, 0.07);
+    --aeth-status-floor-line: rgba(24, 178, 126, 0.16);
+    --aeth-status-cube-border: rgba(24, 178, 126, 0.32);
+    --aeth-status-cube-bg: linear-gradient(135deg, rgba(18, 208, 137, 0.2), rgba(17, 166, 85, 0.04));
+    --aeth-status-cube-shadow: inset 0 0 24px rgba(18, 238, 147, 0.16);
+    --aeth-status-card-bg: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(241, 254, 249, 0.94) 62%,
+        rgba(233, 254, 246, 0.96) 100%
+    );
+    --aeth-status-card-border: rgba(24, 178, 126, 0.18);
+    --aeth-status-card-border-hover: rgba(24, 178, 126, 0.42);
+    --aeth-status-card-shadow: 0 50px 110px -44px rgba(13, 54, 39, 0.36), 0 26px 64px -34px rgba(24, 178, 126, 0.26),
+        0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #ffffff;
+    --aeth-status-card-shadow-hover: 0 60px 130px -44px rgba(13, 54, 39, 0.42),
+        0 34px 74px -32px rgba(24, 178, 126, 0.34), 0 0 0 1px rgba(24, 178, 126, 0.2), inset 0 1px 0 #ffffff;
+    --aeth-status-shine: rgba(130, 250, 197, 0.92);
+    --aeth-status-glare: rgba(151, 249, 207, 0.16);
+    --aeth-status-glare-soft: rgba(18, 238, 147, 0.05);
+    --aeth-status-panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(239, 254, 248, 0.92));
+    --aeth-status-panel-border: rgba(24, 178, 126, 0.16);
+    --aeth-status-panel-hover-border: rgba(24, 178, 126, 0.42);
+    --aeth-status-panel-shadow: 0 16px 30px -16px rgba(13, 54, 39, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-panel-hover-shadow: 0 20px 36px -14px rgba(24, 178, 126, 0.3), inset 0 1px 0 #ffffff;
+    --aeth-status-panel-hover-text: #0c3b29;
+    --aeth-status-label: #247958;
+    --aeth-status-badge-shadow: inset 0 1px 0 #ffffff, 0 10px 22px -14px rgba(13, 54, 39, 0.22);
+    --aeth-status-divider: rgba(24, 178, 126, 0.12);
+    --aeth-status-copy-hover-text: #0c3b29;
+    --aeth-status-state-icon-shadow: 0 24px 44px -20px rgba(13, 54, 39, 0.25), inset 0 1px 0 #ffffff;
+    --aeth-status-ghost-hover-text: #0c3b29;
+    --aeth-status-action-hover-text: #0f6d4c;
+    --aeth-status-tile-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.95) 0%, rgba(237, 254, 247, 0.9) 100%);
+    --aeth-status-tile-bg-hover: linear-gradient(158deg, #ffffff 0%, rgba(226, 254, 242, 0.96) 100%);
+    --aeth-status-tile-border: rgba(24, 178, 126, 0.14);
+    --aeth-status-tile-border-hover: rgba(24, 178, 126, 0.42);
+    --aeth-status-tile-shadow: 0 22px 40px -26px rgba(13, 54, 39, 0.3), inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(24, 178, 126, 0.06);
+    --aeth-status-tile-shadow-hover: 0 30px 54px -24px rgba(13, 54, 39, 0.34), 0 20px 44px -22px rgba(24, 178, 126, 0.26),
+        inset 0 1px 0 #ffffff;
+    --aeth-status-chip-bg: rgba(255, 255, 255, 0.85);
+    --aeth-status-chip-border: rgba(24, 178, 126, 0.18);
+    --aeth-status-chip-text: rgba(20, 77, 55, 0.9);
+    --aeth-status-chip-muted: rgba(81, 139, 117, 0.75);
+    --aeth-status-code-bg: rgba(24, 178, 126, 0.06);
+    --aeth-status-code-border: rgba(24, 178, 126, 0.14);
+    --aeth-status-code-text: #1b9568;
+    --aeth-status-meta: rgba(69, 129, 105, 0.9);
+    --aeth-status-meta-strong: #124330;
+    --aeth-status-sub: rgba(81, 139, 117, 0.8);
+    --aeth-status-footer: rgba(86, 142, 120, 0.78);
+    --aeth-status-action-bg: linear-gradient(160deg, #ffffff, #edfef7);
+    --aeth-status-action-text: #114330;
+    --aeth-status-action-shadow: 0 12px 26px -14px rgba(13, 54, 39, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-action-hover-bg: linear-gradient(160deg, #f0fef8, #dcfdf0);
+    --aeth-status-action-hover-shadow: 0 18px 34px -14px rgba(24, 178, 126, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-action-border: rgba(24, 178, 126, 0.2);
+    --aeth-status-action-border-hover: rgba(24, 178, 126, 0.5);
+    --aeth-status-ghost-bg: rgba(255, 255, 255, 0.75);
+    --aeth-status-ghost-hover-bg: rgba(220, 253, 240, 0.9);
+    --aeth-status-ghost-text: #124330;
+    --aeth-status-icon-bg: linear-gradient(150deg, rgba(18, 208, 137, 0.22), rgba(255, 255, 255, 0.9));
+    --aeth-status-icon-shadow: 0 12px 22px -12px rgba(13, 54, 39, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-icon-hover-shadow: 0 16px 26px -12px rgba(24, 178, 126, 0.34), inset 0 1px 0 #ffffff;
+    --aeth-status-copy-bg: linear-gradient(160deg, #ffffff, #edfef7);
+    --aeth-status-copy-border: rgba(24, 178, 126, 0.2);
+    --aeth-status-copy-text: #124330;
+    --aeth-status-copy-shadow: 0 8px 16px -10px rgba(13, 54, 39, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-copy-copied-bg: linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(236, 253, 245, 0.95));
+    --aeth-status-copy-copied-border: rgba(16, 185, 129, 0.45);
+    --aeth-status-copy-copied-text: #047857;
+    --aeth-status-loader-border: rgba(24, 178, 126, 0.16);
+    --aeth-status-loader-shadow: 0 0 26px -6px rgba(24, 178, 126, 0.4);
+    --aeth-status-live-text: #124330;
+    --aeth-status-live-muted: rgba(81, 139, 117, 0.7);
+
+    --aeth-tone-online-text: #047857;
+    --aeth-tone-online-dot: #10b981;
+    --aeth-tone-online-bg: rgba(16, 185, 129, 0.12);
+    --aeth-tone-online-border: rgba(16, 185, 129, 0.35);
+    --aeth-tone-pending-text: #b45309;
+    --aeth-tone-pending-dot: #f59e0b;
+    --aeth-tone-pending-bg: rgba(245, 158, 11, 0.12);
+    --aeth-tone-pending-border: rgba(245, 158, 11, 0.38);
+    --aeth-tone-offline-text: #be123c;
+    --aeth-tone-offline-dot: #f43f5e;
+    --aeth-tone-offline-bg: rgba(244, 63, 94, 0.1);
+    --aeth-tone-offline-border: rgba(251, 113, 133, 0.38);
+    --aeth-tone-suspended-text: #c2410c;
+    --aeth-tone-suspended-dot: #f97316;
+    --aeth-tone-suspended-bg: rgba(249, 115, 22, 0.1);
+    --aeth-tone-suspended-border: rgba(251, 146, 60, 0.38);
+    --aeth-tone-neutral-text: #1b9a73;
+    --aeth-tone-neutral-dot: #12d089;
+    --aeth-tone-neutral-bg: rgba(24, 178, 126, 0.1);
+    --aeth-tone-neutral-border: rgba(18, 238, 147, 0.38);
+
+    /* Elevated secondary button tokens. */
+    --aeth-btn-text-1: #ffffff;
+    --aeth-btn-text-2: #ebfef6;
+    --aeth-btn-text-3: #dafdef;
+    --aeth-btn-text-color: #0f3627;
+    --aeth-btn-text-border: rgba(24, 178, 126, 0.24);
+    --aeth-btn-text-base: #bbe8d6;
+    --aeth-btn-text-bg: linear-gradient(160deg, #ffffff 0%, #ebfef7 55%, #dcfef1 100%);
+    --aeth-btn-text-hover-bg: linear-gradient(160deg, #f7fffb 0%, #e3fef3 55%, #d1f9e9 100%);
+    --aeth-btn-text-disabled-bg: linear-gradient(160deg, #e9f6f1, #d8efe6);
+    --aeth-btn-text-shadow: 0 12px 24px -14px rgba(13, 54, 39, 0.24), 0 3px 0 0 #bbe8d6, inset 0 1px 0 #ffffff;
+    --aeth-btn-text-hover-1: #ffffff;
+    --aeth-btn-text-hover-2: #e5fef4;
+    --aeth-btn-text-hover-3: #d1f9e9;
+    --aeth-btn-text-disabled-1: #e9f6f1;
+    --aeth-btn-text-disabled-2: #d8efe6;
+    --aeth-btn-text-disabled-color: rgba(74, 133, 110, 0.6);
+    --aeth-btn-text-hover-shadow: 0 18px 30px -14px rgba(13, 54, 39, 0.26), 0 5px 0 0 #abddc9, inset 0 1px 0 #ffffff;
+    --aeth-btn-text-active-shadow: 0 5px 12px -10px rgba(13, 54, 39, 0.3), 0 1px 0 0 #bbe8d6,
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --aeth-btn-secondary-text: #1b9a73;
+    --aeth-btn-secondary-border: rgba(24, 178, 126, 0.3);
+    --aeth-btn-secondary-bg: rgba(24, 178, 126, 0.07);
+    --aeth-btn-secondary-hover-bg: linear-gradient(160deg, #f0fef8, #dcfdf0);
+    --aeth-btn-secondary-hover-color: #0c3b29;
+    --aeth-btn-secondary-hover-border: rgba(24, 178, 126, 0.55);
+    --aeth-btn-secondary-hover-shadow: 0 18px 32px -14px rgba(13, 54, 39, 0.26), 0 4px 0 0 #abddc9,
+        inset 0 1px 0 #ffffff;
+    --aeth-btn-secondary-shadow: 0 8px 18px -14px rgba(13, 54, 39, 0.24), inset 0 1px 0 #ffffff;
+    --aeth-btn-primary-secondary-text: #1b9a73;
+    --aeth-btn-primary-secondary-bg: rgba(24, 178, 126, 0.07);
+    --aeth-btn-primary-secondary-border: rgba(24, 178, 126, 0.34);
+    --aeth-btn-primary-secondary-shadow: 0 8px 18px -14px rgba(13, 54, 39, 0.24), inset 0 1px 0 #ffffff;
+    --aeth-btn-danger-secondary-text: #be123c;
+    --aeth-btn-danger-secondary-bg: rgba(225, 29, 72, 0.07);
+    --aeth-btn-danger-secondary-border: rgba(225, 29, 72, 0.34);
+    --aeth-btn-danger-secondary-shadow: 0 8px 18px -14px rgba(13, 54, 39, 0.24), inset 0 1px 0 #ffffff;
+}
+
+html[data-theme='rose'] {
+    color-scheme: light;
+
+    color-scheme: light;
+
+    /* Neutral scale (inverted so existing neutral/gray utilities flip with the theme). */
+    --aeth-neutral-50: 10 31 61;
+    --aeth-neutral-100: 18 44 78;
+    --aeth-neutral-200: 39 66 99;
+    --aeth-neutral-300: 68 96 128;
+    --aeth-neutral-400: 94 122 156;
+    --aeth-neutral-500: 127 151 180;
+    --aeth-neutral-600: 184 203 224;
+    --aeth-neutral-700: 255 255 255;
+    --aeth-neutral-800: 238 244 252;
+    --aeth-neutral-900: 226 237 249;
+
+    --aeth-bg: #fef3f7;
+    --aeth-bg-soft: #fce8f0;
+    --aeth-bg-elevated: #ffffff;
+    --aeth-page-backdrop: radial-gradient(1100px 720px at 10% -12%, rgba(247, 64, 139, 0.16), transparent 60%),
+        radial-gradient(940px 680px at 100% 0%, rgba(224, 23, 139, 0.1), transparent 58%),
+        radial-gradient(1000px 820px at 50% 122%, rgba(239, 66, 137, 0.08), transparent 62%),
+        linear-gradient(rgba(227, 45, 112, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(227, 45, 112, 0.035) 1px, transparent 1px);
+    --aeth-grid-line: rgba(227, 45, 112, 0.04);
+
+    --aeth-text: #5e263e;
+    --aeth-text-strong: #3b0c20;
+    --aeth-text-heading: #3b0c20;
+    --aeth-text-muted: #975f78;
+    --aeth-text-subtle: #b18296;
+    --aeth-link: #c92466;
+    --aeth-link-hover: #931546;
+
+    --aeth-border: rgba(227, 45, 112, 0.16);
+    --aeth-border-strong: rgba(227, 45, 112, 0.34);
+    --aeth-border-subtle: rgba(227, 45, 112, 0.09);
+
+    --aeth-card-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.97) 0%, rgba(254, 241, 247, 0.94) 100%);
+    --aeth-card-bg-hover: linear-gradient(158deg, #ffffff 0%, rgba(254, 231, 241, 0.98) 100%);
+    --aeth-card-header-bg: linear-gradient(180deg, rgba(254, 239, 246, 0.95) 0%, rgba(255, 255, 255, 0.65) 100%);
+    --aeth-card-border: rgba(227, 45, 112, 0.16);
+    --aeth-card-border-hover: rgba(227, 45, 112, 0.4);
+    --aeth-card-highlight: rgba(255, 255, 255, 0.95);
+    --aeth-card-shine: rgba(250, 130, 187, 0.9);
+    --aeth-card-orb: rgba(239, 66, 137, 0.12);
+    --aeth-card-shadow: 0 24px 48px -28px rgba(116, 28, 63, 0.28), 0 10px 22px -18px rgba(227, 45, 112, 0.16),
+        inset 0 1px 0 #ffffff;
+    --aeth-card-shadow-hover: 0 34px 62px -28px rgba(116, 28, 63, 0.34), 0 20px 44px -24px rgba(227, 45, 112, 0.3),
+        inset 0 1px 0 #ffffff;
+
+    --aeth-field-bg: rgba(255, 247, 251, 0.92);
+    --aeth-field-bg-focus: #ffffff;
+    --aeth-field-border: rgba(227, 45, 112, 0.2);
+    --aeth-field-border-hover: rgba(227, 45, 112, 0.42);
+    --aeth-field-text: #49142a;
+    --aeth-field-placeholder: rgba(142, 85, 109, 0.62);
+    --aeth-field-shadow: inset 0 2px 5px rgba(116, 28, 63, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 0 #ffffff;
+    --aeth-field-focus-shadow: 0 0 0 4px rgba(227, 45, 112, 0.14), 0 12px 30px -20px rgba(227, 45, 112, 0.4);
+    --aeth-field-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(254, 239, 246, 0.55));
+    --aeth-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='%23d1245f' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3e%3c/svg%3e");
+    --aeth-spinner-track: rgba(227, 45, 112, 0.18);
+    --aeth-spinner-head: #e32d70;
+    --aeth-autofill-bg: #feebf3;
+    --aeth-autofill-text: #49142a;
+    --aeth-checkbox-bg: linear-gradient(160deg, #ffffff, #fee9f2);
+    --aeth-checkbox-border: rgba(227, 45, 112, 0.32);
+    --aeth-checkbox-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(116, 28, 63, 0.16);
+
+    /* AdminLTE code editor (Ace) tokens. */
+    --aeth-editor-bg: #fff7fb;
+    --aeth-editor-gutter-bg: #fce8f0;
+    --aeth-editor-gutter-text: #975f78;
+    --aeth-editor-text: #49142a;
+    --aeth-editor-cursor: #e32d70;
+    --aeth-editor-selection: rgba(227, 45, 112, 0.2);
+    --aeth-editor-active-line: rgba(227, 45, 112, 0.07);
+    --aeth-editor-selected-word: rgba(227, 45, 112, 0.12);
+    --aeth-editor-bracket: rgba(227, 45, 112, 0.45);
+    --aeth-editor-keyword: #7c3aed;
+    --aeth-editor-string: #b91c1c;
+    --aeth-editor-comment: #976d7f;
+    --aeth-editor-number: #b45309;
+    --aeth-editor-function: #d1245f;
+    --aeth-editor-variable: #0f766e;
+    --aeth-editor-attribute: #b45309;
+    --aeth-editor-invalid-bg: rgba(220, 38, 38, 0.14);
+    --aeth-editor-invalid-text: #b91c1c;
+
+    --aeth-admin-logo-bg: linear-gradient(160deg, #e32d70 0%, #d1245f 100%);
+    --aeth-admin-logo-bg-hover: linear-gradient(160deg, #ef4289 0%, #e32d70 100%);
+    --aeth-admin-logo-color: #ffffff;
+
+    --aeth-nav-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 243, 248, 0.9) 100%);
+    --aeth-nav-border: rgba(227, 45, 112, 0.14);
+    --aeth-nav-shadow: 0 18px 40px -26px rgba(116, 28, 63, 0.3), inset 0 1px 0 #ffffff;
+    --aeth-nav-text: #662e47;
+    --aeth-nav-text-active: #3b0c20;
+    --aeth-nav-hover-bg: rgba(227, 45, 112, 0.09);
+    --aeth-nav-logo-gradient: linear-gradient(180deg, #74163d 0%, #e32d70 100%);
+    --aeth-nav-logo-glow: rgba(227, 45, 112, 0.24);
+
+    --aeth-hover-bg: rgba(227, 45, 112, 0.08);
+    --aeth-hover-bg-strong: rgba(227, 45, 112, 0.14);
+    --aeth-active-bg: rgba(227, 45, 112, 0.15);
+    --aeth-active-border: rgba(227, 45, 112, 0.42);
+    --aeth-active-color: #3b0c20;
+
+    --aeth-modal-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(254, 239, 246, 0.99) 100%);
+    --aeth-modal-border: rgba(227, 45, 112, 0.2);
+    --aeth-modal-shadow: 0 46px 90px -34px rgba(73, 17, 38, 0.42), 0 26px 60px -30px rgba(227, 45, 112, 0.26),
+        inset 0 1px 0 #ffffff;
+    --aeth-menu-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.99) 0%, rgba(254, 239, 246, 0.99) 100%);
+    --aeth-overlay-bg: rgba(50, 14, 28, 0.48);
+    --aeth-overlay-glow: rgba(227, 45, 112, 0.12);
+    --aeth-overlay-panel-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(254, 239, 246, 0.99) 100%);
+
+    /* Accent system (primary actions, active states, and focus highlights). */
+    --aeth-accent: #e32d70;
+    --aeth-accent-light: #f466a5;
+    --aeth-accent-strong: #d1245f;
+    --aeth-accent-deep: #862244;
+    --aeth-accent-soft: rgba(227, 45, 112, 0.14);
+    --aeth-accent-border: rgba(249, 151, 196, 0.45);
+    --aeth-accent-border-strong: rgba(249, 151, 196, 0.55);
+    --aeth-accent-gradient: linear-gradient(160deg, #ef4289 0%, #e32d70 48%, #d1245f 100%);
+    --aeth-accent-gradient-hover: linear-gradient(160deg, #f466a5 0%, #ef4289 48%, #e32d70 100%);
+    --aeth-accent-gradient-compact: linear-gradient(160deg, #ef4289 0%, #e32d70 100%);
+    --aeth-accent-gradient-hover-compact: linear-gradient(160deg, #f466a5 0%, #ef4289 100%);
+    --aeth-accent-shadow: 0 14px 24px -14px rgba(227, 45, 112, 0.8);
+    --aeth-accent-shadow-strong: 0 20px 30px -14px rgba(227, 45, 112, 0.85);
+    --aeth-accent-base: #862244;
+    --aeth-accent-base-soft: rgba(134, 34, 68, 0.75);
+    --aeth-on-accent: #fff8fb;
+
+    --aeth-glow: rgba(227, 45, 112, 0.3);
+    --aeth-glow-strong: rgba(227, 45, 112, 0.45);
+    --aeth-focus-ring: rgba(227, 45, 112, 0.28);
+    --aeth-heading-shadow: 0 6px 18px rgba(116, 28, 63, 0.08);
+    --aeth-icon-tile-color: #d1245f;
+    --aeth-active-bg-gradient: linear-gradient(160deg, rgba(227, 45, 112, 0.18), rgba(253, 220, 234, 0.92));
+    --aeth-field-focus-border: rgba(227, 45, 112, 0.85);
+
+    --aeth-mark-bg: rgba(227, 45, 112, 0.18);
+    --aeth-mark-color: #3b0c20;
+    --aeth-scroll-track: rgba(246, 215, 229, 0.65);
+    --aeth-scroll-thumb-1: #e5acc5;
+    --aeth-scroll-thumb-2: #d883a7;
+    --aeth-scroll-thumb-hover-1: #f466a5;
+    --aeth-scroll-thumb-hover-2: #e32d70;
+
+    --aeth-pill-bg: rgba(227, 45, 112, 0.08);
+    --aeth-pill-border: rgba(227, 45, 112, 0.16);
+
+    --aeth-logo-bg: linear-gradient(145deg, #ffffff 0%, #fddcea 100%);
+    --aeth-logo-color: #e32d70;
+    --aeth-logo-shadow: 0 14px 34px -14px rgba(227, 45, 112, 0.45), inset 0 1px 0 #ffffff;
+    --aeth-logo-shadow-hover: 0 20px 40px -14px rgba(227, 45, 112, 0.55), inset 0 1px 0 #ffffff;
+
+    /* Shared auth/status hero tokens. */
+    --aeth-auth-page-bg: #fef3f7;
+    --aeth-auth-text: #3b0c20;
+    --aeth-auth-backdrop: radial-gradient(900px 620px at 50% -10%, rgba(247, 64, 139, 0.24), transparent 62%),
+        radial-gradient(820px 640px at 94% 100%, rgba(224, 23, 139, 0.14), transparent 66%),
+        linear-gradient(155deg, #feeff5 0%, #fee2ee 48%, #fff6fa 100%);
+    --aeth-auth-grid-line: rgba(227, 45, 112, 0.06);
+    --aeth-auth-brand-name: #3b0c20;
+    --aeth-auth-brand-tagline: rgba(117, 51, 79, 0.72);
+    --aeth-auth-card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(254, 242, 248, 0.96) 100%);
+    --aeth-auth-card-border: rgba(227, 45, 112, 0.18);
+    --aeth-auth-card-shadow: 0 40px 90px -36px rgba(73, 17, 38, 0.42), 0 18px 44px -28px rgba(227, 45, 112, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #ffffff;
+    --aeth-auth-card-shine: rgba(250, 130, 187, 0.9);
+    --aeth-auth-card-orb: rgba(239, 66, 137, 0.12);
+    --aeth-auth-eyebrow: rgba(201, 36, 102, 0.9);
+    --aeth-auth-title: #3b0c20;
+    --aeth-auth-subtitle: rgba(119, 51, 81, 0.78);
+    --aeth-auth-muted: rgba(139, 81, 105, 0.78);
+    --aeth-auth-label: rgba(105, 39, 67, 0.82);
+    --aeth-auth-field-bg: rgba(255, 247, 251, 0.94);
+    --aeth-auth-field-bg-focus: #ffffff;
+    --aeth-auth-field-border: rgba(227, 45, 112, 0.2);
+    --aeth-auth-field-border-hover: rgba(227, 45, 112, 0.4);
+    --aeth-auth-field-focus-border: rgba(227, 45, 112, 0.85);
+    --aeth-auth-field-text: #4a122a;
+    --aeth-auth-field-placeholder: rgba(142, 85, 109, 0.6);
+    --aeth-auth-icon: rgba(156, 69, 106, 0.78);
+    --aeth-auth-footer: rgba(137, 79, 103, 0.7);
+    --aeth-auth-divider: rgba(227, 45, 112, 0.12);
+    --aeth-auth-link: #c92466;
+    --aeth-auth-link-hover: #520d29;
+    --aeth-auth-help: rgba(133, 73, 98, 0.78);
+    --aeth-auth-field-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(116, 28, 63, 0.08);
+    --aeth-auth-field-focus-shadow: 0 0 0 4px rgba(227, 45, 112, 0.14), 0 14px 30px -20px rgba(227, 45, 112, 0.4);
+    --aeth-auth-error-text: #d64545;
+    --aeth-auth-notice-text: #a16207;
+    --aeth-auth-error-border: rgba(220, 38, 38, 0.65);
+    --aeth-auth-error-border-hover: rgba(220, 38, 38, 0.8);
+    --aeth-auth-error-focus: rgba(220, 38, 38, 0.85);
+    --aeth-auth-error-ring: rgba(220, 38, 38, 0.14);
+    --aeth-orb-blue: rgba(244, 102, 165, 0.24);
+    --aeth-orb-blue-soft: rgba(227, 45, 112, 0.06);
+    --aeth-orb-cyan: rgba(224, 23, 139, 0.16);
+    --aeth-orb-navy: rgba(209, 36, 95, 0.04);
+
+    /* Public server status page tokens. */
+    --aeth-status-page-bg: #fff3f8;
+    --aeth-status-text: #3b0c20;
+    --aeth-status-backdrop: radial-gradient(1000px 660px at 50% -12%, rgba(247, 64, 139, 0.26), transparent 62%),
+        radial-gradient(820px 640px at 96% 100%, rgba(224, 23, 139, 0.16), transparent 66%),
+        linear-gradient(155deg, #feeff5 0%, #fee3ef 48%, #fff7fb 100%);
+    --aeth-status-grid-line: rgba(227, 45, 112, 0.07);
+    --aeth-status-floor-line: rgba(227, 45, 112, 0.16);
+    --aeth-status-cube-border: rgba(227, 45, 112, 0.32);
+    --aeth-status-cube-bg: linear-gradient(135deg, rgba(239, 66, 137, 0.2), rgba(224, 23, 139, 0.04));
+    --aeth-status-cube-shadow: inset 0 0 24px rgba(244, 102, 165, 0.16);
+    --aeth-status-card-bg: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(254, 241, 247, 0.94) 62%,
+        rgba(254, 233, 242, 0.96) 100%
+    );
+    --aeth-status-card-border: rgba(227, 45, 112, 0.18);
+    --aeth-status-card-border-hover: rgba(227, 45, 112, 0.42);
+    --aeth-status-card-shadow: 0 50px 110px -44px rgba(73, 17, 38, 0.36), 0 26px 64px -34px rgba(227, 45, 112, 0.26),
+        0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #ffffff;
+    --aeth-status-card-shadow-hover: 0 60px 130px -44px rgba(73, 17, 38, 0.42),
+        0 34px 74px -32px rgba(227, 45, 112, 0.34), 0 0 0 1px rgba(227, 45, 112, 0.2), inset 0 1px 0 #ffffff;
+    --aeth-status-shine: rgba(250, 130, 187, 0.92);
+    --aeth-status-glare: rgba(249, 151, 196, 0.16);
+    --aeth-status-glare-soft: rgba(244, 102, 165, 0.05);
+    --aeth-status-panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(254, 239, 246, 0.92));
+    --aeth-status-panel-border: rgba(227, 45, 112, 0.16);
+    --aeth-status-panel-hover-border: rgba(227, 45, 112, 0.42);
+    --aeth-status-panel-shadow: 0 16px 30px -16px rgba(73, 17, 38, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-panel-hover-shadow: 0 20px 36px -14px rgba(227, 45, 112, 0.3), inset 0 1px 0 #ffffff;
+    --aeth-status-panel-hover-text: #3b0c20;
+    --aeth-status-label: #a33060;
+    --aeth-status-badge-shadow: inset 0 1px 0 #ffffff, 0 10px 22px -14px rgba(73, 17, 38, 0.22);
+    --aeth-status-divider: rgba(227, 45, 112, 0.12);
+    --aeth-status-copy-hover-text: #3b0c20;
+    --aeth-status-state-icon-shadow: 0 24px 44px -20px rgba(73, 17, 38, 0.25), inset 0 1px 0 #ffffff;
+    --aeth-status-ghost-hover-text: #3b0c20;
+    --aeth-status-action-hover-text: #931546;
+    --aeth-status-tile-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 237, 244, 0.9) 100%);
+    --aeth-status-tile-bg-hover: linear-gradient(158deg, #ffffff 0%, rgba(254, 226, 239, 0.96) 100%);
+    --aeth-status-tile-border: rgba(227, 45, 112, 0.14);
+    --aeth-status-tile-border-hover: rgba(227, 45, 112, 0.42);
+    --aeth-status-tile-shadow: 0 22px 40px -26px rgba(73, 17, 38, 0.3), inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(227, 45, 112, 0.06);
+    --aeth-status-tile-shadow-hover: 0 30px 54px -24px rgba(73, 17, 38, 0.34), 0 20px 44px -22px rgba(227, 45, 112, 0.26),
+        inset 0 1px 0 #ffffff;
+    --aeth-status-chip-bg: rgba(255, 255, 255, 0.85);
+    --aeth-status-chip-border: rgba(227, 45, 112, 0.18);
+    --aeth-status-chip-text: rgba(105, 27, 60, 0.9);
+    --aeth-status-chip-muted: rgba(139, 81, 105, 0.75);
+    --aeth-status-code-bg: rgba(227, 45, 112, 0.06);
+    --aeth-status-code-border: rgba(227, 45, 112, 0.14);
+    --aeth-status-code-text: #c92466;
+    --aeth-status-meta: rgba(129, 69, 95, 0.9);
+    --aeth-status-meta-strong: #5b1935;
+    --aeth-status-sub: rgba(139, 81, 105, 0.8);
+    --aeth-status-footer: rgba(142, 86, 109, 0.78);
+    --aeth-status-action-bg: linear-gradient(160deg, #ffffff, #feedf4);
+    --aeth-status-action-text: #5b1734;
+    --aeth-status-action-shadow: 0 12px 26px -14px rgba(73, 17, 38, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-action-hover-bg: linear-gradient(160deg, #fef0f6, #fddcea);
+    --aeth-status-action-hover-shadow: 0 18px 34px -14px rgba(227, 45, 112, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-action-border: rgba(227, 45, 112, 0.2);
+    --aeth-status-action-border-hover: rgba(227, 45, 112, 0.5);
+    --aeth-status-ghost-bg: rgba(255, 255, 255, 0.75);
+    --aeth-status-ghost-hover-bg: rgba(253, 220, 234, 0.9);
+    --aeth-status-ghost-text: #5b1935;
+    --aeth-status-icon-bg: linear-gradient(150deg, rgba(239, 66, 137, 0.22), rgba(255, 255, 255, 0.9));
+    --aeth-status-icon-shadow: 0 12px 22px -12px rgba(73, 17, 38, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-icon-hover-shadow: 0 16px 26px -12px rgba(227, 45, 112, 0.34), inset 0 1px 0 #ffffff;
+    --aeth-status-copy-bg: linear-gradient(160deg, #ffffff, #feedf4);
+    --aeth-status-copy-border: rgba(227, 45, 112, 0.2);
+    --aeth-status-copy-text: #5b1935;
+    --aeth-status-copy-shadow: 0 8px 16px -10px rgba(73, 17, 38, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-copy-copied-bg: linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(236, 253, 245, 0.95));
+    --aeth-status-copy-copied-border: rgba(16, 185, 129, 0.45);
+    --aeth-status-copy-copied-text: #047857;
+    --aeth-status-loader-border: rgba(227, 45, 112, 0.16);
+    --aeth-status-loader-shadow: 0 0 26px -6px rgba(227, 45, 112, 0.4);
+    --aeth-status-live-text: #5b1935;
+    --aeth-status-live-muted: rgba(139, 81, 105, 0.7);
+
+    --aeth-tone-online-text: #047857;
+    --aeth-tone-online-dot: #10b981;
+    --aeth-tone-online-bg: rgba(16, 185, 129, 0.12);
+    --aeth-tone-online-border: rgba(16, 185, 129, 0.35);
+    --aeth-tone-pending-text: #b45309;
+    --aeth-tone-pending-dot: #f59e0b;
+    --aeth-tone-pending-bg: rgba(245, 158, 11, 0.12);
+    --aeth-tone-pending-border: rgba(245, 158, 11, 0.38);
+    --aeth-tone-offline-text: #be123c;
+    --aeth-tone-offline-dot: #f43f5e;
+    --aeth-tone-offline-bg: rgba(244, 63, 94, 0.1);
+    --aeth-tone-offline-border: rgba(251, 113, 133, 0.38);
+    --aeth-tone-suspended-text: #c2410c;
+    --aeth-tone-suspended-dot: #f97316;
+    --aeth-tone-suspended-bg: rgba(249, 115, 22, 0.1);
+    --aeth-tone-suspended-border: rgba(251, 146, 60, 0.38);
+    --aeth-tone-neutral-text: #d1245f;
+    --aeth-tone-neutral-dot: #ef4289;
+    --aeth-tone-neutral-bg: rgba(227, 45, 112, 0.1);
+    --aeth-tone-neutral-border: rgba(244, 102, 165, 0.38);
+
+    /* Elevated secondary button tokens. */
+    --aeth-btn-text-1: #ffffff;
+    --aeth-btn-text-2: #feebf3;
+    --aeth-btn-text-3: #fddae9;
+    --aeth-btn-text-color: #49142a;
+    --aeth-btn-text-border: rgba(227, 45, 112, 0.24);
+    --aeth-btn-text-base: #e8bbce;
+    --aeth-btn-text-bg: linear-gradient(160deg, #ffffff 0%, #feebf3 55%, #fedcea 100%);
+    --aeth-btn-text-hover-bg: linear-gradient(160deg, #fff7fb 0%, #fee3ef 55%, #f9d1e2 100%);
+    --aeth-btn-text-disabled-bg: linear-gradient(160deg, #f6e9ee, #efd8e2);
+    --aeth-btn-text-shadow: 0 12px 24px -14px rgba(73, 17, 38, 0.24), 0 3px 0 0 #e8bbce, inset 0 1px 0 #ffffff;
+    --aeth-btn-text-hover-1: #ffffff;
+    --aeth-btn-text-hover-2: #fee5f0;
+    --aeth-btn-text-hover-3: #f9d1e2;
+    --aeth-btn-text-disabled-1: #f6e9ee;
+    --aeth-btn-text-disabled-2: #efd8e2;
+    --aeth-btn-text-disabled-color: rgba(133, 74, 99, 0.6);
+    --aeth-btn-text-hover-shadow: 0 18px 30px -14px rgba(73, 17, 38, 0.26), 0 5px 0 0 #ddabc1, inset 0 1px 0 #ffffff;
+    --aeth-btn-text-active-shadow: 0 5px 12px -10px rgba(73, 17, 38, 0.3), 0 1px 0 0 #e8bbce,
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --aeth-btn-secondary-text: #d1245f;
+    --aeth-btn-secondary-border: rgba(227, 45, 112, 0.3);
+    --aeth-btn-secondary-bg: rgba(227, 45, 112, 0.07);
+    --aeth-btn-secondary-hover-bg: linear-gradient(160deg, #fef0f6, #fddcea);
+    --aeth-btn-secondary-hover-color: #3b0c20;
+    --aeth-btn-secondary-hover-border: rgba(227, 45, 112, 0.55);
+    --aeth-btn-secondary-hover-shadow: 0 18px 32px -14px rgba(73, 17, 38, 0.26), 0 4px 0 0 #ddabc1,
+        inset 0 1px 0 #ffffff;
+    --aeth-btn-secondary-shadow: 0 8px 18px -14px rgba(73, 17, 38, 0.24), inset 0 1px 0 #ffffff;
+    --aeth-btn-primary-secondary-text: #d1245f;
+    --aeth-btn-primary-secondary-bg: rgba(227, 45, 112, 0.07);
+    --aeth-btn-primary-secondary-border: rgba(227, 45, 112, 0.34);
+    --aeth-btn-primary-secondary-shadow: 0 8px 18px -14px rgba(73, 17, 38, 0.24), inset 0 1px 0 #ffffff;
+    --aeth-btn-danger-secondary-text: #be123c;
+    --aeth-btn-danger-secondary-bg: rgba(225, 29, 72, 0.07);
+    --aeth-btn-danger-secondary-border: rgba(225, 29, 72, 0.34);
+    --aeth-btn-danger-secondary-shadow: 0 8px 18px -14px rgba(73, 17, 38, 0.24), inset 0 1px 0 #ffffff;
+}
+
+html[data-theme='ocean'] {
+    color-scheme: light;
+
+    color-scheme: light;
+
+    /* Neutral scale (inverted so existing neutral/gray utilities flip with the theme). */
+    --aeth-neutral-50: 10 31 61;
+    --aeth-neutral-100: 18 44 78;
+    --aeth-neutral-200: 39 66 99;
+    --aeth-neutral-300: 68 96 128;
+    --aeth-neutral-400: 94 122 156;
+    --aeth-neutral-500: 127 151 180;
+    --aeth-neutral-600: 184 203 224;
+    --aeth-neutral-700: 255 255 255;
+    --aeth-neutral-800: 238 244 252;
+    --aeth-neutral-900: 226 237 249;
+
+    --aeth-bg: #f2fdff;
+    --aeth-bg-soft: #e8fafc;
+    --aeth-bg-elevated: #ffffff;
+    --aeth-page-backdrop: radial-gradient(1100px 720px at 10% -12%, rgba(6, 197, 224, 0.16), transparent 60%),
+        radial-gradient(940px 680px at 100% 0%, rgba(14, 168, 162, 0.1), transparent 58%),
+        radial-gradient(1000px 820px at 50% 122%, rgba(15, 186, 211, 0.08), transparent 62%),
+        linear-gradient(rgba(21, 154, 180, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21, 154, 180, 0.035) 1px, transparent 1px);
+    --aeth-grid-line: rgba(21, 154, 180, 0.04);
+
+    --aeth-text: #25585e;
+    --aeth-text-strong: #0b363c;
+    --aeth-text-heading: #0b363c;
+    --aeth-text-muted: #5f9397;
+    --aeth-text-subtle: #81adb2;
+    --aeth-link: #198697;
+    --aeth-link-hover: #0e616f;
+
+    --aeth-border: rgba(21, 154, 180, 0.16);
+    --aeth-border-strong: rgba(21, 154, 180, 0.34);
+    --aeth-border-subtle: rgba(21, 154, 180, 0.09);
+
+    --aeth-card-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 254, 255, 0.94) 100%);
+    --aeth-card-bg-hover: linear-gradient(158deg, #ffffff 0%, rgba(231, 252, 254, 0.98) 100%);
+    --aeth-card-header-bg: linear-gradient(180deg, rgba(238, 253, 255, 0.95) 0%, rgba(255, 255, 255, 0.65) 100%);
+    --aeth-card-border: rgba(21, 154, 180, 0.16);
+    --aeth-card-border-hover: rgba(21, 154, 180, 0.4);
+    --aeth-card-highlight: rgba(255, 255, 255, 0.95);
+    --aeth-card-shine: rgba(128, 244, 252, 0.9);
+    --aeth-card-orb: rgba(15, 186, 211, 0.12);
+    --aeth-card-shadow: 0 24px 48px -28px rgba(20, 78, 87, 0.28), 0 10px 22px -18px rgba(21, 154, 180, 0.16),
+        inset 0 1px 0 #ffffff;
+    --aeth-card-shadow-hover: 0 34px 62px -28px rgba(20, 78, 87, 0.34), 0 20px 44px -24px rgba(21, 154, 180, 0.3),
+        inset 0 1px 0 #ffffff;
+
+    --aeth-field-bg: rgba(247, 254, 255, 0.92);
+    --aeth-field-bg-focus: #ffffff;
+    --aeth-field-border: rgba(21, 154, 180, 0.2);
+    --aeth-field-border-hover: rgba(21, 154, 180, 0.42);
+    --aeth-field-text: #0e3236;
+    --aeth-field-placeholder: rgba(84, 137, 143, 0.62);
+    --aeth-field-shadow: inset 0 2px 5px rgba(20, 78, 87, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 0 #ffffff;
+    --aeth-field-focus-shadow: 0 0 0 4px rgba(21, 154, 180, 0.14), 0 12px 30px -20px rgba(21, 154, 180, 0.4);
+    --aeth-field-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(238, 253, 255, 0.55));
+    --aeth-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='%2319839c' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3e%3c/svg%3e");
+    --aeth-spinner-track: rgba(21, 154, 180, 0.18);
+    --aeth-spinner-head: #159ab4;
+    --aeth-autofill-bg: #ebfcfe;
+    --aeth-autofill-text: #0e3236;
+    --aeth-checkbox-bg: linear-gradient(160deg, #ffffff, #e9fcfe);
+    --aeth-checkbox-border: rgba(21, 154, 180, 0.32);
+    --aeth-checkbox-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(20, 78, 87, 0.16);
+
+    /* AdminLTE code editor (Ace) tokens. */
+    --aeth-editor-bg: #f7feff;
+    --aeth-editor-gutter-bg: #e8fafc;
+    --aeth-editor-gutter-text: #5f9397;
+    --aeth-editor-text: #0e3236;
+    --aeth-editor-cursor: #159ab4;
+    --aeth-editor-selection: rgba(21, 154, 180, 0.2);
+    --aeth-editor-active-line: rgba(21, 154, 180, 0.07);
+    --aeth-editor-selected-word: rgba(21, 154, 180, 0.12);
+    --aeth-editor-bracket: rgba(21, 154, 180, 0.45);
+    --aeth-editor-keyword: #7c3aed;
+    --aeth-editor-string: #b91c1c;
+    --aeth-editor-comment: #6c9498;
+    --aeth-editor-number: #b45309;
+    --aeth-editor-function: #19839c;
+    --aeth-editor-variable: #0f766e;
+    --aeth-editor-attribute: #b45309;
+    --aeth-editor-invalid-bg: rgba(220, 38, 38, 0.14);
+    --aeth-editor-invalid-text: #b91c1c;
+
+    --aeth-admin-logo-bg: linear-gradient(160deg, #159ab4 0%, #19839c 100%);
+    --aeth-admin-logo-bg-hover: linear-gradient(160deg, #0fbad3 0%, #159ab4 100%);
+    --aeth-admin-logo-color: #ffffff;
+
+    --aeth-nav-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(242, 254, 255, 0.9) 100%);
+    --aeth-nav-border: rgba(21, 154, 180, 0.14);
+    --aeth-nav-shadow: 0 18px 40px -26px rgba(20, 78, 87, 0.3), inset 0 1px 0 #ffffff;
+    --aeth-nav-text: #2d6166;
+    --aeth-nav-text-active: #0b363c;
+    --aeth-nav-hover-bg: rgba(21, 154, 180, 0.09);
+    --aeth-nav-logo-gradient: linear-gradient(180deg, #0f4f57 0%, #159ab4 100%);
+    --aeth-nav-logo-glow: rgba(21, 154, 180, 0.24);
+
+    --aeth-hover-bg: rgba(21, 154, 180, 0.08);
+    --aeth-hover-bg-strong: rgba(21, 154, 180, 0.14);
+    --aeth-active-bg: rgba(21, 154, 180, 0.15);
+    --aeth-active-border: rgba(21, 154, 180, 0.42);
+    --aeth-active-color: #0b363c;
+
+    --aeth-modal-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(238, 253, 255, 0.99) 100%);
+    --aeth-modal-border: rgba(21, 154, 180, 0.2);
+    --aeth-modal-shadow: 0 46px 90px -34px rgba(12, 48, 54, 0.42), 0 26px 60px -30px rgba(21, 154, 180, 0.26),
+        inset 0 1px 0 #ffffff;
+    --aeth-menu-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.99) 0%, rgba(238, 253, 255, 0.99) 100%);
+    --aeth-overlay-bg: rgba(13, 46, 51, 0.48);
+    --aeth-overlay-glow: rgba(21, 154, 180, 0.12);
+    --aeth-overlay-panel-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(238, 253, 255, 0.99) 100%);
+
+    /* Accent system (primary actions, active states, and focus highlights). */
+    --aeth-accent: #159ab4;
+    --aeth-accent-light: #0fddf1;
+    --aeth-accent-strong: #19839c;
+    --aeth-accent-deep: #185664;
+    --aeth-accent-soft: rgba(21, 154, 180, 0.14);
+    --aeth-accent-border: rgba(150, 243, 250, 0.45);
+    --aeth-accent-border-strong: rgba(150, 243, 250, 0.55);
+    --aeth-accent-gradient: linear-gradient(160deg, #0fbad3 0%, #159ab4 48%, #19839c 100%);
+    --aeth-accent-gradient-hover: linear-gradient(160deg, #0fddf1 0%, #0fbad3 48%, #159ab4 100%);
+    --aeth-accent-gradient-compact: linear-gradient(160deg, #0fbad3 0%, #159ab4 100%);
+    --aeth-accent-gradient-hover-compact: linear-gradient(160deg, #0fddf1 0%, #0fbad3 100%);
+    --aeth-accent-shadow: 0 14px 24px -14px rgba(21, 154, 180, 0.8);
+    --aeth-accent-shadow-strong: 0 20px 30px -14px rgba(21, 154, 180, 0.85);
+    --aeth-accent-base: #185664;
+    --aeth-accent-base-soft: rgba(24, 86, 100, 0.75);
+    --aeth-on-accent: #f8feff;
+
+    --aeth-glow: rgba(21, 154, 180, 0.3);
+    --aeth-glow-strong: rgba(21, 154, 180, 0.45);
+    --aeth-focus-ring: rgba(21, 154, 180, 0.28);
+    --aeth-heading-shadow: 0 6px 18px rgba(20, 78, 87, 0.08);
+    --aeth-icon-tile-color: #19839c;
+    --aeth-active-bg-gradient: linear-gradient(160deg, rgba(21, 154, 180, 0.18), rgba(220, 250, 253, 0.92));
+    --aeth-field-focus-border: rgba(21, 154, 180, 0.85);
+
+    --aeth-mark-bg: rgba(21, 154, 180, 0.18);
+    --aeth-mark-color: #0b363c;
+    --aeth-scroll-track: rgba(215, 244, 246, 0.65);
+    --aeth-scroll-thumb-1: #abe0e6;
+    --aeth-scroll-thumb-2: #3cb7c5;
+    --aeth-scroll-thumb-hover-1: #0fddf1;
+    --aeth-scroll-thumb-hover-2: #159ab4;
+
+    --aeth-pill-bg: rgba(21, 154, 180, 0.08);
+    --aeth-pill-border: rgba(21, 154, 180, 0.16);
+
+    --aeth-logo-bg: linear-gradient(145deg, #ffffff 0%, #dcfafd 100%);
+    --aeth-logo-color: #159ab4;
+    --aeth-logo-shadow: 0 14px 34px -14px rgba(21, 154, 180, 0.45), inset 0 1px 0 #ffffff;
+    --aeth-logo-shadow-hover: 0 20px 40px -14px rgba(21, 154, 180, 0.55), inset 0 1px 0 #ffffff;
+
+    /* Shared auth/status hero tokens. */
+    --aeth-auth-page-bg: #f2fdff;
+    --aeth-auth-text: #0b363c;
+    --aeth-auth-backdrop: radial-gradient(900px 620px at 50% -10%, rgba(6, 197, 224, 0.24), transparent 62%),
+        radial-gradient(820px 640px at 94% 100%, rgba(14, 168, 162, 0.14), transparent 66%),
+        linear-gradient(155deg, #eefdff 0%, #e2fbfe 48%, #f6feff 100%);
+    --aeth-auth-grid-line: rgba(21, 154, 180, 0.06);
+    --aeth-auth-brand-name: #0b363c;
+    --aeth-auth-brand-tagline: rgba(50, 111, 118, 0.72);
+    --aeth-auth-card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 254, 255, 0.96) 100%);
+    --aeth-auth-card-border: rgba(21, 154, 180, 0.18);
+    --aeth-auth-card-shadow: 0 40px 90px -36px rgba(12, 48, 54, 0.42), 0 18px 44px -28px rgba(21, 154, 180, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #ffffff;
+    --aeth-auth-card-shine: rgba(128, 244, 252, 0.9);
+    --aeth-auth-card-orb: rgba(15, 186, 211, 0.12);
+    --aeth-auth-eyebrow: rgba(25, 134, 151, 0.9);
+    --aeth-auth-title: #0b363c;
+    --aeth-auth-subtitle: rgba(50, 113, 120, 0.78);
+    --aeth-auth-muted: rgba(80, 134, 140, 0.78);
+    --aeth-auth-label: rgba(38, 99, 106, 0.82);
+    --aeth-auth-field-bg: rgba(247, 255, 255, 0.94);
+    --aeth-auth-field-bg-focus: #ffffff;
+    --aeth-auth-field-border: rgba(21, 154, 180, 0.2);
+    --aeth-auth-field-border-hover: rgba(21, 154, 180, 0.4);
+    --aeth-auth-field-focus-border: rgba(21, 154, 180, 0.85);
+    --aeth-auth-field-text: #0d3337;
+    --aeth-auth-field-placeholder: rgba(84, 137, 143, 0.6);
+    --aeth-auth-icon: rgba(67, 148, 158, 0.78);
+    --aeth-auth-footer: rgba(78, 132, 138, 0.7);
+    --aeth-auth-divider: rgba(21, 154, 180, 0.12);
+    --aeth-auth-link: #198697;
+    --aeth-auth-link-hover: #09373e;
+    --aeth-auth-help: rgba(72, 127, 134, 0.78);
+    --aeth-auth-field-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(20, 78, 87, 0.08);
+    --aeth-auth-field-focus-shadow: 0 0 0 4px rgba(21, 154, 180, 0.14), 0 14px 30px -20px rgba(21, 154, 180, 0.4);
+    --aeth-auth-error-text: #d64545;
+    --aeth-auth-notice-text: #a16207;
+    --aeth-auth-error-border: rgba(220, 38, 38, 0.65);
+    --aeth-auth-error-border-hover: rgba(220, 38, 38, 0.8);
+    --aeth-auth-error-focus: rgba(220, 38, 38, 0.85);
+    --aeth-auth-error-ring: rgba(220, 38, 38, 0.14);
+    --aeth-orb-blue: rgba(15, 221, 241, 0.24);
+    --aeth-orb-blue-soft: rgba(21, 154, 180, 0.06);
+    --aeth-orb-cyan: rgba(14, 168, 162, 0.16);
+    --aeth-orb-navy: rgba(25, 131, 156, 0.04);
+
+    /* Public server status page tokens. */
+    --aeth-status-page-bg: #f3fdff;
+    --aeth-status-text: #0b363c;
+    --aeth-status-backdrop: radial-gradient(1000px 660px at 50% -12%, rgba(6, 197, 224, 0.26), transparent 62%),
+        radial-gradient(820px 640px at 96% 100%, rgba(14, 168, 162, 0.16), transparent 66%),
+        linear-gradient(155deg, #eefdff 0%, #e3fcfe 48%, #f7feff 100%);
+    --aeth-status-grid-line: rgba(21, 154, 180, 0.07);
+    --aeth-status-floor-line: rgba(21, 154, 180, 0.16);
+    --aeth-status-cube-border: rgba(21, 154, 180, 0.32);
+    --aeth-status-cube-bg: linear-gradient(135deg, rgba(15, 186, 211, 0.2), rgba(14, 168, 162, 0.04));
+    --aeth-status-cube-shadow: inset 0 0 24px rgba(15, 221, 241, 0.16);
+    --aeth-status-card-bg: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(240, 254, 255, 0.94) 62%,
+        rgba(233, 252, 254, 0.96) 100%
+    );
+    --aeth-status-card-border: rgba(21, 154, 180, 0.18);
+    --aeth-status-card-border-hover: rgba(21, 154, 180, 0.42);
+    --aeth-status-card-shadow: 0 50px 110px -44px rgba(12, 48, 54, 0.36), 0 26px 64px -34px rgba(21, 154, 180, 0.26),
+        0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 0 #ffffff;
+    --aeth-status-card-shadow-hover: 0 60px 130px -44px rgba(12, 48, 54, 0.42),
+        0 34px 74px -32px rgba(21, 154, 180, 0.34), 0 0 0 1px rgba(21, 154, 180, 0.2), inset 0 1px 0 #ffffff;
+    --aeth-status-shine: rgba(128, 244, 252, 0.92);
+    --aeth-status-glare: rgba(150, 243, 250, 0.16);
+    --aeth-status-glare-soft: rgba(15, 221, 241, 0.05);
+    --aeth-status-panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(238, 253, 255, 0.92));
+    --aeth-status-panel-border: rgba(21, 154, 180, 0.16);
+    --aeth-status-panel-hover-border: rgba(21, 154, 180, 0.42);
+    --aeth-status-panel-shadow: 0 16px 30px -16px rgba(12, 48, 54, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-panel-hover-shadow: 0 20px 36px -14px rgba(21, 154, 180, 0.3), inset 0 1px 0 #ffffff;
+    --aeth-status-panel-hover-text: #0b363c;
+    --aeth-status-label: #22707a;
+    --aeth-status-badge-shadow: inset 0 1px 0 #ffffff, 0 10px 22px -14px rgba(12, 48, 54, 0.22);
+    --aeth-status-divider: rgba(21, 154, 180, 0.12);
+    --aeth-status-copy-hover-text: #0b363c;
+    --aeth-status-state-icon-shadow: 0 24px 44px -20px rgba(12, 48, 54, 0.25), inset 0 1px 0 #ffffff;
+    --aeth-status-ghost-hover-text: #0b363c;
+    --aeth-status-action-hover-text: #0e616f;
+    --aeth-status-tile-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.95) 0%, rgba(236, 253, 255, 0.9) 100%);
+    --aeth-status-tile-bg-hover: linear-gradient(158deg, #ffffff 0%, rgba(226, 252, 254, 0.96) 100%);
+    --aeth-status-tile-border: rgba(21, 154, 180, 0.14);
+    --aeth-status-tile-border-hover: rgba(21, 154, 180, 0.42);
+    --aeth-status-tile-shadow: 0 22px 40px -26px rgba(12, 48, 54, 0.3), inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(21, 154, 180, 0.06);
+    --aeth-status-tile-shadow-hover: 0 30px 54px -24px rgba(12, 48, 54, 0.34), 0 20px 44px -22px rgba(21, 154, 180, 0.26),
+        inset 0 1px 0 #ffffff;
+    --aeth-status-chip-bg: rgba(255, 255, 255, 0.85);
+    --aeth-status-chip-border: rgba(21, 154, 180, 0.18);
+    --aeth-status-chip-text: rgba(19, 72, 78, 0.9);
+    --aeth-status-chip-muted: rgba(80, 134, 140, 0.75);
+    --aeth-status-code-bg: rgba(21, 154, 180, 0.06);
+    --aeth-status-code-border: rgba(21, 154, 180, 0.14);
+    --aeth-status-code-text: #198697;
+    --aeth-status-meta: rgba(68, 124, 130, 0.9);
+    --aeth-status-meta-strong: #123f44;
+    --aeth-status-sub: rgba(80, 134, 140, 0.8);
+    --aeth-status-footer: rgba(85, 136, 143, 0.78);
+    --aeth-status-action-bg: linear-gradient(160deg, #ffffff, #ecfdff);
+    --aeth-status-action-text: #103e44;
+    --aeth-status-action-shadow: 0 12px 26px -14px rgba(12, 48, 54, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-action-hover-bg: linear-gradient(160deg, #effdff, #dcfafd);
+    --aeth-status-action-hover-shadow: 0 18px 34px -14px rgba(21, 154, 180, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-action-border: rgba(21, 154, 180, 0.2);
+    --aeth-status-action-border-hover: rgba(21, 154, 180, 0.5);
+    --aeth-status-ghost-bg: rgba(255, 255, 255, 0.75);
+    --aeth-status-ghost-hover-bg: rgba(220, 250, 253, 0.9);
+    --aeth-status-ghost-text: #123f44;
+    --aeth-status-icon-bg: linear-gradient(150deg, rgba(15, 186, 211, 0.22), rgba(255, 255, 255, 0.9));
+    --aeth-status-icon-shadow: 0 12px 22px -12px rgba(12, 48, 54, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-icon-hover-shadow: 0 16px 26px -12px rgba(21, 154, 180, 0.34), inset 0 1px 0 #ffffff;
+    --aeth-status-copy-bg: linear-gradient(160deg, #ffffff, #ecfdff);
+    --aeth-status-copy-border: rgba(21, 154, 180, 0.2);
+    --aeth-status-copy-text: #123f44;
+    --aeth-status-copy-shadow: 0 8px 16px -10px rgba(12, 48, 54, 0.28), inset 0 1px 0 #ffffff;
+    --aeth-status-copy-copied-bg: linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(236, 253, 245, 0.95));
+    --aeth-status-copy-copied-border: rgba(16, 185, 129, 0.45);
+    --aeth-status-copy-copied-text: #047857;
+    --aeth-status-loader-border: rgba(21, 154, 180, 0.16);
+    --aeth-status-loader-shadow: 0 0 26px -6px rgba(21, 154, 180, 0.4);
+    --aeth-status-live-text: #123f44;
+    --aeth-status-live-muted: rgba(80, 134, 140, 0.7);
+
+    --aeth-tone-online-text: #047857;
+    --aeth-tone-online-dot: #10b981;
+    --aeth-tone-online-bg: rgba(16, 185, 129, 0.12);
+    --aeth-tone-online-border: rgba(16, 185, 129, 0.35);
+    --aeth-tone-pending-text: #b45309;
+    --aeth-tone-pending-dot: #f59e0b;
+    --aeth-tone-pending-bg: rgba(245, 158, 11, 0.12);
+    --aeth-tone-pending-border: rgba(245, 158, 11, 0.38);
+    --aeth-tone-offline-text: #be123c;
+    --aeth-tone-offline-dot: #f43f5e;
+    --aeth-tone-offline-bg: rgba(244, 63, 94, 0.1);
+    --aeth-tone-offline-border: rgba(251, 113, 133, 0.38);
+    --aeth-tone-suspended-text: #c2410c;
+    --aeth-tone-suspended-dot: #f97316;
+    --aeth-tone-suspended-bg: rgba(249, 115, 22, 0.1);
+    --aeth-tone-suspended-border: rgba(251, 146, 60, 0.38);
+    --aeth-tone-neutral-text: #19839c;
+    --aeth-tone-neutral-dot: #0fbad3;
+    --aeth-tone-neutral-bg: rgba(21, 154, 180, 0.1);
+    --aeth-tone-neutral-border: rgba(15, 221, 241, 0.38);
+
+    /* Elevated secondary button tokens. */
+    --aeth-btn-text-1: #ffffff;
+    --aeth-btn-text-2: #ebfcfe;
+    --aeth-btn-text-3: #d9fafe;
+    --aeth-btn-text-color: #0e3236;
+    --aeth-btn-text-border: rgba(21, 154, 180, 0.24);
+    --aeth-btn-text-base: #bae4e9;
+    --aeth-btn-text-bg: linear-gradient(160deg, #ffffff 0%, #ebfcfe 55%, #dcfafe 100%);
+    --aeth-btn-text-hover-bg: linear-gradient(160deg, #f7feff 0%, #e3fcfe 55%, #d0f6fa 100%);
+    --aeth-btn-text-disabled-bg: linear-gradient(160deg, #e8f5f7, #d8edef);
+    --aeth-btn-text-shadow: 0 12px 24px -14px rgba(12, 48, 54, 0.24), 0 3px 0 0 #bae4e9, inset 0 1px 0 #ffffff;
+    --aeth-btn-text-hover-1: #ffffff;
+    --aeth-btn-text-hover-2: #e5fbfe;
+    --aeth-btn-text-hover-3: #d0f6fa;
+    --aeth-btn-text-disabled-1: #e8f5f7;
+    --aeth-btn-text-disabled-2: #d8edef;
+    --aeth-btn-text-disabled-color: rgba(73, 128, 134, 0.6);
+    --aeth-btn-text-hover-shadow: 0 18px 30px -14px rgba(12, 48, 54, 0.26), 0 5px 0 0 #aad8de, inset 0 1px 0 #ffffff;
+    --aeth-btn-text-active-shadow: 0 5px 12px -10px rgba(12, 48, 54, 0.3), 0 1px 0 0 #bae4e9,
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --aeth-btn-secondary-text: #19839c;
+    --aeth-btn-secondary-border: rgba(21, 154, 180, 0.3);
+    --aeth-btn-secondary-bg: rgba(21, 154, 180, 0.07);
+    --aeth-btn-secondary-hover-bg: linear-gradient(160deg, #effdff, #dcfafd);
+    --aeth-btn-secondary-hover-color: #0b363c;
+    --aeth-btn-secondary-hover-border: rgba(21, 154, 180, 0.55);
+    --aeth-btn-secondary-hover-shadow: 0 18px 32px -14px rgba(12, 48, 54, 0.26), 0 4px 0 0 #aad8de,
+        inset 0 1px 0 #ffffff;
+    --aeth-btn-secondary-shadow: 0 8px 18px -14px rgba(12, 48, 54, 0.24), inset 0 1px 0 #ffffff;
+    --aeth-btn-primary-secondary-text: #19839c;
+    --aeth-btn-primary-secondary-bg: rgba(21, 154, 180, 0.07);
+    --aeth-btn-primary-secondary-border: rgba(21, 154, 180, 0.34);
+    --aeth-btn-primary-secondary-shadow: 0 8px 18px -14px rgba(12, 48, 54, 0.24), inset 0 1px 0 #ffffff;
+    --aeth-btn-danger-secondary-text: #be123c;
+    --aeth-btn-danger-secondary-bg: rgba(225, 29, 72, 0.07);
+    --aeth-btn-danger-secondary-border: rgba(225, 29, 72, 0.34);
+    --aeth-btn-danger-secondary-shadow: 0 8px 18px -14px rgba(12, 48, 54, 0.24), inset 0 1px 0 #ffffff;
+}
+
+html[data-theme='crimson'] {
+    color-scheme: dark;
+
+    color-scheme: dark;
+
+    --aeth-neutral-50: 244 248 255;
+    --aeth-neutral-100: 230 239 252;
+    --aeth-neutral-200: 201 219 242;
+    --aeth-neutral-300: 161 188 221;
+    --aeth-neutral-400: 120 150 188;
+    --aeth-neutral-500: 88 119 158;
+    --aeth-neutral-600: 62 95 134;
+    --aeth-neutral-700: 41 69 102;
+    --aeth-neutral-800: 21 43 72;
+    --aeth-neutral-900: 8 25 48;
+
+    --aeth-bg: #180508;
+    --aeth-bg-soft: #2f090f;
+    --aeth-bg-elevated: #450d16;
+    --aeth-page-backdrop: radial-gradient(1100px 720px at 10% -12%, rgba(230, 42, 61, 0.22), transparent 60%),
+        radial-gradient(940px 680px at 100% 0%, rgba(228, 19, 84, 0.13), transparent 58%),
+        radial-gradient(1000px 820px at 50% 122%, rgba(211, 34, 47, 0.17), transparent 62%),
+        linear-gradient(rgba(252, 140, 157, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(252, 140, 157, 0.028) 1px, transparent 1px);
+    --aeth-grid-line: rgba(252, 140, 157, 0.028);
+
+    --aeth-text: #f1cad1;
+    --aeth-text-strong: #fff4f6;
+    --aeth-text-heading: #fbe7ea;
+    --aeth-text-muted: #ca919a;
+    --aeth-text-subtle: #ab717a;
+    --aeth-link: #f980a5;
+    --aeth-link-hover: #fbbcce;
+
+    --aeth-border: rgba(252, 129, 147, 0.16);
+    --aeth-border-strong: rgba(250, 150, 169, 0.36);
+    --aeth-border-subtle: rgba(252, 129, 147, 0.08);
+
+    --aeth-card-bg: linear-gradient(158deg, rgba(92, 22, 33, 0.74) 0%, rgba(53, 9, 16, 0.88) 100%);
+    --aeth-card-bg-hover: linear-gradient(158deg, rgba(129, 34, 48, 0.78) 0%, rgba(59, 10, 17, 0.92) 100%);
+    --aeth-card-header-bg: linear-gradient(180deg, rgba(61, 11, 18, 0.88) 0%, rgba(45, 8, 13, 0.72) 100%);
+    --aeth-card-border: rgba(252, 129, 147, 0.14);
+    --aeth-card-border-hover: rgba(250, 150, 169, 0.34);
+    --aeth-card-highlight: rgba(255, 255, 255, 0.08);
+    --aeth-card-shine: rgba(250, 150, 169, 0.55);
+    --aeth-card-orb: rgba(241, 64, 89, 0.24);
+    --aeth-card-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --aeth-card-shadow-hover: 0 32px 58px -28px rgba(0, 0, 0, 0.95), 0 20px 42px -26px rgba(230, 42, 61, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    --aeth-field-bg: rgba(44, 7, 12, 0.72);
+    --aeth-field-bg-focus: rgba(44, 7, 12, 0.9);
+    --aeth-field-border: rgba(252, 129, 147, 0.18);
+    --aeth-field-border-hover: rgba(250, 150, 169, 0.36);
+    --aeth-field-text: #fddce1;
+    --aeth-field-placeholder: rgba(212, 150, 159, 0.5);
+    --aeth-field-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 1px 0 rgba(252, 140, 157, 0.06);
+    --aeth-field-focus-shadow: 0 0 0 4px rgba(241, 64, 89, 0.16), 0 14px 34px -20px rgba(230, 42, 61, 0.72);
+    --aeth-field-gradient: linear-gradient(180deg, rgba(31, 5, 8, 0.55), rgba(53, 9, 16, 0.28));
+    --aeth-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='%23fa96a9' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3e%3c/svg%3e");
+    --aeth-spinner-track: rgba(250, 150, 169, 0.2);
+    --aeth-spinner-head: #fa96a9;
+    --aeth-autofill-bg: #320910;
+    --aeth-autofill-text: #fff5f7;
+    --aeth-checkbox-bg: linear-gradient(160deg, rgba(230, 42, 61, 0.32), rgba(43, 7, 12, 0.9));
+    --aeth-checkbox-border: rgba(252, 129, 147, 0.36);
+    --aeth-checkbox-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 4px rgba(0, 0, 0, 0.35);
+
+    --aeth-editor-bg: #2c070c;
+    --aeth-editor-gutter-bg: #320910;
+    --aeth-editor-gutter-text: #ab717a;
+    --aeth-editor-text: #fddce1;
+    --aeth-editor-cursor: #fa96a9;
+    --aeth-editor-selection: rgba(241, 64, 89, 0.35);
+    --aeth-editor-active-line: rgba(241, 64, 89, 0.12);
+    --aeth-editor-selected-word: rgba(241, 64, 89, 0.2);
+    --aeth-editor-bracket: rgba(250, 150, 169, 0.55);
+    --aeth-editor-keyword: #fbc3b7;
+    --aeth-editor-string: #fca5a5;
+    --aeth-editor-comment: #b27e86;
+    --aeth-editor-number: #fdba74;
+    --aeth-editor-function: #fa96a9;
+    --aeth-editor-variable: #5eead4;
+    --aeth-editor-attribute: #fcd34d;
+    --aeth-editor-invalid-bg: rgba(248, 113, 113, 0.24);
+    --aeth-editor-invalid-text: #fecaca;
+
+    --aeth-admin-logo-bg: linear-gradient(160deg, rgba(230, 42, 61, 0.55) 0%, rgba(59, 10, 17, 0.9) 100%);
+    --aeth-admin-logo-bg-hover: linear-gradient(160deg, rgba(241, 64, 89, 0.65) 0%, rgba(86, 14, 24, 0.94) 100%);
+    --aeth-admin-logo-color: #ffffff;
+
+    --aeth-nav-bg: linear-gradient(180deg, rgba(51, 9, 15, 0.9) 0%, rgba(35, 6, 10, 0.84) 100%);
+    --aeth-nav-border: rgba(252, 129, 147, 0.14);
+    --aeth-nav-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --aeth-nav-text: #dba3ad;
+    --aeth-nav-text-active: #ffffff;
+    --aeth-nav-hover-bg: rgba(241, 64, 89, 0.12);
+    --aeth-nav-logo-gradient: linear-gradient(180deg, #ffffff 0%, #fcc1cb 100%);
+    --aeth-nav-logo-glow: rgba(230, 42, 61, 0.45);
+
+    --aeth-hover-bg: rgba(252, 129, 147, 0.1);
+    --aeth-hover-bg-strong: rgba(241, 64, 89, 0.18);
+    --aeth-active-bg: rgba(230, 42, 61, 0.28);
+    --aeth-active-border: rgba(250, 150, 169, 0.42);
+    --aeth-active-color: #ffffff;
+
+    --aeth-modal-bg: linear-gradient(158deg, rgba(86, 20, 30, 0.96) 0%, rgba(48, 8, 14, 0.98) 100%);
+    --aeth-modal-border: rgba(252, 129, 147, 0.2);
+    --aeth-modal-shadow: 0 46px 90px -34px rgba(0, 0, 0, 0.95), 0 26px 60px -30px rgba(230, 42, 61, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --aeth-menu-bg: linear-gradient(160deg, rgba(86, 20, 30, 0.98) 0%, rgba(48, 8, 14, 0.99) 100%);
+    --aeth-overlay-bg: rgba(21, 3, 5, 0.78);
+    --aeth-overlay-glow: rgba(230, 42, 61, 0.16);
+    --aeth-overlay-panel-bg: linear-gradient(158deg, rgba(86, 20, 30, 0.96) 0%, rgba(48, 8, 14, 0.98) 100%);
+
+    /* Accent system (primary actions, active states, and focus highlights). */
+    --aeth-accent: #e62a3d;
+    --aeth-accent-light: #f6647e;
+    --aeth-accent-strong: #d3222f;
+    --aeth-accent-deep: #872128;
+    --aeth-accent-soft: rgba(241, 64, 89, 0.2);
+    --aeth-accent-border: rgba(250, 150, 169, 0.45);
+    --aeth-accent-border-strong: rgba(250, 150, 169, 0.55);
+    --aeth-accent-gradient: linear-gradient(160deg, #f14059 0%, #e62a3d 48%, #d3222f 100%);
+    --aeth-accent-gradient-hover: linear-gradient(160deg, #f6647e 0%, #f14059 48%, #e62a3d 100%);
+    --aeth-accent-gradient-compact: linear-gradient(160deg, #f14059 0%, #e62a3d 100%);
+    --aeth-accent-gradient-hover-compact: linear-gradient(160deg, #f6647e 0%, #f14059 100%);
+    --aeth-accent-shadow: 0 14px 24px -14px rgba(230, 42, 61, 0.8);
+    --aeth-accent-shadow-strong: 0 20px 30px -14px rgba(230, 42, 61, 0.85);
+    --aeth-accent-base: #872128;
+    --aeth-accent-base-soft: rgba(135, 33, 40, 0.75);
+    --aeth-on-accent: #ffffff;
+
+    --aeth-glow: rgba(241, 64, 89, 0.45);
+    --aeth-glow-strong: rgba(230, 42, 61, 0.75);
+    --aeth-focus-ring: rgba(246, 100, 126, 0.3);
+    --aeth-heading-shadow: 0 8px 22px rgba(23, 3, 5, 0.65);
+    --aeth-icon-tile-color: #fed0d8;
+    --aeth-active-bg-gradient: linear-gradient(160deg, rgba(241, 64, 89, 0.42), rgba(86, 20, 30, 0.72));
+    --aeth-field-focus-border: rgba(246, 100, 126, 0.85);
+
+    --aeth-mark-bg: rgba(241, 64, 89, 0.45);
+    --aeth-mark-color: #ffffff;
+    --aeth-scroll-track: rgba(29, 5, 8, 0.45);
+    --aeth-scroll-thumb-1: #913241;
+    --aeth-scroll-thumb-2: #5a1922;
+    --aeth-scroll-thumb-hover-1: #f14059;
+    --aeth-scroll-thumb-hover-2: #d3222f;
+
+    --aeth-pill-bg: rgba(230, 42, 61, 0.12);
+    --aeth-pill-border: rgba(252, 129, 147, 0.16);
+
+    --aeth-logo-bg: linear-gradient(145deg, #ffffff 0%, #fddce1 100%);
+    --aeth-logo-color: #e62a3d;
+    --aeth-logo-shadow: 0 14px 34px -14px rgba(246, 100, 126, 0.9), inset 0 1px 0 #ffffff;
+    --aeth-logo-shadow-hover: 0 20px 40px -14px rgba(246, 100, 126, 1), inset 0 1px 0 #ffffff;
+
+    --aeth-auth-page-bg: #25070c;
+    --aeth-auth-text: #fff4f6;
+    --aeth-auth-backdrop: radial-gradient(900px 620px at 50% -10%, rgba(230, 42, 61, 0.34), transparent 62%),
+        radial-gradient(820px 640px at 94% 100%, rgba(228, 19, 84, 0.2), transparent 66%),
+        linear-gradient(155deg, #1f0609 0%, #35080f 48%, #26060b 100%);
+    --aeth-auth-grid-line: rgba(252, 140, 157, 0.055);
+    --aeth-auth-brand-name: #ffffff;
+    --aeth-auth-brand-tagline: rgba(253, 170, 183, 0.72);
+    --aeth-auth-card-bg: linear-gradient(165deg, rgba(76, 15, 24, 0.82) 0%, rgba(46, 7, 13, 0.9) 100%);
+    --aeth-auth-card-border: rgba(252, 135, 153, 0.18);
+    --aeth-auth-card-shadow: 0 40px 90px -36px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(23, 4, 6, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --aeth-auth-card-shine: rgba(250, 150, 169, 0.6);
+    --aeth-auth-card-orb: rgba(241, 64, 89, 0.24);
+    --aeth-auth-eyebrow: rgba(250, 150, 169, 0.9);
+    --aeth-auth-title: #ffffff;
+    --aeth-auth-subtitle: rgba(238, 182, 191, 0.76);
+    --aeth-auth-muted: rgba(238, 182, 191, 0.72);
+    --aeth-auth-label: rgba(254, 204, 212, 0.78);
+    --aeth-auth-field-bg: rgba(35, 6, 10, 0.62);
+    --aeth-auth-field-bg-focus: rgba(43, 8, 13, 0.88);
+    --aeth-auth-field-border: rgba(252, 129, 147, 0.16);
+    --aeth-auth-field-border-hover: rgba(252, 129, 147, 0.3);
+    --aeth-auth-field-focus-border: rgba(246, 100, 126, 0.85);
+    --aeth-auth-field-text: #fff5f7;
+    --aeth-auth-field-placeholder: rgba(183, 149, 154, 0.58);
+    --aeth-auth-icon: rgba(230, 150, 163, 0.72);
+    --aeth-auth-footer: rgba(214, 148, 159, 0.6);
+    --aeth-auth-divider: rgba(252, 129, 147, 0.1);
+    --aeth-auth-link: #fda0b2;
+    --aeth-auth-link-hover: #ffffff;
+    --aeth-auth-help: rgba(212, 150, 159, 0.72);
+    --aeth-auth-field-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 2px rgba(0, 0, 0, 0.18);
+    --aeth-auth-field-focus-shadow: 0 0 0 4px rgba(241, 64, 89, 0.16), 0 14px 34px -20px rgba(230, 42, 61, 0.7);
+    --aeth-auth-error-text: #fca5a5;
+    --aeth-auth-notice-text: #fcd34d;
+    --aeth-auth-error-border: rgba(248, 113, 113, 0.72);
+    --aeth-auth-error-border-hover: rgba(248, 113, 113, 0.85);
+    --aeth-auth-error-focus: rgba(252, 165, 165, 0.95);
+    --aeth-auth-error-ring: rgba(248, 113, 113, 0.14);
+    --aeth-orb-blue: rgba(246, 100, 126, 0.42);
+    --aeth-orb-blue-soft: rgba(230, 42, 61, 0.08);
+    --aeth-orb-cyan: rgba(228, 19, 84, 0.28);
+    --aeth-orb-navy: rgba(211, 34, 47, 0.06);
+
+    --aeth-status-page-bg: #1f0609;
+    --aeth-status-text: #fff4f6;
+    --aeth-status-backdrop: radial-gradient(1000px 660px at 50% -12%, rgba(230, 42, 61, 0.36), transparent 62%),
+        radial-gradient(820px 640px at 96% 100%, rgba(228, 19, 84, 0.2), transparent 66%),
+        linear-gradient(155deg, #1b0508 0%, #35080f 48%, #210509 100%);
+    --aeth-status-grid-line: rgba(252, 140, 157, 0.055);
+    --aeth-status-floor-line: rgba(246, 100, 126, 0.16);
+    --aeth-status-cube-border: rgba(250, 150, 169, 0.4);
+    --aeth-status-cube-bg: linear-gradient(135deg, rgba(241, 64, 89, 0.32), rgba(228, 19, 84, 0.05));
+    --aeth-status-cube-shadow: inset 0 0 24px rgba(246, 100, 126, 0.22);
+    --aeth-status-card-bg: linear-gradient(
+        155deg,
+        rgba(82, 16, 26, 0.86) 0%,
+        rgba(45, 7, 12, 0.94) 62%,
+        rgba(35, 6, 10, 0.97) 100%
+    );
+    --aeth-status-card-border: rgba(252, 135, 153, 0.2);
+    --aeth-status-card-border-hover: rgba(250, 150, 169, 0.38);
+    --aeth-status-card-shadow: 0 50px 110px -44px rgba(0, 0, 0, 0.92), 0 26px 64px -34px rgba(230, 42, 61, 0.55),
+        0 0 0 1px rgba(23, 4, 6, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    --aeth-status-card-shadow-hover: 0 60px 130px -44px rgba(0, 0, 0, 0.95), 0 34px 74px -32px rgba(230, 42, 61, 0.7),
+        0 0 0 1px rgba(241, 64, 89, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --aeth-status-shine: rgba(250, 150, 169, 0.7);
+    --aeth-status-glare: rgba(250, 150, 169, 0.16);
+    --aeth-status-glare-soft: rgba(246, 100, 126, 0.04);
+    --aeth-status-panel-bg: linear-gradient(160deg, rgba(98, 25, 36, 0.7), rgba(39, 7, 11, 0.78));
+    --aeth-status-panel-border: rgba(252, 129, 147, 0.18);
+    --aeth-status-panel-hover-border: rgba(250, 150, 169, 0.5);
+    --aeth-status-panel-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --aeth-status-panel-hover-shadow: 0 16px 26px -12px rgba(230, 42, 61, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --aeth-status-panel-hover-text: #ffffff;
+    --aeth-status-label: rgba(250, 150, 169, 0.8);
+    --aeth-status-badge-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 22px -14px rgba(0, 0, 0, 0.8);
+    --aeth-status-divider: rgba(252, 129, 147, 0.1);
+    --aeth-status-copy-hover-text: #ffffff;
+    --aeth-status-state-icon-shadow: 0 24px 44px -20px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --aeth-status-ghost-hover-text: #ffffff;
+    --aeth-status-action-hover-text: #ffffff;
+    --aeth-status-tile-bg: linear-gradient(158deg, rgba(102, 26, 38, 0.62) 0%, rgba(48, 8, 14, 0.82) 100%);
+    --aeth-status-tile-bg-hover: linear-gradient(158deg, rgba(135, 36, 51, 0.72) 0%, rgba(59, 9, 16, 0.88) 100%);
+    --aeth-status-tile-border: rgba(252, 129, 147, 0.14);
+    --aeth-status-tile-border-hover: rgba(250, 150, 169, 0.42);
+    --aeth-status-tile-shadow: 0 22px 40px -26px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 rgba(20, 2, 4, 0.6);
+    --aeth-status-tile-shadow-hover: 0 30px 54px -24px rgba(0, 0, 0, 0.95), 0 20px 44px -22px rgba(230, 42, 61, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --aeth-status-chip-bg: rgba(35, 6, 10, 0.55);
+    --aeth-status-chip-border: rgba(252, 129, 147, 0.18);
+    --aeth-status-chip-text: rgba(252, 193, 203, 0.85);
+    --aeth-status-chip-muted: rgba(230, 150, 163, 0.6);
+    --aeth-status-code-bg: rgba(29, 5, 8, 0.55);
+    --aeth-status-code-border: rgba(252, 129, 147, 0.14);
+    --aeth-status-code-text: rgba(250, 150, 169, 0.85);
+    --aeth-status-meta: rgba(228, 162, 173, 0.72);
+    --aeth-status-meta-strong: rgba(252, 193, 203, 0.9);
+    --aeth-status-sub: rgba(212, 150, 159, 0.7);
+    --aeth-status-footer: rgba(214, 148, 159, 0.64);
+    --aeth-status-action-bg: linear-gradient(160deg, rgba(126, 32, 44, 0.62), rgba(51, 8, 14, 0.72));
+    --aeth-status-action-text: #fee7eb;
+    --aeth-status-action-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --aeth-status-action-hover-bg: linear-gradient(160deg, rgba(230, 42, 61, 0.72), rgba(86, 14, 24, 0.82));
+    --aeth-status-action-hover-shadow: 0 18px 34px -14px rgba(230, 42, 61, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --aeth-status-action-border: rgba(250, 150, 169, 0.22);
+    --aeth-status-action-border-hover: rgba(250, 150, 169, 0.5);
+    --aeth-status-ghost-bg: rgba(51, 8, 14, 0.55);
+    --aeth-status-ghost-hover-bg: rgba(98, 25, 36, 0.7);
+    --aeth-status-ghost-text: #fed0d8;
+    --aeth-status-icon-bg: linear-gradient(150deg, rgba(230, 42, 61, 0.5), rgba(63, 9, 17, 0.85));
+    --aeth-status-icon-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    --aeth-status-icon-hover-shadow: 0 16px 26px -12px rgba(230, 42, 61, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    --aeth-status-copy-bg: linear-gradient(160deg, rgba(126, 32, 44, 0.58), rgba(43, 7, 12, 0.78));
+    --aeth-status-copy-border: rgba(252, 129, 147, 0.2);
+    --aeth-status-copy-text: #fec8d0;
+    --aeth-status-copy-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --aeth-status-copy-copied-bg: linear-gradient(160deg, rgba(16, 185, 129, 0.32), rgba(6, 40, 34, 0.8));
+    --aeth-status-copy-copied-border: rgba(52, 211, 153, 0.45);
+    --aeth-status-copy-copied-text: #a7f3d0;
+    --aeth-status-loader-border: rgba(252, 129, 147, 0.18);
+    --aeth-status-loader-shadow: 0 0 26px -6px rgba(246, 100, 126, 0.55);
+    --aeth-status-live-text: rgba(252, 193, 203, 0.85);
+    --aeth-status-live-muted: rgba(230, 150, 163, 0.6);
+
+    --aeth-tone-online-text: #6ee7b7;
+    --aeth-tone-online-dot: #34d399;
+    --aeth-tone-online-bg: rgba(16, 185, 129, 0.14);
+    --aeth-tone-online-border: rgba(52, 211, 153, 0.4);
+    --aeth-tone-pending-text: #fcd34d;
+    --aeth-tone-pending-dot: #fbbf24;
+    --aeth-tone-pending-bg: rgba(245, 158, 11, 0.14);
+    --aeth-tone-pending-border: rgba(251, 191, 36, 0.42);
+    --aeth-tone-offline-text: #fda4af;
+    --aeth-tone-offline-dot: #fb7185;
+    --aeth-tone-offline-bg: rgba(244, 63, 94, 0.14);
+    --aeth-tone-offline-border: rgba(251, 113, 133, 0.42);
+    --aeth-tone-suspended-text: #fdba74;
+    --aeth-tone-suspended-dot: #fb923c;
+    --aeth-tone-suspended-bg: rgba(249, 115, 22, 0.14);
+    --aeth-tone-suspended-border: rgba(251, 146, 60, 0.42);
+    --aeth-tone-neutral-text: #fcc1cb;
+    --aeth-tone-neutral-dot: #f6647e;
+    --aeth-tone-neutral-bg: rgba(241, 64, 89, 0.14);
+    --aeth-tone-neutral-border: rgba(246, 100, 126, 0.4);
+
+    --aeth-btn-text-1: #7a2d39;
+    --aeth-btn-text-2: #561c25;
+    --aeth-btn-text-3: #45131a;
+    --aeth-btn-text-color: #fee7eb;
+    --aeth-btn-text-border: rgba(250, 150, 169, 0.28);
+    --aeth-btn-text-base: #330a10;
+    --aeth-btn-text-bg: linear-gradient(160deg, #7a2d39 0%, #561c25 55%, #45131a 100%);
+    --aeth-btn-text-hover-bg: linear-gradient(160deg, #963d4c 0%, #6d2632 55%, #561c25 100%);
+    --aeth-btn-text-disabled-bg: linear-gradient(160deg, #5e2530, #46141d);
+    --aeth-btn-text-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.9), 0 3px 0 0 #330a10,
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --aeth-btn-text-hover-1: #963d4c;
+    --aeth-btn-text-hover-2: #6d2632;
+    --aeth-btn-text-hover-3: #561c25;
+    --aeth-btn-text-disabled-1: #5e2530;
+    --aeth-btn-text-disabled-2: #46141d;
+    --aeth-btn-text-disabled-color: rgba(254, 204, 212, 0.55);
+    --aeth-btn-text-hover-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.9), 0 5px 0 0 #330a10,
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    --aeth-btn-text-active-shadow: 0 5px 12px -10px rgba(0, 0, 0, 0.9), 0 1px 0 0 #330a10,
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --aeth-btn-secondary-text: #fed0d8;
+    --aeth-btn-secondary-border: rgba(252, 129, 147, 0.24);
+    --aeth-btn-secondary-bg: rgba(122, 45, 57, 0.12);
+    --aeth-btn-secondary-hover-bg: linear-gradient(160deg, #7a2d39 0%, #561c25 100%);
+    --aeth-btn-secondary-hover-color: #ffffff;
+    --aeth-btn-secondary-hover-border: rgba(250, 150, 169, 0.48);
+    --aeth-btn-secondary-hover-shadow: 0 18px 32px -14px rgba(0, 0, 0, 0.9), 0 4px 0 0 #330a10,
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    --aeth-btn-secondary-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --aeth-btn-primary-secondary-text: #fcc1cb;
+    --aeth-btn-primary-secondary-bg: rgba(230, 42, 61, 0.08);
+    --aeth-btn-primary-secondary-border: rgba(246, 100, 126, 0.38);
+    --aeth-btn-primary-secondary-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --aeth-btn-danger-secondary-text: #fecdd3;
+    --aeth-btn-danger-secondary-bg: rgba(225, 29, 72, 0.08);
+    --aeth-btn-danger-secondary-border: rgba(251, 113, 133, 0.38);
+    --aeth-btn-danger-secondary-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='midnight'] {
+    color-scheme: dark;
+
+    color-scheme: dark;
+
+    --aeth-neutral-50: 244 248 255;
+    --aeth-neutral-100: 230 239 252;
+    --aeth-neutral-200: 201 219 242;
+    --aeth-neutral-300: 161 188 221;
+    --aeth-neutral-400: 120 150 188;
+    --aeth-neutral-500: 88 119 158;
+    --aeth-neutral-600: 62 95 134;
+    --aeth-neutral-700: 41 69 102;
+    --aeth-neutral-800: 21 43 72;
+    --aeth-neutral-900: 8 25 48;
+
+    --aeth-bg: #0c0518;
+    --aeth-bg-soft: #16092f;
+    --aeth-bg-elevated: #200d45;
+    --aeth-page-backdrop: radial-gradient(1100px 720px at 10% -12%, rgba(116, 42, 230, 0.22), transparent 60%),
+        radial-gradient(940px 680px at 100% 0%, rgba(59, 19, 228, 0.13), transparent 58%),
+        radial-gradient(1000px 820px at 50% 122%, rgba(109, 34, 211, 0.17), transparent 62%),
+        linear-gradient(rgba(179, 140, 252, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(179, 140, 252, 0.028) 1px, transparent 1px);
+    --aeth-grid-line: rgba(179, 140, 252, 0.028);
+
+    --aeth-text: #d7caf1;
+    --aeth-text-strong: #f8f4ff;
+    --aeth-text-heading: #eee7fb;
+    --aeth-text-muted: #a491ca;
+    --aeth-text-subtle: #8471ab;
+    --aeth-link: #9880f9;
+    --aeth-link-hover: #c9bcfb;
+
+    --aeth-border: rgba(173, 129, 252, 0.16);
+    --aeth-border-strong: rgba(181, 150, 250, 0.36);
+    --aeth-border-subtle: rgba(173, 129, 252, 0.08);
+
+    --aeth-card-bg: linear-gradient(158deg, rgba(46, 22, 92, 0.74) 0%, rgba(25, 9, 53, 0.88) 100%);
+    --aeth-card-bg-hover: linear-gradient(158deg, rgba(67, 34, 129, 0.78) 0%, rgba(27, 10, 59, 0.92) 100%);
+    --aeth-card-header-bg: linear-gradient(180deg, rgba(29, 11, 61, 0.88) 0%, rgba(21, 8, 45, 0.72) 100%);
+    --aeth-card-border: rgba(173, 129, 252, 0.14);
+    --aeth-card-border-hover: rgba(181, 150, 250, 0.34);
+    --aeth-card-highlight: rgba(255, 255, 255, 0.08);
+    --aeth-card-shine: rgba(181, 150, 250, 0.55);
+    --aeth-card-orb: rgba(128, 64, 241, 0.24);
+    --aeth-card-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --aeth-card-shadow-hover: 0 32px 58px -28px rgba(0, 0, 0, 0.95), 0 20px 42px -26px rgba(116, 42, 230, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    --aeth-field-bg: rgba(20, 7, 44, 0.72);
+    --aeth-field-bg-focus: rgba(20, 7, 44, 0.9);
+    --aeth-field-border: rgba(173, 129, 252, 0.18);
+    --aeth-field-border-hover: rgba(181, 150, 250, 0.36);
+    --aeth-field-text: #e7dcfd;
+    --aeth-field-placeholder: rgba(171, 150, 212, 0.5);
+    --aeth-field-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 1px 0 rgba(179, 140, 252, 0.06);
+    --aeth-field-focus-shadow: 0 0 0 4px rgba(128, 64, 241, 0.16), 0 14px 34px -20px rgba(116, 42, 230, 0.72);
+    --aeth-field-gradient: linear-gradient(180deg, rgba(15, 5, 31, 0.55), rgba(25, 9, 53, 0.28));
+    --aeth-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='%23b596fa' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3e%3c/svg%3e");
+    --aeth-spinner-track: rgba(181, 150, 250, 0.2);
+    --aeth-spinner-head: #b596fa;
+    --aeth-autofill-bg: #170932;
+    --aeth-autofill-text: #f9f5ff;
+    --aeth-checkbox-bg: linear-gradient(160deg, rgba(116, 42, 230, 0.32), rgba(20, 7, 43, 0.9));
+    --aeth-checkbox-border: rgba(173, 129, 252, 0.36);
+    --aeth-checkbox-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 4px rgba(0, 0, 0, 0.35);
+
+    --aeth-editor-bg: #14072c;
+    --aeth-editor-gutter-bg: #170932;
+    --aeth-editor-gutter-text: #8471ab;
+    --aeth-editor-text: #e7dcfd;
+    --aeth-editor-cursor: #b596fa;
+    --aeth-editor-selection: rgba(128, 64, 241, 0.35);
+    --aeth-editor-active-line: rgba(128, 64, 241, 0.12);
+    --aeth-editor-selected-word: rgba(128, 64, 241, 0.2);
+    --aeth-editor-bracket: rgba(181, 150, 250, 0.55);
+    --aeth-editor-keyword: #e6b7fb;
+    --aeth-editor-string: #fca5a5;
+    --aeth-editor-comment: #907eb2;
+    --aeth-editor-number: #fdba74;
+    --aeth-editor-function: #b596fa;
+    --aeth-editor-variable: #5eead4;
+    --aeth-editor-attribute: #fcd34d;
+    --aeth-editor-invalid-bg: rgba(248, 113, 113, 0.24);
+    --aeth-editor-invalid-text: #fecaca;
+
+    --aeth-admin-logo-bg: linear-gradient(160deg, rgba(116, 42, 230, 0.55) 0%, rgba(27, 10, 59, 0.9) 100%);
+    --aeth-admin-logo-bg-hover: linear-gradient(160deg, rgba(128, 64, 241, 0.65) 0%, rgba(40, 14, 86, 0.94) 100%);
+    --aeth-admin-logo-color: #ffffff;
+
+    --aeth-nav-bg: linear-gradient(180deg, rgba(24, 9, 51, 0.9) 0%, rgba(17, 6, 35, 0.84) 100%);
+    --aeth-nav-border: rgba(173, 129, 252, 0.14);
+    --aeth-nav-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --aeth-nav-text: #b5a3db;
+    --aeth-nav-text-active: #ffffff;
+    --aeth-nav-hover-bg: rgba(128, 64, 241, 0.12);
+    --aeth-nav-logo-gradient: linear-gradient(180deg, #ffffff 0%, #d4c1fc 100%);
+    --aeth-nav-logo-glow: rgba(116, 42, 230, 0.45);
+
+    --aeth-hover-bg: rgba(173, 129, 252, 0.1);
+    --aeth-hover-bg-strong: rgba(128, 64, 241, 0.18);
+    --aeth-active-bg: rgba(116, 42, 230, 0.28);
+    --aeth-active-border: rgba(181, 150, 250, 0.42);
+    --aeth-active-color: #ffffff;
+
+    --aeth-modal-bg: linear-gradient(158deg, rgba(43, 20, 86, 0.96) 0%, rgba(22, 8, 48, 0.98) 100%);
+    --aeth-modal-border: rgba(173, 129, 252, 0.2);
+    --aeth-modal-shadow: 0 46px 90px -34px rgba(0, 0, 0, 0.95), 0 26px 60px -30px rgba(116, 42, 230, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --aeth-menu-bg: linear-gradient(160deg, rgba(43, 20, 86, 0.98) 0%, rgba(22, 8, 48, 0.99) 100%);
+    --aeth-overlay-bg: rgba(10, 3, 21, 0.78);
+    --aeth-overlay-glow: rgba(116, 42, 230, 0.16);
+    --aeth-overlay-panel-bg: linear-gradient(158deg, rgba(43, 20, 86, 0.96) 0%, rgba(22, 8, 48, 0.98) 100%);
+
+    /* Accent system (primary actions, active states, and focus highlights). */
+    --aeth-accent: #742ae6;
+    --aeth-accent-light: #9364f6;
+    --aeth-accent-strong: #6d22d3;
+    --aeth-accent-deep: #4c2187;
+    --aeth-accent-soft: rgba(128, 64, 241, 0.2);
+    --aeth-accent-border: rgba(181, 150, 250, 0.45);
+    --aeth-accent-border-strong: rgba(181, 150, 250, 0.55);
+    --aeth-accent-gradient: linear-gradient(160deg, #8040f1 0%, #742ae6 48%, #6d22d3 100%);
+    --aeth-accent-gradient-hover: linear-gradient(160deg, #9364f6 0%, #8040f1 48%, #742ae6 100%);
+    --aeth-accent-gradient-compact: linear-gradient(160deg, #8040f1 0%, #742ae6 100%);
+    --aeth-accent-gradient-hover-compact: linear-gradient(160deg, #9364f6 0%, #8040f1 100%);
+    --aeth-accent-shadow: 0 14px 24px -14px rgba(116, 42, 230, 0.8);
+    --aeth-accent-shadow-strong: 0 20px 30px -14px rgba(116, 42, 230, 0.85);
+    --aeth-accent-base: #4c2187;
+    --aeth-accent-base-soft: rgba(76, 33, 135, 0.75);
+    --aeth-on-accent: #ffffff;
+
+    --aeth-glow: rgba(128, 64, 241, 0.45);
+    --aeth-glow-strong: rgba(116, 42, 230, 0.75);
+    --aeth-focus-ring: rgba(147, 100, 246, 0.3);
+    --aeth-heading-shadow: 0 8px 22px rgba(10, 3, 23, 0.65);
+    --aeth-icon-tile-color: #e0d0fe;
+    --aeth-active-bg-gradient: linear-gradient(160deg, rgba(128, 64, 241, 0.42), rgba(43, 20, 86, 0.72));
+    --aeth-field-focus-border: rgba(147, 100, 246, 0.85);
+
+    --aeth-mark-bg: rgba(128, 64, 241, 0.45);
+    --aeth-mark-color: #ffffff;
+    --aeth-scroll-track: rgba(13, 5, 29, 0.45);
+    --aeth-scroll-thumb-1: #523291;
+    --aeth-scroll-thumb-2: #30195a;
+    --aeth-scroll-thumb-hover-1: #8040f1;
+    --aeth-scroll-thumb-hover-2: #6d22d3;
+
+    --aeth-pill-bg: rgba(116, 42, 230, 0.12);
+    --aeth-pill-border: rgba(173, 129, 252, 0.16);
+
+    --aeth-logo-bg: linear-gradient(145deg, #ffffff 0%, #e7dcfd 100%);
+    --aeth-logo-color: #742ae6;
+    --aeth-logo-shadow: 0 14px 34px -14px rgba(147, 100, 246, 0.9), inset 0 1px 0 #ffffff;
+    --aeth-logo-shadow-hover: 0 20px 40px -14px rgba(147, 100, 246, 1), inset 0 1px 0 #ffffff;
+
+    --aeth-auth-page-bg: #110725;
+    --aeth-auth-text: #f8f4ff;
+    --aeth-auth-backdrop: radial-gradient(900px 620px at 50% -10%, rgba(116, 42, 230, 0.34), transparent 62%),
+        radial-gradient(820px 640px at 94% 100%, rgba(59, 19, 228, 0.2), transparent 66%),
+        linear-gradient(155deg, #0f061f 0%, #180835 48%, #110626 100%);
+    --aeth-auth-grid-line: rgba(179, 140, 252, 0.055);
+    --aeth-auth-brand-name: #ffffff;
+    --aeth-auth-brand-tagline: rgba(199, 170, 253, 0.72);
+    --aeth-auth-card-bg: linear-gradient(165deg, rgba(36, 15, 76, 0.82) 0%, rgba(21, 7, 46, 0.9) 100%);
+    --aeth-auth-card-border: rgba(176, 135, 252, 0.18);
+    --aeth-auth-card-shadow: 0 40px 90px -36px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(11, 4, 23, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --aeth-auth-card-shine: rgba(181, 150, 250, 0.6);
+    --aeth-auth-card-orb: rgba(128, 64, 241, 0.24);
+    --aeth-auth-eyebrow: rgba(181, 150, 250, 0.9);
+    --aeth-auth-title: #ffffff;
+    --aeth-auth-subtitle: rgba(201, 182, 238, 0.76);
+    --aeth-auth-muted: rgba(201, 182, 238, 0.72);
+    --aeth-auth-label: rgba(221, 204, 254, 0.78);
+    --aeth-auth-field-bg: rgba(16, 6, 35, 0.62);
+    --aeth-auth-field-bg-focus: rgba(21, 8, 43, 0.88);
+    --aeth-auth-field-border: rgba(173, 129, 252, 0.16);
+    --aeth-auth-field-border-hover: rgba(173, 129, 252, 0.3);
+    --aeth-auth-field-focus-border: rgba(147, 100, 246, 0.85);
+    --aeth-auth-field-text: #f9f5ff;
+    --aeth-auth-field-placeholder: rgba(160, 149, 183, 0.58);
+    --aeth-auth-icon: rgba(177, 150, 230, 0.72);
+    --aeth-auth-footer: rgba(170, 148, 214, 0.6);
+    --aeth-auth-divider: rgba(173, 129, 252, 0.1);
+    --aeth-auth-link: #bda0fd;
+    --aeth-auth-link-hover: #ffffff;
+    --aeth-auth-help: rgba(171, 150, 212, 0.72);
+    --aeth-auth-field-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 2px rgba(0, 0, 0, 0.18);
+    --aeth-auth-field-focus-shadow: 0 0 0 4px rgba(128, 64, 241, 0.16), 0 14px 34px -20px rgba(116, 42, 230, 0.7);
+    --aeth-auth-error-text: #fca5a5;
+    --aeth-auth-notice-text: #fcd34d;
+    --aeth-auth-error-border: rgba(248, 113, 113, 0.72);
+    --aeth-auth-error-border-hover: rgba(248, 113, 113, 0.85);
+    --aeth-auth-error-focus: rgba(252, 165, 165, 0.95);
+    --aeth-auth-error-ring: rgba(248, 113, 113, 0.14);
+    --aeth-orb-blue: rgba(147, 100, 246, 0.42);
+    --aeth-orb-blue-soft: rgba(116, 42, 230, 0.08);
+    --aeth-orb-cyan: rgba(59, 19, 228, 0.28);
+    --aeth-orb-navy: rgba(109, 34, 211, 0.06);
+
+    --aeth-status-page-bg: #0f061f;
+    --aeth-status-text: #f8f4ff;
+    --aeth-status-backdrop: radial-gradient(1000px 660px at 50% -12%, rgba(116, 42, 230, 0.36), transparent 62%),
+        radial-gradient(820px 640px at 96% 100%, rgba(59, 19, 228, 0.2), transparent 66%),
+        linear-gradient(155deg, #0d051b 0%, #180835 48%, #0f0521 100%);
+    --aeth-status-grid-line: rgba(179, 140, 252, 0.055);
+    --aeth-status-floor-line: rgba(147, 100, 246, 0.16);
+    --aeth-status-cube-border: rgba(181, 150, 250, 0.4);
+    --aeth-status-cube-bg: linear-gradient(135deg, rgba(128, 64, 241, 0.32), rgba(59, 19, 228, 0.05));
+    --aeth-status-cube-shadow: inset 0 0 24px rgba(147, 100, 246, 0.22);
+    --aeth-status-card-bg: linear-gradient(
+        155deg,
+        rgba(39, 16, 82, 0.86) 0%,
+        rgba(21, 7, 45, 0.94) 62%,
+        rgba(17, 6, 35, 0.97) 100%
+    );
+    --aeth-status-card-border: rgba(176, 135, 252, 0.2);
+    --aeth-status-card-border-hover: rgba(181, 150, 250, 0.38);
+    --aeth-status-card-shadow: 0 50px 110px -44px rgba(0, 0, 0, 0.92), 0 26px 64px -34px rgba(116, 42, 230, 0.55),
+        0 0 0 1px rgba(11, 4, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    --aeth-status-card-shadow-hover: 0 60px 130px -44px rgba(0, 0, 0, 0.95), 0 34px 74px -32px rgba(116, 42, 230, 0.7),
+        0 0 0 1px rgba(128, 64, 241, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --aeth-status-shine: rgba(181, 150, 250, 0.7);
+    --aeth-status-glare: rgba(181, 150, 250, 0.16);
+    --aeth-status-glare-soft: rgba(147, 100, 246, 0.04);
+    --aeth-status-panel-bg: linear-gradient(160deg, rgba(50, 25, 98, 0.7), rgba(18, 7, 39, 0.78));
+    --aeth-status-panel-border: rgba(173, 129, 252, 0.18);
+    --aeth-status-panel-hover-border: rgba(181, 150, 250, 0.5);
+    --aeth-status-panel-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --aeth-status-panel-hover-shadow: 0 16px 26px -12px rgba(116, 42, 230, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --aeth-status-panel-hover-text: #ffffff;
+    --aeth-status-label: rgba(181, 150, 250, 0.8);
+    --aeth-status-badge-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 22px -14px rgba(0, 0, 0, 0.8);
+    --aeth-status-divider: rgba(173, 129, 252, 0.1);
+    --aeth-status-copy-hover-text: #ffffff;
+    --aeth-status-state-icon-shadow: 0 24px 44px -20px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --aeth-status-ghost-hover-text: #ffffff;
+    --aeth-status-action-hover-text: #ffffff;
+    --aeth-status-tile-bg: linear-gradient(158deg, rgba(52, 26, 102, 0.62) 0%, rgba(22, 8, 48, 0.82) 100%);
+    --aeth-status-tile-bg-hover: linear-gradient(158deg, rgba(70, 36, 135, 0.72) 0%, rgba(27, 9, 59, 0.88) 100%);
+    --aeth-status-tile-border: rgba(173, 129, 252, 0.14);
+    --aeth-status-tile-border-hover: rgba(181, 150, 250, 0.42);
+    --aeth-status-tile-shadow: 0 22px 40px -26px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 rgba(9, 2, 20, 0.6);
+    --aeth-status-tile-shadow-hover: 0 30px 54px -24px rgba(0, 0, 0, 0.95), 0 20px 44px -22px rgba(116, 42, 230, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --aeth-status-chip-bg: rgba(16, 6, 35, 0.55);
+    --aeth-status-chip-border: rgba(173, 129, 252, 0.18);
+    --aeth-status-chip-text: rgba(212, 193, 252, 0.85);
+    --aeth-status-chip-muted: rgba(177, 150, 230, 0.6);
+    --aeth-status-code-bg: rgba(13, 5, 29, 0.55);
+    --aeth-status-code-border: rgba(173, 129, 252, 0.14);
+    --aeth-status-code-text: rgba(181, 150, 250, 0.85);
+    --aeth-status-meta: rgba(184, 162, 228, 0.72);
+    --aeth-status-meta-strong: rgba(212, 193, 252, 0.9);
+    --aeth-status-sub: rgba(171, 150, 212, 0.7);
+    --aeth-status-footer: rgba(170, 148, 214, 0.64);
+    --aeth-status-action-bg: linear-gradient(160deg, rgba(68, 32, 126, 0.62), rgba(24, 8, 51, 0.72));
+    --aeth-status-action-text: #eee7fe;
+    --aeth-status-action-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --aeth-status-action-hover-bg: linear-gradient(160deg, rgba(116, 42, 230, 0.72), rgba(40, 14, 86, 0.82));
+    --aeth-status-action-hover-shadow: 0 18px 34px -14px rgba(116, 42, 230, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --aeth-status-action-border: rgba(181, 150, 250, 0.22);
+    --aeth-status-action-border-hover: rgba(181, 150, 250, 0.5);
+    --aeth-status-ghost-bg: rgba(24, 8, 51, 0.55);
+    --aeth-status-ghost-hover-bg: rgba(50, 25, 98, 0.7);
+    --aeth-status-ghost-text: #e0d0fe;
+    --aeth-status-icon-bg: linear-gradient(150deg, rgba(116, 42, 230, 0.5), rgba(28, 9, 63, 0.85));
+    --aeth-status-icon-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    --aeth-status-icon-hover-shadow: 0 16px 26px -12px rgba(116, 42, 230, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    --aeth-status-copy-bg: linear-gradient(160deg, rgba(68, 32, 126, 0.58), rgba(20, 7, 43, 0.78));
+    --aeth-status-copy-border: rgba(173, 129, 252, 0.2);
+    --aeth-status-copy-text: #dbc8fe;
+    --aeth-status-copy-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --aeth-status-copy-copied-bg: linear-gradient(160deg, rgba(16, 185, 129, 0.32), rgba(6, 40, 34, 0.8));
+    --aeth-status-copy-copied-border: rgba(52, 211, 153, 0.45);
+    --aeth-status-copy-copied-text: #a7f3d0;
+    --aeth-status-loader-border: rgba(173, 129, 252, 0.18);
+    --aeth-status-loader-shadow: 0 0 26px -6px rgba(147, 100, 246, 0.55);
+    --aeth-status-live-text: rgba(212, 193, 252, 0.85);
+    --aeth-status-live-muted: rgba(177, 150, 230, 0.6);
+
+    --aeth-tone-online-text: #6ee7b7;
+    --aeth-tone-online-dot: #34d399;
+    --aeth-tone-online-bg: rgba(16, 185, 129, 0.14);
+    --aeth-tone-online-border: rgba(52, 211, 153, 0.4);
+    --aeth-tone-pending-text: #fcd34d;
+    --aeth-tone-pending-dot: #fbbf24;
+    --aeth-tone-pending-bg: rgba(245, 158, 11, 0.14);
+    --aeth-tone-pending-border: rgba(251, 191, 36, 0.42);
+    --aeth-tone-offline-text: #fda4af;
+    --aeth-tone-offline-dot: #fb7185;
+    --aeth-tone-offline-bg: rgba(244, 63, 94, 0.14);
+    --aeth-tone-offline-border: rgba(251, 113, 133, 0.42);
+    --aeth-tone-suspended-text: #fdba74;
+    --aeth-tone-suspended-dot: #fb923c;
+    --aeth-tone-suspended-bg: rgba(249, 115, 22, 0.14);
+    --aeth-tone-suspended-border: rgba(251, 146, 60, 0.42);
+    --aeth-tone-neutral-text: #d4c1fc;
+    --aeth-tone-neutral-dot: #9364f6;
+    --aeth-tone-neutral-bg: rgba(128, 64, 241, 0.14);
+    --aeth-tone-neutral-border: rgba(147, 100, 246, 0.4);
+
+    --aeth-btn-text-1: #482d7a;
+    --aeth-btn-text-2: #301c56;
+    --aeth-btn-text-3: #251345;
+    --aeth-btn-text-color: #eee7fe;
+    --aeth-btn-text-border: rgba(181, 150, 250, 0.28);
+    --aeth-btn-text-base: #180a33;
+    --aeth-btn-text-bg: linear-gradient(160deg, #482d7a 0%, #301c56 55%, #251345 100%);
+    --aeth-btn-text-hover-bg: linear-gradient(160deg, #5b3d96 0%, #3d266d 55%, #301c56 100%);
+    --aeth-btn-text-disabled-bg: linear-gradient(160deg, #37255e, #241446);
+    --aeth-btn-text-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.9), 0 3px 0 0 #180a33,
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --aeth-btn-text-hover-1: #5b3d96;
+    --aeth-btn-text-hover-2: #3d266d;
+    --aeth-btn-text-hover-3: #301c56;
+    --aeth-btn-text-disabled-1: #37255e;
+    --aeth-btn-text-disabled-2: #241446;
+    --aeth-btn-text-disabled-color: rgba(221, 204, 254, 0.55);
+    --aeth-btn-text-hover-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.9), 0 5px 0 0 #180a33,
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    --aeth-btn-text-active-shadow: 0 5px 12px -10px rgba(0, 0, 0, 0.9), 0 1px 0 0 #180a33,
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --aeth-btn-secondary-text: #e0d0fe;
+    --aeth-btn-secondary-border: rgba(173, 129, 252, 0.24);
+    --aeth-btn-secondary-bg: rgba(72, 45, 122, 0.12);
+    --aeth-btn-secondary-hover-bg: linear-gradient(160deg, #482d7a 0%, #301c56 100%);
+    --aeth-btn-secondary-hover-color: #ffffff;
+    --aeth-btn-secondary-hover-border: rgba(181, 150, 250, 0.48);
+    --aeth-btn-secondary-hover-shadow: 0 18px 32px -14px rgba(0, 0, 0, 0.9), 0 4px 0 0 #180a33,
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    --aeth-btn-secondary-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --aeth-btn-primary-secondary-text: #d4c1fc;
+    --aeth-btn-primary-secondary-bg: rgba(116, 42, 230, 0.08);
+    --aeth-btn-primary-secondary-border: rgba(147, 100, 246, 0.38);
+    --aeth-btn-primary-secondary-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --aeth-btn-danger-secondary-text: #fecdd3;
+    --aeth-btn-danger-secondary-bg: rgba(225, 29, 72, 0.08);
+    --aeth-btn-danger-secondary-border: rgba(251, 113, 133, 0.38);
+    --aeth-btn-danger-secondary-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='graphite'] {
+    color-scheme: dark;
+
+    color-scheme: dark;
+
+    --aeth-neutral-50: 244 248 255;
+    --aeth-neutral-100: 230 239 252;
+    --aeth-neutral-200: 201 219 242;
+    --aeth-neutral-300: 161 188 221;
+    --aeth-neutral-400: 120 150 188;
+    --aeth-neutral-500: 88 119 158;
+    --aeth-neutral-600: 62 95 134;
+    --aeth-neutral-700: 41 69 102;
+    --aeth-neutral-800: 21 43 72;
+    --aeth-neutral-900: 8 25 48;
+
+    --aeth-bg: #0c0f11;
+    --aeth-bg-soft: #181c20;
+    --aeth-bg-elevated: #23292f;
+    --aeth-page-backdrop: radial-gradient(1100px 720px at 10% -12%, rgba(114, 135, 158, 0.22), transparent 60%),
+        radial-gradient(940px 680px at 100% 0%, rgba(99, 132, 148, 0.13), transparent 58%),
+        radial-gradient(1000px 820px at 50% 122%, rgba(102, 120, 143, 0.17), transparent 62%),
+        linear-gradient(rgba(183, 196, 209, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(183, 196, 209, 0.028) 1px, transparent 1px);
+    --aeth-grid-line: rgba(183, 196, 209, 0.028);
+
+    --aeth-text: #d9dee2;
+    --aeth-text-strong: #f8f9fb;
+    --aeth-text-heading: #eff1f3;
+    --aeth-text-muted: #a7aeb4;
+    --aeth-text-subtle: #878e95;
+    --aeth-link: #afc1ca;
+    --aeth-link-hover: #d4dee3;
+
+    --aeth-border: rgba(176, 191, 205, 0.16);
+    --aeth-border-strong: rgba(188, 201, 212, 0.36);
+    --aeth-border-subtle: rgba(176, 191, 205, 0.08);
+
+    --aeth-card-bg: linear-gradient(158deg, rgba(49, 57, 65, 0.74) 0%, rgba(26, 31, 36, 0.88) 100%);
+    --aeth-card-bg-hover: linear-gradient(158deg, rgba(70, 82, 93, 0.78) 0%, rgba(29, 35, 40, 0.92) 100%);
+    --aeth-card-header-bg: linear-gradient(180deg, rgba(30, 36, 42, 0.88) 0%, rgba(22, 27, 31, 0.72) 100%);
+    --aeth-card-border: rgba(176, 191, 205, 0.14);
+    --aeth-card-border-hover: rgba(188, 201, 212, 0.34);
+    --aeth-card-highlight: rgba(255, 255, 255, 0.08);
+    --aeth-card-shine: rgba(188, 201, 212, 0.55);
+    --aeth-card-orb: rgba(132, 153, 173, 0.24);
+    --aeth-card-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --aeth-card-shadow-hover: 0 32px 58px -28px rgba(0, 0, 0, 0.95), 0 20px 42px -26px rgba(114, 135, 158, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    --aeth-field-bg: rgba(21, 26, 30, 0.72);
+    --aeth-field-bg-focus: rgba(21, 26, 30, 0.9);
+    --aeth-field-border: rgba(176, 191, 205, 0.18);
+    --aeth-field-border-hover: rgba(188, 201, 212, 0.36);
+    --aeth-field-text: #e9edf0;
+    --aeth-field-placeholder: rgba(174, 181, 188, 0.5);
+    --aeth-field-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 1px 0 rgba(183, 196, 209, 0.06);
+    --aeth-field-focus-shadow: 0 0 0 4px rgba(132, 153, 173, 0.16), 0 14px 34px -20px rgba(114, 135, 158, 0.72);
+    --aeth-field-gradient: linear-gradient(180deg, rgba(15, 18, 21, 0.55), rgba(26, 31, 36, 0.28));
+    --aeth-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='%23bcc9d4' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3e%3c/svg%3e");
+    --aeth-spinner-track: rgba(188, 201, 212, 0.2);
+    --aeth-spinner-head: #bcc9d4;
+    --aeth-autofill-bg: #191e22;
+    --aeth-autofill-text: #f9fafb;
+    --aeth-checkbox-bg: linear-gradient(160deg, rgba(114, 135, 158, 0.32), rgba(21, 25, 29, 0.9));
+    --aeth-checkbox-border: rgba(176, 191, 205, 0.36);
+    --aeth-checkbox-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 4px rgba(0, 0, 0, 0.35);
+
+    --aeth-editor-bg: #151a1e;
+    --aeth-editor-gutter-bg: #191e22;
+    --aeth-editor-gutter-text: #878e95;
+    --aeth-editor-text: #e9edf0;
+    --aeth-editor-cursor: #bcc9d4;
+    --aeth-editor-selection: rgba(132, 153, 173, 0.35);
+    --aeth-editor-active-line: rgba(132, 153, 173, 0.12);
+    --aeth-editor-selected-word: rgba(132, 153, 173, 0.2);
+    --aeth-editor-bracket: rgba(188, 201, 212, 0.55);
+    --aeth-editor-keyword: #d1d4e1;
+    --aeth-editor-string: #fca5a5;
+    --aeth-editor-comment: #92989e;
+    --aeth-editor-number: #fdba74;
+    --aeth-editor-function: #bcc9d4;
+    --aeth-editor-variable: #5eead4;
+    --aeth-editor-attribute: #fcd34d;
+    --aeth-editor-invalid-bg: rgba(248, 113, 113, 0.24);
+    --aeth-editor-invalid-text: #fecaca;
+
+    --aeth-admin-logo-bg: linear-gradient(160deg, rgba(114, 135, 158, 0.55) 0%, rgba(29, 35, 40, 0.9) 100%);
+    --aeth-admin-logo-bg-hover: linear-gradient(160deg, rgba(132, 153, 173, 0.65) 0%, rgba(42, 50, 58, 0.94) 100%);
+    --aeth-admin-logo-color: #ffffff;
+
+    --aeth-nav-bg: linear-gradient(180deg, rgba(25, 30, 35, 0.9) 0%, rgba(17, 20, 24, 0.84) 100%);
+    --aeth-nav-border: rgba(176, 191, 205, 0.14);
+    --aeth-nav-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --aeth-nav-text: #b8c0c6;
+    --aeth-nav-text-active: #ffffff;
+    --aeth-nav-hover-bg: rgba(132, 153, 173, 0.12);
+    --aeth-nav-logo-gradient: linear-gradient(180deg, #ffffff 0%, #d8dfe5 100%);
+    --aeth-nav-logo-glow: rgba(114, 135, 158, 0.45);
+
+    --aeth-hover-bg: rgba(176, 191, 205, 0.1);
+    --aeth-hover-bg-strong: rgba(132, 153, 173, 0.18);
+    --aeth-active-bg: rgba(114, 135, 158, 0.28);
+    --aeth-active-border: rgba(188, 201, 212, 0.42);
+    --aeth-active-color: #ffffff;
+
+    --aeth-modal-bg: linear-gradient(158deg, rgba(45, 53, 61, 0.96) 0%, rgba(23, 28, 33, 0.98) 100%);
+    --aeth-modal-border: rgba(176, 191, 205, 0.2);
+    --aeth-modal-shadow: 0 46px 90px -34px rgba(0, 0, 0, 0.95), 0 26px 60px -30px rgba(114, 135, 158, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --aeth-menu-bg: linear-gradient(160deg, rgba(45, 53, 61, 0.98) 0%, rgba(23, 28, 33, 0.99) 100%);
+    --aeth-overlay-bg: rgba(10, 12, 14, 0.78);
+    --aeth-overlay-glow: rgba(114, 135, 158, 0.16);
+    --aeth-overlay-panel-bg: linear-gradient(158deg, rgba(45, 53, 61, 0.96) 0%, rgba(23, 28, 33, 0.98) 100%);
+
+    /* Accent system (primary actions, active states, and focus highlights). */
+    --aeth-accent: #72879e;
+    --aeth-accent-light: #9cafbe;
+    --aeth-accent-strong: #66788f;
+    --aeth-accent-deep: #485360;
+    --aeth-accent-soft: rgba(132, 153, 173, 0.2);
+    --aeth-accent-border: rgba(188, 201, 212, 0.45);
+    --aeth-accent-border-strong: rgba(188, 201, 212, 0.55);
+    --aeth-accent-gradient: linear-gradient(160deg, #8499ad 0%, #72879e 48%, #66788f 100%);
+    --aeth-accent-gradient-hover: linear-gradient(160deg, #9cafbe 0%, #8499ad 48%, #72879e 100%);
+    --aeth-accent-gradient-compact: linear-gradient(160deg, #8499ad 0%, #72879e 100%);
+    --aeth-accent-gradient-hover-compact: linear-gradient(160deg, #9cafbe 0%, #8499ad 100%);
+    --aeth-accent-shadow: 0 14px 24px -14px rgba(114, 135, 158, 0.8);
+    --aeth-accent-shadow-strong: 0 20px 30px -14px rgba(114, 135, 158, 0.85);
+    --aeth-accent-base: #485360;
+    --aeth-accent-base-soft: rgba(72, 83, 96, 0.75);
+    --aeth-on-accent: #ffffff;
+
+    --aeth-glow: rgba(132, 153, 173, 0.45);
+    --aeth-glow-strong: rgba(114, 135, 158, 0.75);
+    --aeth-focus-ring: rgba(156, 175, 190, 0.3);
+    --aeth-heading-shadow: 0 8px 22px rgba(11, 13, 15, 0.65);
+    --aeth-icon-tile-color: #e2e7ec;
+    --aeth-active-bg-gradient: linear-gradient(160deg, rgba(132, 153, 173, 0.42), rgba(45, 53, 61, 0.72));
+    --aeth-field-focus-border: rgba(156, 175, 190, 0.85);
+
+    --aeth-mark-bg: rgba(132, 153, 173, 0.45);
+    --aeth-mark-color: #ffffff;
+    --aeth-scroll-track: rgba(14, 17, 20, 0.45);
+    --aeth-scroll-thumb-1: #56626d;
+    --aeth-scroll-thumb-2: #323a41;
+    --aeth-scroll-thumb-hover-1: #8499ad;
+    --aeth-scroll-thumb-hover-2: #66788f;
+
+    --aeth-pill-bg: rgba(114, 135, 158, 0.12);
+    --aeth-pill-border: rgba(176, 191, 205, 0.16);
+
+    --aeth-logo-bg: linear-gradient(145deg, #ffffff 0%, #e9edf0 100%);
+    --aeth-logo-color: #72879e;
+    --aeth-logo-shadow: 0 14px 34px -14px rgba(156, 175, 190, 0.9), inset 0 1px 0 #ffffff;
+    --aeth-logo-shadow-hover: 0 20px 40px -14px rgba(156, 175, 190, 1), inset 0 1px 0 #ffffff;
+
+    --aeth-auth-page-bg: #12161a;
+    --aeth-auth-text: #f8f9fb;
+    --aeth-auth-backdrop: radial-gradient(900px 620px at 50% -10%, rgba(114, 135, 158, 0.34), transparent 62%),
+        radial-gradient(820px 640px at 94% 100%, rgba(99, 132, 148, 0.2), transparent 66%),
+        linear-gradient(155deg, #101315 0%, #191f24 48%, #12161a 100%);
+    --aeth-auth-grid-line: rgba(183, 196, 209, 0.055);
+    --aeth-auth-brand-name: #ffffff;
+    --aeth-auth-brand-tagline: rgba(202, 212, 221, 0.72);
+    --aeth-auth-card-bg: linear-gradient(165deg, rgba(38, 46, 53, 0.82) 0%, rgba(22, 27, 31, 0.9) 100%);
+    --aeth-auth-card-border: rgba(180, 194, 207, 0.18);
+    --aeth-auth-card-shadow: 0 40px 90px -36px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(11, 13, 16, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --aeth-auth-card-shine: rgba(188, 201, 212, 0.6);
+    --aeth-auth-card-orb: rgba(132, 153, 173, 0.24);
+    --aeth-auth-eyebrow: rgba(188, 201, 212, 0.9);
+    --aeth-auth-title: #ffffff;
+    --aeth-auth-subtitle: rgba(203, 210, 217, 0.76);
+    --aeth-auth-muted: rgba(203, 210, 217, 0.72);
+    --aeth-auth-label: rgba(223, 229, 235, 0.78);
+    --aeth-auth-field-bg: rgba(17, 21, 24, 0.62);
+    --aeth-auth-field-bg-focus: rgba(21, 26, 30, 0.88);
+    --aeth-auth-field-border: rgba(176, 191, 205, 0.16);
+    --aeth-auth-field-border-hover: rgba(176, 191, 205, 0.3);
+    --aeth-auth-field-focus-border: rgba(156, 175, 190, 0.85);
+    --aeth-auth-field-text: #f9fafb;
+    --aeth-auth-field-placeholder: rgba(162, 166, 170, 0.58);
+    --aeth-auth-icon: rgba(181, 191, 199, 0.72);
+    --aeth-auth-footer: rgba(173, 182, 189, 0.6);
+    --aeth-auth-divider: rgba(176, 191, 205, 0.1);
+    --aeth-auth-link: #c4d0d9;
+    --aeth-auth-link-hover: #ffffff;
+    --aeth-auth-help: rgba(174, 181, 188, 0.72);
+    --aeth-auth-field-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 2px rgba(0, 0, 0, 0.18);
+    --aeth-auth-field-focus-shadow: 0 0 0 4px rgba(132, 153, 173, 0.16), 0 14px 34px -20px rgba(114, 135, 158, 0.7);
+    --aeth-auth-error-text: #fca5a5;
+    --aeth-auth-notice-text: #fcd34d;
+    --aeth-auth-error-border: rgba(248, 113, 113, 0.72);
+    --aeth-auth-error-border-hover: rgba(248, 113, 113, 0.85);
+    --aeth-auth-error-focus: rgba(252, 165, 165, 0.95);
+    --aeth-auth-error-ring: rgba(248, 113, 113, 0.14);
+    --aeth-orb-blue: rgba(156, 175, 190, 0.42);
+    --aeth-orb-blue-soft: rgba(114, 135, 158, 0.08);
+    --aeth-orb-cyan: rgba(99, 132, 148, 0.28);
+    --aeth-orb-navy: rgba(102, 120, 143, 0.06);
+
+    --aeth-status-page-bg: #101315;
+    --aeth-status-text: #f8f9fb;
+    --aeth-status-backdrop: radial-gradient(1000px 660px at 50% -12%, rgba(114, 135, 158, 0.36), transparent 62%),
+        radial-gradient(820px 640px at 96% 100%, rgba(99, 132, 148, 0.2), transparent 66%),
+        linear-gradient(155deg, #0d1013 0%, #191f24 48%, #101316 100%);
+    --aeth-status-grid-line: rgba(183, 196, 209, 0.055);
+    --aeth-status-floor-line: rgba(156, 175, 190, 0.16);
+    --aeth-status-cube-border: rgba(188, 201, 212, 0.4);
+    --aeth-status-cube-bg: linear-gradient(135deg, rgba(132, 153, 173, 0.32), rgba(99, 132, 148, 0.05));
+    --aeth-status-cube-shadow: inset 0 0 24px rgba(156, 175, 190, 0.22);
+    --aeth-status-card-bg: linear-gradient(
+        155deg,
+        rgba(41, 49, 57, 0.86) 0%,
+        rgba(22, 26, 30, 0.94) 62%,
+        rgba(17, 20, 24, 0.97) 100%
+    );
+    --aeth-status-card-border: rgba(180, 194, 207, 0.2);
+    --aeth-status-card-border-hover: rgba(188, 201, 212, 0.38);
+    --aeth-status-card-shadow: 0 50px 110px -44px rgba(0, 0, 0, 0.92), 0 26px 64px -34px rgba(114, 135, 158, 0.55),
+        0 0 0 1px rgba(11, 13, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    --aeth-status-card-shadow-hover: 0 60px 130px -44px rgba(0, 0, 0, 0.95), 0 34px 74px -32px rgba(114, 135, 158, 0.7),
+        0 0 0 1px rgba(132, 153, 173, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --aeth-status-shine: rgba(188, 201, 212, 0.7);
+    --aeth-status-glare: rgba(188, 201, 212, 0.16);
+    --aeth-status-glare-soft: rgba(156, 175, 190, 0.04);
+    --aeth-status-panel-bg: linear-gradient(160deg, rgba(53, 62, 70, 0.7), rgba(19, 23, 27, 0.78));
+    --aeth-status-panel-border: rgba(176, 191, 205, 0.18);
+    --aeth-status-panel-hover-border: rgba(188, 201, 212, 0.5);
+    --aeth-status-panel-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --aeth-status-panel-hover-shadow: 0 16px 26px -12px rgba(114, 135, 158, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --aeth-status-panel-hover-text: #ffffff;
+    --aeth-status-label: rgba(188, 201, 212, 0.8);
+    --aeth-status-badge-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 22px -14px rgba(0, 0, 0, 0.8);
+    --aeth-status-divider: rgba(176, 191, 205, 0.1);
+    --aeth-status-copy-hover-text: #ffffff;
+    --aeth-status-state-icon-shadow: 0 24px 44px -20px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --aeth-status-ghost-hover-text: #ffffff;
+    --aeth-status-action-hover-text: #ffffff;
+    --aeth-status-tile-bg: linear-gradient(158deg, rgba(55, 64, 73, 0.62) 0%, rgba(23, 28, 33, 0.82) 100%);
+    --aeth-status-tile-bg-hover: linear-gradient(158deg, rgba(74, 86, 97, 0.72) 0%, rgba(28, 34, 40, 0.88) 100%);
+    --aeth-status-tile-border: rgba(176, 191, 205, 0.14);
+    --aeth-status-tile-border-hover: rgba(188, 201, 212, 0.42);
+    --aeth-status-tile-shadow: 0 22px 40px -26px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 rgba(9, 11, 13, 0.6);
+    --aeth-status-tile-shadow-hover: 0 30px 54px -24px rgba(0, 0, 0, 0.95), 0 20px 44px -22px rgba(114, 135, 158, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --aeth-status-chip-bg: rgba(17, 21, 24, 0.55);
+    --aeth-status-chip-border: rgba(176, 191, 205, 0.18);
+    --aeth-status-chip-text: rgba(216, 223, 229, 0.85);
+    --aeth-status-chip-muted: rgba(181, 191, 199, 0.6);
+    --aeth-status-code-bg: rgba(14, 17, 20, 0.55);
+    --aeth-status-code-border: rgba(176, 191, 205, 0.14);
+    --aeth-status-code-text: rgba(188, 201, 212, 0.85);
+    --aeth-status-meta: rgba(187, 196, 203, 0.72);
+    --aeth-status-meta-strong: rgba(216, 223, 229, 0.9);
+    --aeth-status-sub: rgba(174, 181, 188, 0.7);
+    --aeth-status-footer: rgba(173, 182, 189, 0.64);
+    --aeth-status-action-bg: linear-gradient(160deg, rgba(68, 79, 90, 0.62), rgba(25, 30, 34, 0.72));
+    --aeth-status-action-text: #f0f3f5;
+    --aeth-status-action-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --aeth-status-action-hover-bg: linear-gradient(160deg, rgba(114, 135, 158, 0.72), rgba(42, 50, 58, 0.82));
+    --aeth-status-action-hover-shadow: 0 18px 34px -14px rgba(114, 135, 158, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --aeth-status-action-border: rgba(188, 201, 212, 0.22);
+    --aeth-status-action-border-hover: rgba(188, 201, 212, 0.5);
+    --aeth-status-ghost-bg: rgba(25, 30, 34, 0.55);
+    --aeth-status-ghost-hover-bg: rgba(53, 62, 70, 0.7);
+    --aeth-status-ghost-text: #e2e7ec;
+    --aeth-status-icon-bg: linear-gradient(150deg, rgba(114, 135, 158, 0.5), rgba(30, 36, 42, 0.85));
+    --aeth-status-icon-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    --aeth-status-icon-hover-shadow: 0 16px 26px -12px rgba(114, 135, 158, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    --aeth-status-copy-bg: linear-gradient(160deg, rgba(68, 79, 90, 0.58), rgba(21, 25, 29, 0.78));
+    --aeth-status-copy-border: rgba(176, 191, 205, 0.2);
+    --aeth-status-copy-text: #dde3e9;
+    --aeth-status-copy-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --aeth-status-copy-copied-bg: linear-gradient(160deg, rgba(16, 185, 129, 0.32), rgba(6, 40, 34, 0.8));
+    --aeth-status-copy-copied-border: rgba(52, 211, 153, 0.45);
+    --aeth-status-copy-copied-text: #a7f3d0;
+    --aeth-status-loader-border: rgba(176, 191, 205, 0.18);
+    --aeth-status-loader-shadow: 0 0 26px -6px rgba(156, 175, 190, 0.55);
+    --aeth-status-live-text: rgba(216, 223, 229, 0.85);
+    --aeth-status-live-muted: rgba(181, 191, 199, 0.6);
+
+    --aeth-tone-online-text: #6ee7b7;
+    --aeth-tone-online-dot: #34d399;
+    --aeth-tone-online-bg: rgba(16, 185, 129, 0.14);
+    --aeth-tone-online-border: rgba(52, 211, 153, 0.4);
+    --aeth-tone-pending-text: #fcd34d;
+    --aeth-tone-pending-dot: #fbbf24;
+    --aeth-tone-pending-bg: rgba(245, 158, 11, 0.14);
+    --aeth-tone-pending-border: rgba(251, 191, 36, 0.42);
+    --aeth-tone-offline-text: #fda4af;
+    --aeth-tone-offline-dot: #fb7185;
+    --aeth-tone-offline-bg: rgba(244, 63, 94, 0.14);
+    --aeth-tone-offline-border: rgba(251, 113, 133, 0.42);
+    --aeth-tone-suspended-text: #fdba74;
+    --aeth-tone-suspended-dot: #fb923c;
+    --aeth-tone-suspended-bg: rgba(249, 115, 22, 0.14);
+    --aeth-tone-suspended-border: rgba(251, 146, 60, 0.42);
+    --aeth-tone-neutral-text: #d8dfe5;
+    --aeth-tone-neutral-dot: #9cafbe;
+    --aeth-tone-neutral-bg: rgba(132, 153, 173, 0.14);
+    --aeth-tone-neutral-border: rgba(156, 175, 190, 0.4);
+
+    --aeth-btn-text-1: #4b545c;
+    --aeth-btn-text-2: #323940;
+    --aeth-btn-text-3: #262c32;
+    --aeth-btn-text-color: #f0f3f5;
+    --aeth-btn-text-border: rgba(188, 201, 212, 0.28);
+    --aeth-btn-text-base: #1a1f23;
+    --aeth-btn-text-bg: linear-gradient(160deg, #4b545c 0%, #323940 55%, #262c32 100%);
+    --aeth-btn-text-hover-bg: linear-gradient(160deg, #5f6a74 0%, #414a52 55%, #323940 100%);
+    --aeth-btn-text-disabled-bg: linear-gradient(160deg, #3b4248, #272d33);
+    --aeth-btn-text-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.9), 0 3px 0 0 #1a1f23,
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --aeth-btn-text-hover-1: #5f6a74;
+    --aeth-btn-text-hover-2: #414a52;
+    --aeth-btn-text-hover-3: #323940;
+    --aeth-btn-text-disabled-1: #3b4248;
+    --aeth-btn-text-disabled-2: #272d33;
+    --aeth-btn-text-disabled-color: rgba(223, 229, 235, 0.55);
+    --aeth-btn-text-hover-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.9), 0 5px 0 0 #1a1f23,
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    --aeth-btn-text-active-shadow: 0 5px 12px -10px rgba(0, 0, 0, 0.9), 0 1px 0 0 #1a1f23,
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --aeth-btn-secondary-text: #e2e7ec;
+    --aeth-btn-secondary-border: rgba(176, 191, 205, 0.24);
+    --aeth-btn-secondary-bg: rgba(75, 84, 92, 0.12);
+    --aeth-btn-secondary-hover-bg: linear-gradient(160deg, #4b545c 0%, #323940 100%);
+    --aeth-btn-secondary-hover-color: #ffffff;
+    --aeth-btn-secondary-hover-border: rgba(188, 201, 212, 0.48);
+    --aeth-btn-secondary-hover-shadow: 0 18px 32px -14px rgba(0, 0, 0, 0.9), 0 4px 0 0 #1a1f23,
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    --aeth-btn-secondary-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --aeth-btn-primary-secondary-text: #d8dfe5;
+    --aeth-btn-primary-secondary-bg: rgba(114, 135, 158, 0.08);
+    --aeth-btn-primary-secondary-border: rgba(156, 175, 190, 0.38);
+    --aeth-btn-primary-secondary-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --aeth-btn-danger-secondary-text: #fecdd3;
+    --aeth-btn-danger-secondary-bg: rgba(225, 29, 72, 0.08);
+    --aeth-btn-danger-secondary-border: rgba(251, 113, 133, 0.38);
+    --aeth-btn-danger-secondary-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}

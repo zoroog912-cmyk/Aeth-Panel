@@ -1,3 +1,23 @@
+.entry {
+    transition: background 200ms ease;
+}
+
+.entry:hover {
+    background: var(--aeth-hover-bg);
+}
+
+.avatar {
+    border: 1px solid var(--aeth-card-border);
+    background: var(--aeth-status-icon-bg);
+    box-shadow: inset 0 1px 0 var(--aeth-card-highlight), 0 10px 20px -12px var(--aeth-glow-strong);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.entry:hover .avatar {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: inset 0 1px 0 var(--aeth-card-highlight), 0 14px 24px -12px var(--aeth-glow-strong);
+}
+
 .icons {
     @apply flex space-x-1 mx-2 text-gray-400;
 
@@ -21,6 +41,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .entry,
+    .avatar {
+        transition: none;
+    }
+
+    .entry:hover .avatar {
+        transform: none;
+    }
+
     .icons svg {
         transition: none;
     }

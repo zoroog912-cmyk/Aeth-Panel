@@ -9,6 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Pterodactyl\Facades\Activity;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
+use Pterodactyl\Support\ThemePresets;
 use Pterodactyl\Services\Users\UserUpdateService;
 use Pterodactyl\Transformers\Api\Client\AccountTransformer;
 use Pterodactyl\Http\Requests\Api\Client\Account\UpdateEmailRequest;
@@ -70,7 +71,7 @@ class AccountController extends ClientApiController
     public function updateTheme(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'theme' => ['required', 'string', Rule::in(['light', 'dark'])],
+            'theme' => ['required', 'string', Rule::in(ThemePresets::enabled())],
         ]);
 
         $user = $this->updateService->handle($request->user(), $data);

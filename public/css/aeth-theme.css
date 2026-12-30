@@ -121,6 +121,24 @@ html[data-theme='light'] {
     --aeth-overlay-glow: rgba(37, 99, 235, 0.12);
     --aeth-overlay-panel-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.99) 0%, rgba(238, 246, 255, 0.99) 100%);
 
+    /* Accent system (primary actions, active states, and focus highlights). */
+    --aeth-accent: #2563eb;
+    --aeth-accent-light: #60a5fa;
+    --aeth-accent-strong: #1d4ed8;
+    --aeth-accent-deep: #1e3a8a;
+    --aeth-accent-soft: rgba(37, 99, 235, 0.14);
+    --aeth-accent-border: rgba(147, 197, 253, 0.45);
+    --aeth-accent-border-strong: rgba(147, 197, 253, 0.55);
+    --aeth-accent-gradient: linear-gradient(160deg, #3b82f6 0%, #2563eb 48%, #1d4ed8 100%);
+    --aeth-accent-gradient-hover: linear-gradient(160deg, #60a5fa 0%, #3b82f6 48%, #2563eb 100%);
+    --aeth-accent-gradient-compact: linear-gradient(160deg, #3b82f6 0%, #2563eb 100%);
+    --aeth-accent-gradient-hover-compact: linear-gradient(160deg, #60a5fa 0%, #3b82f6 100%);
+    --aeth-accent-shadow: 0 14px 24px -14px rgba(37, 99, 235, 0.8);
+    --aeth-accent-shadow-strong: 0 20px 30px -14px rgba(37, 99, 235, 0.85);
+    --aeth-accent-base: #1e3a8a;
+    --aeth-accent-base-soft: rgba(30, 58, 138, 0.75);
+    --aeth-on-accent: #f8fbff;
+
     --aeth-glow: rgba(37, 99, 235, 0.3);
     --aeth-glow-strong: rgba(37, 99, 235, 0.45);
     --aeth-focus-ring: rgba(37, 99, 235, 0.28);
@@ -447,6 +465,24 @@ html[data-theme='dark'] {
     --aeth-overlay-bg: rgba(2, 9, 22, 0.78);
     --aeth-overlay-glow: rgba(37, 99, 235, 0.16);
     --aeth-overlay-panel-bg: linear-gradient(158deg, rgba(18, 46, 88, 0.96) 0%, rgba(7, 23, 49, 0.98) 100%);
+
+    /* Accent system (primary actions, active states, and focus highlights). */
+    --aeth-accent: #2563eb;
+    --aeth-accent-light: #60a5fa;
+    --aeth-accent-strong: #1d4ed8;
+    --aeth-accent-deep: #1e3a8a;
+    --aeth-accent-soft: rgba(59, 130, 246, 0.2);
+    --aeth-accent-border: rgba(147, 197, 253, 0.45);
+    --aeth-accent-border-strong: rgba(147, 197, 253, 0.55);
+    --aeth-accent-gradient: linear-gradient(160deg, #3b82f6 0%, #2563eb 48%, #1d4ed8 100%);
+    --aeth-accent-gradient-hover: linear-gradient(160deg, #60a5fa 0%, #3b82f6 48%, #2563eb 100%);
+    --aeth-accent-gradient-compact: linear-gradient(160deg, #3b82f6 0%, #2563eb 100%);
+    --aeth-accent-gradient-hover-compact: linear-gradient(160deg, #60a5fa 0%, #3b82f6 100%);
+    --aeth-accent-shadow: 0 14px 24px -14px rgba(37, 99, 235, 0.8);
+    --aeth-accent-shadow-strong: 0 20px 30px -14px rgba(37, 99, 235, 0.85);
+    --aeth-accent-base: #1e3a8a;
+    --aeth-accent-base-soft: rgba(30, 58, 138, 0.75);
+    --aeth-on-accent: #ffffff;
 
     --aeth-glow: rgba(59, 130, 246, 0.45);
     --aeth-glow-strong: rgba(37, 99, 235, 0.75);

@@ -10,8 +10,8 @@ import styled, { css } from 'styled-components/macro';
 import MessageBox from '@/components/MessageBox';
 import { useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
-import { useThemeMode, ThemeMode } from '@/themeMode';
+import { useThemeMode } from '@/themeMode';
+import { getThemeIcon } from '@/themeIcons';
 
 const Container = styled.div`
     ${tw`flex flex-wrap`};
@@ -104,9 +104,9 @@ const OptionIcon = styled.span<{ $active: boolean }>`
     ${(props) =>
         props.$active &&
         css`
-            border-color: rgba(147, 197, 253, 0.5);
-            background: linear-gradient(160deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
-            color: #ffffff;
+            border-color: var(--aeth-accent-border-strong);
+            background: var(--aeth-accent-gradient-compact);
+            color: var(--aeth-on-accent);
             box-shadow: 0 10px 20px -12px var(--aeth-glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.3);
             transform: scale(1.03);
         `}
@@ -148,27 +148,7 @@ const ActiveTag = styled.span`
 `;
 
 const AppearanceSettings = () => {
-    const { theme, setTheme } = useThemeMode();
-
-    const options: Array<{
-        value: ThemeMode;
-        label: string;
-        description: string;
-        icon: typeof faSun;
-    }> = [
-        {
-            value: 'light',
-            label: 'White',
-            description: 'Bright, clean workspace',
-            icon: faSun,
-        },
-        {
-            value: 'dark',
-            label: 'Dark Navy',
-            description: 'Deep navy, easy on the eyes',
-            icon: faMoon,
-        },
-    ];
+    const { theme, setTheme, themes } = useThemeMode();
 
     return (
         <div>
@@ -176,26 +156,28 @@ const AppearanceSettings = () => {
                 Choose how AethCloud looks. Your selection is saved to your account and follows you across devices.
             </p>
             <AppearanceGrid role={'group'} aria-label={'Color theme'}>
-                {options.map((option) => {
-                    const active = theme === option.value;
+                {themes.map((preset) => {
+                    const active = theme === preset.id;
+                    const description =
+                        preset.description || (preset.mode === 'dark' ? 'Dark color palette' : 'Light color palette');
 
                     return (
                         <AppearanceOption
-                            key={option.value}
+                            key={preset.id}
                             type={'button'}
                             $active={active}
                             aria-pressed={active}
-                            onClick={() => setTheme(option.value)}
+                            onClick={() => setTheme(preset.id)}
                         >
                             <OptionIcon $active={active}>
-                                <FontAwesomeIcon icon={option.icon} />
+                                <FontAwesomeIcon icon={getThemeIcon(preset.icon)} />
                             </OptionIcon>
                             <span css={tw`min-w-0`}>
                                 <OptionTitle>
-                                    {option.label}
+                                    {preset.name}
                                     {active && <ActiveTag>Active</ActiveTag>}
                                 </OptionTitle>
-                                <OptionDescription>{option.description}</OptionDescription>
+                                <OptionDescription>{description}</OptionDescription>
                             </span>
                         </AppearanceOption>
                     );

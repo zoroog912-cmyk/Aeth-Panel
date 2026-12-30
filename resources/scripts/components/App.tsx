@@ -53,7 +53,7 @@ const App = () => {
             username: PterodactylUser.username,
             email: PterodactylUser.email,
             language: PterodactylUser.language,
-            theme: PterodactylUser.theme === 'dark' ? 'dark' : 'light',
+            theme: PterodactylUser.theme ?? '',
             rootAdmin: PterodactylUser.root_admin,
             useTotp: PterodactylUser.use_totp,
             createdAt: new Date(PterodactylUser.created_at),

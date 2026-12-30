@@ -1,32 +1,57 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="{{ Auth::check() && Auth::user()->theme === 'dark' ? 'dark' : 'light' }}">
+@php
+    $appName = config('app.name');
+    if (!$appName || $appName === 'Pterodactyl') {
+        $appName = 'AethCloud';
+    }
+    $themePresets = \Pterodactyl\Support\ThemePresets::browserMetadata();
+    $defaultTheme = \Pterodactyl\Support\ThemePresets::default();
+    $userTheme = \Pterodactyl\Support\ThemePresets::resolve(Auth::check() ? Auth::user()->theme : null);
+    $currentTheme = collect($themePresets)->firstWhere('id', $userTheme)
+        ?? ($themePresets[0] ?? ['id' => 'light', 'mode' => 'light', 'themeColor' => '#f2f7ff']);
+    $themeColor = $currentTheme['themeColor'] ?? '#f2f7ff';
+@endphp
+<html lang="en" data-theme="{{ $userTheme }}">
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>{{ config('app.name', 'Pterodactyl') }} - @yield('title')</title>
+        <title>{{ $appName }} - @yield('title')</title>
         <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
         <meta name="_token" content="{{ csrf_token() }}">
-        <meta name="theme-color" content="{{ Auth::check() && Auth::user()->theme === 'dark' ? '#050c18' : '#f4f8ff' }}">
+        <meta name="theme-color" content="{{ $themeColor }}">
 
         <script>
             (function () {
-                var theme = @json(Auth::check() && Auth::user()->theme === 'dark' ? 'dark' : 'light');
-                document.documentElement.setAttribute('data-theme', theme);
-                document.documentElement.style.colorScheme = theme;
+                var theme = @json($currentTheme);
+                if (!theme) {
+                    return;
+                }
+                document.documentElement.setAttribute('data-theme', theme.id);
+                document.documentElement.style.colorScheme = theme.mode;
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta && theme.themeColor) {
+                    meta.setAttribute('content', theme.themeColor);
+                }
                 try {
-                    localStorage.setItem('aeth-theme', theme);
+                    localStorage.setItem('aeth-theme', theme.id);
                 } catch (e) {}
             })();
         </script>
 
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
-        <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
-        <link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
-        <link rel="manifest" href="/favicons/manifest.json">
-        <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#bc6e3c">
-        <link rel="shortcut icon" href="/favicons/favicon.ico">
-        <meta name="msapplication-config" content="/favicons/browserconfig.xml">
+        @if(trim((string) config('profile.favicon_url')))
+            <link rel="icon" href="{{ trim((string) config('profile.favicon_url')) }}">
+            <link rel="shortcut icon" href="{{ trim((string) config('profile.favicon_url')) }}">
+        @else
+            <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+            <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
+            <link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
+            <link rel="manifest" href="/favicons/manifest.json">
+            <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#bc6e3c">
+            <link rel="shortcut icon" href="/favicons/favicon.ico">
+            <meta name="msapplication-config" content="/favicons/browserconfig.xml">
+        @endif
         <link rel="stylesheet" href="/css/aeth-theme.css">
+        <link rel="stylesheet" href="/css/aeth-themes.css">
 
         @include('layouts.scripts')
 
@@ -52,7 +77,10 @@
         <div class="wrapper">
             <header class="main-header">
                 <a href="{{ route('index') }}" class="logo">
-                    <span>{{ config('app.name', 'Pterodactyl') }}</span>
+                    @if(trim((string) config('profile.logo_url')))
+                        <img src="{{ trim((string) config('profile.logo_url')) }}" alt="" class="aeth-admin-logo-image">
+                    @endif
+                    <span>{{ $appName }}</span>
                 </a>
                 <nav class="navbar navbar-static-top">
                     <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
@@ -64,10 +92,20 @@
                     <div class="navbar-custom-menu">
                         <ul class="nav navbar-nav">
                             <li class="aeth-theme-menu">
-                                <button type="button" id="aethThemeToggle" class="aeth-admin-theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
-                                    <i class="fa fa-sun-o aeth-theme-icon-light" aria-hidden="true"></i>
-                                    <i class="fa fa-moon-o aeth-theme-icon-dark" aria-hidden="true"></i>
-                                </button>
+                                <div id="aethThemeToggle" class="aeth-admin-theme-toggle" role="group" aria-label="Color theme">
+                                    @foreach($themePresets as $preset)
+                                        <button
+                                            type="button"
+                                            class="aeth-admin-theme-option"
+                                            data-theme-option="{{ $preset['id'] }}"
+                                            aria-label="{{ $preset['name'] }} theme"
+                                            title="{{ $preset['name'] }}"
+                                            aria-pressed="{{ $userTheme === $preset['id'] ? 'true' : 'false' }}"
+                                        >
+                                            <i class="fa {{ $preset['adminIcon'] }}" aria-hidden="true"></i>
+                                        </button>
+                                    @endforeach
+                                </div>
                             </li>
                             <li class="user-menu">
                                 <a href="{{ route('account') }}">
@@ -228,35 +266,46 @@
                     $('[data-toggle="tooltip"]').tooltip();
 
                     var root = document.documentElement;
-                    var button = document.getElementById('aethThemeToggle');
+                    var group = document.getElementById('aethThemeToggle');
+                    var buttons = group ? Array.prototype.slice.call(group.querySelectorAll('[data-theme-option]')) : [];
+                    var themes = @json($themePresets);
+                    var defaultTheme = @json($defaultTheme);
 
-                    function applyTheme(theme) {
-                        var normalized = theme === 'dark' ? 'dark' : 'light';
-                        root.setAttribute('data-theme', normalized);
-                        root.style.colorScheme = normalized;
+                    function resolveTheme(id) {
+                        for (var i = 0; i < themes.length; i++) {
+                            if (themes[i].id === id) {
+                                return themes[i];
+                            }
+                        }
+                        return null;
+                    }
+
+                    function applyTheme(id, persist) {
+                        var theme = resolveTheme(id) || resolveTheme(defaultTheme) || themes[0];
+                        if (!theme) {
+                            return;
+                        }
+
+                        root.setAttribute('data-theme', theme.id);
+                        root.style.colorScheme = theme.mode;
 
                         var meta = document.querySelector('meta[name="theme-color"]');
-                        if (meta) {
-                            meta.setAttribute('content', normalized === 'dark' ? '#050c18' : '#f4f8ff');
+                        if (meta && theme.themeColor) {
+                            meta.setAttribute('content', theme.themeColor);
                         }
 
                         try {
-                            localStorage.setItem('aeth-theme', normalized);
+                            localStorage.setItem('aeth-theme', theme.id);
                         } catch (e) {}
 
-                        if (button) {
-                            button.setAttribute('aria-pressed', normalized === 'dark' ? 'true' : 'false');
-                            button.setAttribute('title', normalized === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-                        }
-                    }
+                        buttons.forEach(function (button) {
+                            var active = button.getAttribute('data-theme-option') === theme.id;
+                            var option = resolveTheme(button.getAttribute('data-theme-option')) || theme;
+                            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+                            button.setAttribute('title', active ? option.name + ' theme (active)' : 'Switch to ' + option.name + ' theme');
+                        });
 
-                    applyTheme(root.getAttribute('data-theme'));
-
-                    if (button) {
-                        button.addEventListener('click', function () {
-                            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                            applyTheme(next);
-
+                        if (persist) {
                             var token = document.querySelector('meta[name="_token"]');
                             fetch('/api/client/account/theme', {
                                 method: 'PUT',
@@ -267,12 +316,25 @@
                                     'X-Requested-With': 'XMLHttpRequest',
                                     'X-CSRF-TOKEN': token ? token.getAttribute('content') : '',
                                 },
-                                body: JSON.stringify({ theme: next }),
+                                body: JSON.stringify({ theme: theme.id }),
                             }).catch(function (error) {
                                 console.error('Failed to save theme preference to account.', error);
                             });
-                        });
+                        }
                     }
+
+                    applyTheme(root.getAttribute('data-theme'), false);
+
+                    buttons.forEach(function (button) {
+                        button.addEventListener('click', function () {
+                            var next = button.getAttribute('data-theme-option');
+                            if (next === root.getAttribute('data-theme')) {
+                                return;
+                            }
+
+                            applyTheme(next, true);
+                        });
+                    });
                 })
             </script>
         @show

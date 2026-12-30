@@ -6,7 +6,7 @@ export interface UserData {
     username: string;
     email: string;
     language: string;
-    theme: 'light' | 'dark';
+    theme: string;
     rootAdmin: boolean;
     useTotp: boolean;
     createdAt: Date;

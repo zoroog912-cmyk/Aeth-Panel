@@ -4,6 +4,7 @@ namespace Pterodactyl\Models;
 
 use Pterodactyl\Rules\Username;
 use Pterodactyl\Facades\Activity;
+use Pterodactyl\Support\ThemePresets;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rules\In;
 use Illuminate\Auth\Authenticatable;
@@ -178,7 +179,7 @@ class User extends Model implements
         'password' => 'sometimes|nullable|string',
         'root_admin' => 'boolean',
         'language' => 'string',
-        'theme' => 'sometimes|string|in:light,dark',
+        'theme' => ['sometimes', 'string'],
         'use_totp' => 'boolean',
         'totp_secret' => 'nullable|string',
     ];
@@ -192,6 +193,7 @@ class User extends Model implements
         $rules = parent::getRules();
 
         $rules['language'][] = new In(array_keys((new self())->getAvailableLanguages()));
+        $rules['theme'][] = new In(ThemePresets::ids());
         $rules['username'][] = new Username();
 
         return $rules;

@@ -19,8 +19,8 @@ const getBackground = (type?: FlashMessageType) => {
             `;
         case 'info':
             return css`
-                background: linear-gradient(160deg, #60a5fa 0%, #2563eb 100%);
-                box-shadow: 0 6px 14px -8px rgba(37, 99, 235, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+                background: var(--aeth-accent-gradient-compact);
+                box-shadow: 0 6px 14px -8px var(--aeth-glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.3);
             `;
         case 'success':
             return css`
@@ -83,13 +83,13 @@ const Container = styled.div<{ $type?: FlashMessageType }>`
                 `;
             case 'info':
                 return css`
-                    color: #ffffff;
-                    background: linear-gradient(150deg, rgba(59, 130, 246, 0.96) 0%, rgba(29, 78, 216, 0.96) 100%);
-                    border-color: rgba(147, 197, 253, 0.55);
-                    box-shadow: 0 18px 36px -22px rgba(37, 99, 235, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+                    color: var(--aeth-on-accent);
+                    background: var(--aeth-accent-gradient-compact);
+                    border-color: var(--aeth-accent-border-strong);
+                    box-shadow: 0 18px 36px -22px var(--aeth-glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 
                     &:hover {
-                        box-shadow: 0 22px 42px -22px rgba(37, 99, 235, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+                        box-shadow: 0 22px 42px -22px var(--aeth-glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.28);
                     }
                 `;
             case 'success':

@@ -1,19 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="{{ Auth::check() && Auth::user()->theme === 'dark' ? 'dark' : 'light' }}">
+@php
+    $appName = config('app.name');
+    if (!$appName || $appName === 'Pterodactyl') {
+        $appName = 'AethCloud';
+    }
+    $siteName = $appName;
+    $profileTagline = trim((string) config('profile.tagline', 'Game Server Hosting Panel'));
+    $siteTitle = $profileTagline !== '' ? $appName . ' - ' . $profileTagline : $appName;
+    $siteDescription = trim((string) config('profile.description'))
+        ?: 'Deploy, monitor, and manage game servers from one clean, fast control panel. Live console, backups, databases, and real-time status.';
+    $customFavicon = trim((string) config('profile.favicon_url'));
+    $siteUrl = rtrim(config('app.url') ?: url('/'), '/');
+    $customOgImage = trim((string) config('profile.og_image_url'));
+    $hasCustomOgImage = $customOgImage !== '';
+    if ($hasCustomOgImage) {
+        $siteImage = preg_match('#^https?://#i', $customOgImage)
+            ? $customOgImage
+            : $siteUrl . '/' . ltrim($customOgImage, '/');
+    } else {
+        $siteImage = $siteUrl . '/og-aethcloud.png';
+    }
+    $themePresets = \Pterodactyl\Support\ThemePresets::browserMetadata();
+    $defaultTheme = \Pterodactyl\Support\ThemePresets::default();
+    $userTheme = \Pterodactyl\Support\ThemePresets::resolve(Auth::check() ? Auth::user()->theme : null);
+    $currentTheme = collect($themePresets)->firstWhere('id', $userTheme)
+        ?? ($themePresets[0] ?? ['id' => 'light', 'mode' => 'light', 'themeColor' => '#f2f7ff']);
+    $themeColor = $currentTheme['themeColor'] ?? '#f2f7ff';
+@endphp
+<html lang="en" data-theme="{{ $userTheme }}">
     <head>
-        @php
-            $appName = config('app.name');
-            if (!$appName || $appName === 'Pterodactyl') {
-                $appName = 'AethCloud';
-            }
-            $siteName = 'AethCloud';
-            $siteTitle = 'AethCloud - Game Server Hosting Panel';
-            $siteDescription = 'Deploy, monitor, and manage game servers from one clean, fast control panel. Live console, backups, databases, and real-time status.';
-            $siteUrl = rtrim(config('app.url') ?: url('/'), '/');
-            $siteImage = $siteUrl . '/og-aethcloud.png';
-            $userTheme = Auth::check() && Auth::user()->theme === 'dark' ? 'dark' : 'light';
-        @endphp
-        <title>{{ $appName }}</title>
+        <title>{{ $siteTitle }}</title>
 
         @section('meta')
             <meta charset="utf-8">
@@ -29,47 +45,67 @@
             <meta property="og:description" content="{{ $siteDescription }}">
             <meta property="og:url" content="{{ $siteUrl }}">
             <meta property="og:image" content="{{ $siteImage }}">
-            <meta property="og:image:type" content="image/png">
-            <meta property="og:image:width" content="1200">
-            <meta property="og:image:height" content="630">
-            <meta property="og:image:alt" content="AethCloud - Game Server Hosting Panel">
+            @unless($hasCustomOgImage)
+                <meta property="og:image:type" content="image/png">
+                <meta property="og:image:width" content="1200">
+                <meta property="og:image:height" content="630">
+            @endunless
+            <meta property="og:image:alt" content="{{ $siteTitle }}">
             <meta name="twitter:card" content="summary_large_image">
             <meta name="twitter:title" content="{{ $siteTitle }}">
             <meta name="twitter:description" content="{{ $siteDescription }}">
             <meta name="twitter:image" content="{{ $siteImage }}">
-            <meta name="twitter:image:alt" content="AethCloud - Game Server Hosting Panel">
-            <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
-            <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
-            <link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
-            <link rel="manifest" href="/favicons/manifest.json">
-            <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#bc6e3c">
-            <link rel="shortcut icon" href="/favicons/favicon.ico">
-            <meta name="msapplication-config" content="/favicons/browserconfig.xml">
-            <meta name="theme-color" content="{{ $userTheme === 'dark' ? '#050c18' : '#f4f8ff' }}">
+            <meta name="twitter:image:alt" content="{{ $siteTitle }}">
+            @if($customFavicon)
+                <link rel="icon" href="{{ $customFavicon }}">
+                <link rel="shortcut icon" href="{{ $customFavicon }}">
+            @else
+                <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+                <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
+                <link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
+                <link rel="manifest" href="/favicons/manifest.json">
+                <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#bc6e3c">
+                <link rel="shortcut icon" href="/favicons/favicon.ico">
+                <meta name="msapplication-config" content="/favicons/browserconfig.xml">
+            @endif
+            <meta name="theme-color" content="{{ $themeColor }}">
         @show
 
         <link rel="stylesheet" href="/css/aeth-theme.css">
+        <link rel="stylesheet" href="/css/aeth-themes.css">
 
         <script>
             (function () {
-                var serverTheme = @json(Auth::check() ? $userTheme : null);
-                var theme = serverTheme;
-                if (theme !== 'light' && theme !== 'dark') {
-                    try {
-                        var stored = localStorage.getItem('aeth-theme');
-                        theme = stored === 'dark' || stored === 'light' ? stored : 'light';
-                    } catch (e) {
-                        theme = 'light';
+                var themes = @json($themePresets);
+                var defaultTheme = @json($defaultTheme);
+                var resolveTheme = function (value) {
+                    for (var i = 0; i < themes.length; i++) {
+                        if (themes[i].id === value) {
+                            return themes[i];
+                        }
                     }
+                    return null;
+                };
+                var theme = resolveTheme(@json(Auth::check() ? $userTheme : null));
+                if (!theme) {
+                    try {
+                        theme = resolveTheme(localStorage.getItem('aeth-theme'));
+                    } catch (e) {}
                 }
-                document.documentElement.setAttribute('data-theme', theme);
-                document.documentElement.style.colorScheme = theme;
+                if (!theme) {
+                    theme = resolveTheme(defaultTheme) || themes[0];
+                }
+                if (!theme) {
+                    return;
+                }
+                document.documentElement.setAttribute('data-theme', theme.id);
+                document.documentElement.style.colorScheme = theme.mode;
                 var meta = document.querySelector('meta[name="theme-color"]');
-                if (meta) {
-                    meta.setAttribute('content', theme === 'dark' ? '#050c18' : '#f4f8ff');
+                if (meta && theme.themeColor) {
+                    meta.setAttribute('content', theme.themeColor);
                 }
                 try {
-                    localStorage.setItem('aeth-theme', theme);
+                    localStorage.setItem('aeth-theme', theme.id);
                 } catch (e) {}
             })();
         </script>

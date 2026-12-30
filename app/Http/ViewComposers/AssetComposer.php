@@ -3,6 +3,7 @@
 namespace Pterodactyl\Http\ViewComposers;
 
 use Illuminate\View\View;
+use Pterodactyl\Support\ThemePresets;
 use Pterodactyl\Services\Helpers\AssetHashService;
 
 class AssetComposer
@@ -22,7 +23,13 @@ class AssetComposer
         $view->with('asset', $this->assetHashService);
         $view->with('siteConfiguration', [
             'name' => config('app.name') ?? 'Pterodactyl',
+            'tagline' => (string) config('profile.tagline', ''),
+            'logoUrl' => config('profile.logo_url') ?: null,
             'locale' => config('app.locale') ?? 'en',
+            'themes' => [
+                'enabled' => ThemePresets::browserMetadata(),
+                'default' => ThemePresets::default(),
+            ],
             'recaptcha' => [
                 'enabled' => config('recaptcha.enabled', false),
                 'siteKey' => config('recaptcha.website_key') ?? '',

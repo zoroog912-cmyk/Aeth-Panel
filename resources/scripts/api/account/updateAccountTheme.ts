@@ -1,6 +1,6 @@
 import http from '@/api/http';
 
-export type AccountTheme = 'light' | 'dark';
+export type AccountTheme = string;
 
 export default (theme: AccountTheme): Promise<void> => {
     return new Promise((resolve, reject) => {

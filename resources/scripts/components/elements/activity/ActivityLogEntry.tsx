@@ -44,14 +44,19 @@ export default ({ activity, children }: Props) => {
     const properties = wrapProperties(activity.properties);
 
     return (
-        <div className={'grid grid-cols-10 py-4 border-b-2 border-gray-800 last:rounded-b last:border-0 group'}>
+        <div
+            className={classNames(
+                style.entry,
+                'grid grid-cols-10 gap-x-4 px-4 sm:px-5 py-4 border-b border-gray-800 last:border-0 group'
+            )}
+        >
             <div className={'hidden sm:flex sm:col-span-1 items-center justify-center select-none'}>
-                <div className={'flex items-center w-10 h-10 rounded-full bg-gray-600 overflow-hidden'}>
+                <div className={classNames(style.avatar, 'flex items-center w-10 h-10 rounded-full overflow-hidden')}>
                     <Avatar name={actor?.uuid || 'system'} />
                 </div>
             </div>
-            <div className={'col-span-10 sm:col-span-9 flex'}>
-                <div className={'flex-1 px-4 sm:px-0'}>
+            <div className={'col-span-10 sm:col-span-9 flex min-w-0'}>
+                <div className={'flex-1 min-w-0'}>
                     <div className={'flex items-center text-gray-50'}>
                         <Tooltip placement={'top'} content={actor?.email || 'System User'}>
                             <span>{actor?.username || 'System'}</span>

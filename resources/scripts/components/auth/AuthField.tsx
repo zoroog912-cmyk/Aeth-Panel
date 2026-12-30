@@ -65,7 +65,7 @@ const InputShell = styled.div<{ $hasError: boolean; $disabled?: boolean }>`
         background: var(--aeth-auth-field-bg-focus);
         box-shadow: ${(props) =>
             props.$hasError
-                ? '0 0 0 4px var(--aeth-auth-error-ring), 0 14px 34px -20px rgba(37, 99, 235, 0.7)'
+                ? '0 0 0 4px var(--aeth-auth-error-ring), 0 14px 34px -20px var(--aeth-glow-strong)'
                 : 'var(--aeth-auth-field-focus-shadow)'};
     }
 

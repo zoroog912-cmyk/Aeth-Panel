@@ -5,6 +5,7 @@ import { useFlashKey } from '@/plugins/useFlash';
 import FlashMessageRender from '@/components/FlashMessageRender';
 import Spinner from '@/components/elements/Spinner';
 import ActivityLogEntry from '@/components/elements/activity/ActivityLogEntry';
+import ActivityHero, { ActivityListPanel } from '@/components/elements/activity/ActivityHero';
 import PaginationFooter from '@/components/elements/table/PaginationFooter';
 import { ActivityLogFilters } from '@/api/account/activity';
 import { Link } from 'react-router-dom';
@@ -34,6 +35,14 @@ export default () => {
     return (
         <ServerContentBlock title={'Activity Log'}>
             <FlashMessageRender byKey={'server:activity'} />
+            <ActivityHero
+                eyebrow={'Server audit trail'}
+                title={'Activity Log'}
+                description={
+                    'Review power actions, console commands, file changes, and configuration updates made to this server.'
+                }
+                badge={'Live history'}
+            />
             {(filters.filters?.event || filters.filters?.ip) && (
                 <div className={'flex justify-end mb-2'}>
                     <Link
@@ -48,15 +57,19 @@ export default () => {
             {!data && isValidating ? (
                 <Spinner centered />
             ) : !data?.items.length ? (
-                <p className={'text-sm text-center text-gray-400'}>No activity logs available for this server.</p>
+                <ActivityListPanel>
+                    <p className={'py-10 px-4 text-sm text-center text-neutral-400'}>
+                        No activity logs available for this server.
+                    </p>
+                </ActivityListPanel>
             ) : (
-                <div className={'bg-gray-700'}>
+                <ActivityListPanel>
                     {data?.items.map((activity) => (
                         <ActivityLogEntry key={activity.id} activity={activity}>
                             <span />
                         </ActivityLogEntry>
                     ))}
-                </div>
+                </ActivityListPanel>
             )}
             {data && (
                 <PaginationFooter

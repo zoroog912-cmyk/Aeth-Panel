@@ -2,8 +2,8 @@ import React from 'react';
 import styled from 'styled-components/macro';
 import classNames from 'classnames';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
 import { useThemeMode } from '@/themeMode';
+import { getThemeIcon } from '@/themeIcons';
 
 interface Props {
     className?: string;
@@ -76,9 +76,9 @@ const Toggle = styled.div<{ $floating?: boolean; $compact?: boolean }>`
         }
 
         &[aria-pressed='true'] {
-            color: #ffffff;
-            background: linear-gradient(160deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
-            box-shadow: 0 6px 14px -8px rgba(37, 99, 235, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            color: var(--aeth-on-accent);
+            background: var(--aeth-accent-gradient-compact);
+            box-shadow: 0 6px 14px -8px var(--aeth-glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 
             svg {
                 filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
@@ -87,7 +87,7 @@ const Toggle = styled.div<{ $floating?: boolean; $compact?: boolean }>`
 
         &:focus-visible {
             outline: none;
-            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.35);
+            box-shadow: 0 0 0 3px var(--aeth-focus-ring);
         }
     }
 
@@ -101,7 +101,7 @@ const Toggle = styled.div<{ $floating?: boolean; $compact?: boolean }>`
 `;
 
 const ThemeToggle = ({ className, floating, compact }: Props) => {
-    const { theme, setTheme } = useThemeMode();
+    const { theme, setTheme, themes } = useThemeMode();
 
     return (
         <Toggle
@@ -111,24 +111,23 @@ const ThemeToggle = ({ className, floating, compact }: Props) => {
             role={'group'}
             aria-label={'Color theme'}
         >
-            <button
-                type={'button'}
-                aria-label={'Light mode'}
-                title={'Light mode'}
-                aria-pressed={theme === 'light'}
-                onClick={() => setTheme('light')}
-            >
-                <FontAwesomeIcon icon={faSun} />
-            </button>
-            <button
-                type={'button'}
-                aria-label={'Dark mode'}
-                title={'Dark mode'}
-                aria-pressed={theme === 'dark'}
-                onClick={() => setTheme('dark')}
-            >
-                <FontAwesomeIcon icon={faMoon} />
-            </button>
+            {themes.map((preset) => {
+                const active = theme === preset.id;
+
+                return (
+                    <button
+                        key={preset.id}
+                        type={'button'}
+                        data-theme-option={preset.id}
+                        aria-label={`${preset.name} theme`}
+                        title={preset.name}
+                        aria-pressed={active}
+                        onClick={() => setTheme(preset.id)}
+                    >
+                        <FontAwesomeIcon icon={getThemeIcon(preset.icon)} />
+                    </button>
+                );
+            })}
         </Toggle>
     );
 };

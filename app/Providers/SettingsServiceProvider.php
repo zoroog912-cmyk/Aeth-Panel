@@ -19,6 +19,13 @@ class SettingsServiceProvider extends ServiceProvider
     protected array $keys = [
         'app:name',
         'app:locale',
+        'profile:tagline',
+        'profile:description',
+        'profile:logo_url',
+        'profile:favicon_url',
+        'profile:og_image_url',
+        'theme:enabled',
+        'theme:default',
         'recaptcha:enabled',
         'recaptcha:secret_key',
         'recaptcha:website_key',
