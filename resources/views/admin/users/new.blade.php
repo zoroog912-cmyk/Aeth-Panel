@@ -86,43 +86,16 @@
         <div class="col-md-6">
             <div class="box">
                 <div class="box-header with-border">
-                    <h3 class="box-title">Password</h3>
+                    <h3 class="box-title">Authentication</h3>
                 </div>
                 <div class="box-body">
-                    <div class="alert alert-info">
-                        <p>Providing a user password is optional. New user emails prompt users to create a password the first time they login. If a password is provided here you will need to find a different method of providing it to the user.</p>
-                    </div>
-                    <div id="gen_pass" class=" alert alert-success" style="display:none;margin-bottom: 10px;"></div>
-                    <div class="form-group">
-                        <label for="pass" class="control-label">Password</label>
-                        <div>
-                            <input type="password" name="password" class="form-control" />
-                        </div>
+                    <div class="alert alert-info no-margin-bottom">
+                        <p>Panel passwords are not used for sign-in. Users sign up and log in with Google, GitHub, or Discord using a verified email address.</p>
+                        <p class="no-margin-bottom">When this user first signs in with a social provider whose verified email matches the email above, the account will be linked automatically.</p>
                     </div>
                 </div>
             </div>
         </div>
     </form>
 </div>
-@endsection
-
-@section('footer-scripts')
-    @parent
-    <script>$("#gen_pass_bttn").click(function (event) {
-            event.preventDefault();
-            $.ajax({
-                type: "GET",
-                url: "/password-gen/12",
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-               },
-                success: function(data) {
-                    $("#gen_pass").html('<strong>Generated Password:</strong> ' + data).slideDown();
-                    $('input[name="password"], input[name="password_confirmation"]').val(data);
-                    return false;
-                }
-            });
-            return false;
-        });
-    </script>
 @endsection

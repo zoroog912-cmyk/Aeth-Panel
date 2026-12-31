@@ -3340,9 +3340,189 @@ button.list-group-item:focus {
     }
 }
 
+/* Social auth settings (Admin -> Settings -> Auth) */
+.aeth-auth-provider {
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.aeth-auth-provider.is-enabled {
+    border-color: var(--aeth-accent-border);
+    box-shadow: 0 16px 32px -24px var(--aeth-glow-strong), var(--aeth-card-shadow);
+}
+
+.aeth-auth-provider__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+}
+
+.aeth-auth-provider__identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.aeth-auth-provider__identity .box-title {
+    display: block;
+}
+
+.aeth-auth-provider__identity p {
+    margin: 4px 0 0;
+    font-size: 12px;
+}
+
+.aeth-auth-provider__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--aeth-card-border);
+    border-radius: 12px;
+    background: var(--aeth-card-header-bg);
+    color: var(--aeth-text-strong);
+    font-size: 19px;
+    box-shadow: var(--aeth-card-shadow);
+}
+
+.aeth-auth-provider.is-enabled .aeth-auth-provider__icon {
+    border-color: var(--aeth-accent-border);
+    background: var(--aeth-accent-soft);
+    color: var(--provider-color, var(--aeth-accent-strong));
+}
+
+.aeth-auth-provider__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.aeth-auth-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid var(--aeth-card-border);
+    border-radius: 999px;
+    background: var(--aeth-card-header-bg);
+    color: var(--aeth-text-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.aeth-auth-badge--inline {
+    margin-left: 6px;
+    padding: 1px 7px;
+    font-size: 9px;
+    vertical-align: middle;
+}
+
+.aeth-auth-badge.is-active {
+    border-color: var(--aeth-tone-online-border, var(--aeth-accent-border));
+    background: var(--aeth-tone-online-bg, var(--aeth-accent-soft));
+    color: var(--aeth-tone-online-text, var(--aeth-accent-strong));
+}
+
+.aeth-auth-badge.is-warning {
+    border-color: var(--aeth-tone-pending-border, var(--aeth-card-border));
+    background: var(--aeth-tone-pending-bg, var(--aeth-card-header-bg));
+    color: var(--aeth-tone-pending-text, var(--aeth-text));
+}
+
+.aeth-auth-badge.is-muted {
+    color: var(--aeth-text-muted);
+}
+
+.aeth-auth-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.aeth-auth-switch input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.aeth-auth-switch__track {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+    border: 1px solid var(--aeth-card-border);
+    border-radius: 999px;
+    background: var(--aeth-card-header-bg);
+    transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.aeth-auth-switch__thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--aeth-text-muted);
+    box-shadow: 0 2px 6px -2px rgba(3, 12, 28, 0.45);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+
+.aeth-auth-switch input[type="checkbox"]:checked + .aeth-auth-switch__track {
+    border-color: var(--aeth-accent-border);
+    background: var(--aeth-accent-gradient-compact);
+    box-shadow: var(--aeth-accent-shadow);
+}
+
+.aeth-auth-switch input[type="checkbox"]:checked + .aeth-auth-switch__track .aeth-auth-switch__thumb {
+    background: #ffffff;
+    transform: translateX(18px);
+}
+
+.aeth-auth-switch input[type="checkbox"]:focus-visible + .aeth-auth-switch__track {
+    box-shadow: 0 0 0 3px var(--aeth-focus-ring);
+}
+
+.aeth-auth-switch__label {
+    color: var(--aeth-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.aeth-auth-redirect .form-control {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+}
+
+.aeth-auth-provider .form-group {
+    margin-bottom: 16px;
+}
+
 @media (max-width: 991px) {
     .aeth-overview__summary {
         grid-template-columns: 1fr;
+    }
+
+    .aeth-auth-provider__header {
+        align-items: flex-start;
+    }
+
+    .aeth-auth-provider__controls {
+        width: 100%;
+        justify-content: space-between;
     }
 }
 

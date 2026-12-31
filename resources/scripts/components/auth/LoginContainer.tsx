@@ -1,156 +1,206 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect } from 'react';
 import { RouteComponentProps } from 'react-router-dom';
-import login from '@/api/auth/login';
-import LoginFormContainer, {
-    AuthButton,
-    AuthFootLinks,
-    AuthLink,
-    AuthPrompt,
-    FormStack,
-} from '@/components/auth/LoginFormContainer';
-import AuthField, { PasswordToggleButton } from '@/components/auth/AuthField';
-import { EyeIcon, EyeOffIcon, LockIcon, UserIcon } from '@/components/auth/AuthIcons';
+import styled from 'styled-components/macro';
+import { Formik } from 'formik';
 import { useStoreState } from 'easy-peasy';
-import { Formik, FormikHelpers } from 'formik';
-import { object, string } from 'yup';
-import Reaptcha from 'reaptcha';
+import { ApplicationStore } from '@/state';
+import { SocialProvider } from '@/state/settings';
+import LoginFormContainer, { FormStack } from '@/components/auth/LoginFormContainer';
+import {
+    ArrowRightIcon,
+    DiscordIcon,
+    GitHubIcon,
+    GoogleIcon,
+    ShieldCheckIcon,
+} from '@/components/auth/AuthIcons';
 import useFlash from '@/plugins/useFlash';
 
-interface Values {
-    username: string;
-    password: string;
-}
+const providerIcons: Record<string, React.ReactNode> = {
+    google: <GoogleIcon />,
+    github: <GitHubIcon />,
+    discord: <DiscordIcon />,
+};
 
-const LoginContainer = ({ history }: RouteComponentProps) => {
-    const ref = useRef<Reaptcha>(null);
-    const [token, setToken] = useState('');
-    const [showPassword, setShowPassword] = useState(false);
-    const [capsLock, setCapsLock] = useState(false);
+const AUTH_ERRORS: Record<string, string> = {
+    provider_disabled: 'That sign-in provider is currently disabled. Please choose another provider.',
+    provider_unavailable: 'That sign-in provider is temporarily unavailable. Please try again in a moment.',
+    access_denied: 'Sign-in was cancelled before it completed. Please try again when you are ready.',
+    oauth_failed: 'We could not complete sign-in with that provider. Please try again.',
+    provider_invalid: 'That sign-in provider is not supported by this panel.',
+    provider_identity_missing: 'The provider did not return a valid account identifier. Please try again.',
+    email_missing:
+        'We could not retrieve an email address from that provider. Make sure your account has a verified email and try again.',
+    email_unverified:
+        'Your email address with that provider is not verified. Please verify it with the provider and try again.',
+};
 
-    const { clearFlashes, clearAndAddHttpError } = useFlash();
-    const { enabled: recaptchaEnabled, siteKey } = useStoreState((state) => state.settings.data!.recaptcha);
+const defaultErrorMessage = 'We could not sign you in. Please try again.';
+
+const ProviderButton = styled.a`
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 54px;
+    padding: 0 18px;
+    border-radius: 14px;
+    border: 1px solid var(--aeth-auth-field-border);
+    background: var(--aeth-auth-field-bg);
+    color: var(--aeth-auth-field-text);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    text-decoration: none;
+    box-shadow: var(--aeth-auth-field-shadow);
+    transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease,
+        color 160ms ease;
+
+    &:hover {
+        transform: translateY(-1px);
+        border-color: var(--aeth-auth-field-focus-border);
+        background: var(--aeth-auth-field-bg-focus);
+        color: var(--aeth-auth-title);
+        box-shadow: 0 16px 32px -22px var(--aeth-glow-strong), var(--aeth-auth-field-shadow);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:focus-visible {
+        outline: none;
+        border-color: var(--aeth-auth-field-focus-border);
+        box-shadow: 0 0 0 4px var(--aeth-focus-ring), var(--aeth-auth-field-shadow);
+    }
+
+    & > svg {
+        width: 16px;
+        height: 16px;
+        margin-left: auto;
+        flex: none;
+        opacity: 0.45;
+        transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    &:hover > svg {
+        opacity: 0.85;
+        transform: translateX(2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+
+        &:hover > svg {
+            transform: none;
+        }
+    }
+`;
+
+const ProviderIcon = styled.span`
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    color: var(--aeth-auth-title);
+
+    svg {
+        width: 22px;
+        height: 22px;
+    }
+`;
+
+const ErrorBanner = styled.div`
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    border: 1px solid var(--aeth-auth-error-border);
+    background: var(--aeth-auth-error-ring);
+    color: var(--aeth-auth-error-text);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.55;
+`;
+
+const EmptyNotice = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid var(--aeth-auth-field-border);
+    background: var(--aeth-auth-field-bg);
+    color: var(--aeth-auth-subtitle);
+    font-size: 13px;
+    line-height: 1.6;
+
+    strong {
+        color: var(--aeth-auth-title);
+        font-size: 14px;
+    }
+`;
+
+const Hint = styled.p`
+    margin: 18px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--aeth-auth-divider);
+    color: var(--aeth-auth-muted);
+    font-size: 12px;
+    line-height: 1.65;
+    text-align: center;
+`;
+
+const LoginContainer = ({ location }: RouteComponentProps) => {
+    const { clearFlashes } = useFlash();
+    const providers = useStoreState((state: ApplicationStore) => state.settings.data?.socialProviders) || [];
+    const siteName = useStoreState((state: ApplicationStore) => state.settings.data?.name) || 'AethCloud';
+    const errorCode = new URLSearchParams(location.search).get('auth_error');
+    const errorMessage = errorCode ? AUTH_ERRORS[errorCode] || defaultErrorMessage : null;
 
     useEffect(() => {
         clearFlashes();
-    }, []);
-
-    const onSubmit = (values: Values, { setSubmitting }: FormikHelpers<Values>) => {
-        clearFlashes();
-
-        // If there is no token in the state yet, request the token and then abort this submit request
-        // since it will be re-submitted when the recaptcha data is returned by the component.
-        if (recaptchaEnabled && !token) {
-            ref.current!.execute().catch((error) => {
-                console.error(error);
-
-                setSubmitting(false);
-                clearAndAddHttpError({ error });
-            });
-
-            return;
-        }
-
-        login({ ...values, recaptchaData: token })
-            .then((response) => {
-                if (response.complete) {
-                    // @ts-expect-error this is valid
-                    window.location = response.intended || '/';
-                    return;
-                }
-
-                history.replace('/auth/login/checkpoint', { token: response.confirmationToken });
-            })
-            .catch((error) => {
-                console.error(error);
-
-                setToken('');
-                if (ref.current) ref.current.reset();
-
-                setSubmitting(false);
-                clearAndAddHttpError({ error });
-            });
-    };
-
-    const handleCapsLock = (event: React.KeyboardEvent<HTMLInputElement>) => {
-        if (typeof event.getModifierState === 'function') {
-            setCapsLock(event.getModifierState('CapsLock'));
-        }
-    };
+    }, [errorCode]);
 
     return (
-        <Formik
-            onSubmit={onSubmit}
-            initialValues={{ username: '', password: '' }}
-            validationSchema={object().shape({
-                username: string().required('A username or email must be provided.'),
-                password: string().required('Please enter your account password.'),
-            })}
-        >
-            {({ isSubmitting, setSubmitting, submitForm }) => (
-                <LoginFormContainer title={'Welcome back'} subtitle={'Sign in to your AethCloud account to continue.'}>
-                    <FormStack>
-                        <AuthField
-                            name={'username'}
-                            label={'Username or Email'}
-                            placeholder={'you@example.com or username'}
-                            icon={<UserIcon />}
-                            type={'text'}
-                            autoComplete={'username'}
-                            autoCapitalize={'none'}
-                            autoCorrect={'off'}
-                            spellCheck={false}
-                            disabled={isSubmitting}
-                        />
-                        <AuthField
-                            name={'password'}
-                            label={'Password'}
-                            labelAction={<AuthLink to={'/auth/password'}>Forgot password?</AuthLink>}
-                            placeholder={'Enter your password'}
-                            icon={<LockIcon />}
-                            type={showPassword ? 'text' : 'password'}
-                            autoComplete={'current-password'}
-                            disabled={isSubmitting}
-                            notice={capsLock ? 'Caps Lock is on.' : undefined}
-                            onKeyDown={handleCapsLock}
-                            onKeyUp={handleCapsLock}
-                            rightElement={
-                                <PasswordToggleButton
-                                    type={'button'}
-                                    onMouseDown={(event) => event.preventDefault()}
-                                    onClick={() => setShowPassword((value) => !value)}
-                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                                    aria-pressed={showPassword}
-                                    disabled={isSubmitting}
-                                >
-                                    {showPassword ? <EyeOffIcon /> : <EyeIcon />}
-                                </PasswordToggleButton>
-                            }
-                        />
-                        <AuthButton isLoading={isSubmitting} disabled={isSubmitting}>
-                            Sign in
-                        </AuthButton>
-                    </FormStack>
-                    {recaptchaEnabled && (
-                        <Reaptcha
-                            ref={ref}
-                            size={'invisible'}
-                            sitekey={siteKey || '_invalid_key'}
-                            onVerify={(response) => {
-                                setToken(response);
-                                submitForm();
-                            }}
-                            onExpire={() => {
-                                setSubmitting(false);
-                                setToken('');
-                            }}
-                        />
+        <Formik initialValues={{}} onSubmit={() => undefined}>
+            {() => (
+                <LoginFormContainer
+                    title={'Sign up or log in'}
+                    subtitle={`Continue with a social account to access ${siteName}. New accounts are created automatically after your email is verified.`}
+                >
+                    {errorMessage ? <ErrorBanner role={'alert'}>{errorMessage}</ErrorBanner> : null}
+                    {providers.length > 0 ? (
+                        <FormStack>
+                            {providers.map((provider: SocialProvider) => (
+                                <ProviderButton key={provider.id} href={`/auth/${provider.id}/redirect`}>
+                                    <ProviderIcon>{providerIcons[provider.id] || <ShieldCheckIcon />}</ProviderIcon>
+                                    <span>{provider.actionLabel || `Continue with ${provider.name}`}</span>
+                                    <ArrowRightIcon />
+                                </ProviderButton>
+                            ))}
+                        </FormStack>
+                    ) : (
+                        <EmptyNotice role={'status'}>
+                            <strong>Social sign-in is not configured.</strong>
+                            <span>
+                                An administrator needs to enable at least one sign-in provider in Admin &rarr; Settings
+                                &rarr; Auth before users can sign in.
+                            </span>
+                        </EmptyNotice>
                     )}
-                    <AuthFootLinks>
-                        <AuthPrompt>
-                            New to AethCloud?
-                            <AuthLink to={'/auth/register'}>Create an account</AuthLink>
-                        </AuthPrompt>
-                    </AuthFootLinks>
+                    <Hint>
+                        One account works with every enabled provider. Use any provider with the same verified email
+                        address to sign in or link an existing account.
+                    </Hint>
                 </LoginFormContainer>
             )}
         </Formik>

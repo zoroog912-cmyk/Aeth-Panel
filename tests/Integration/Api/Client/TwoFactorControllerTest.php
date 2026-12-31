@@ -62,10 +62,9 @@ class TwoFactorControllerTest extends ClientApiIntegrationTestCase
         $this->actingAs($user)
             ->postJson('/api/client/account/two-factor', ['code' => ''])
             ->assertUnprocessable()
+            ->assertJsonCount(1, 'errors')
             ->assertJsonPath('errors.0.meta.rule', 'required')
-            ->assertJsonPath('errors.0.meta.source_field', 'code')
-            ->assertJsonPath('errors.1.meta.rule', 'required')
-            ->assertJsonPath('errors.1.meta.source_field', 'password');
+            ->assertJsonPath('errors.0.meta.source_field', 'code');
     }
 
     /**
@@ -90,7 +89,6 @@ class TwoFactorControllerTest extends ClientApiIntegrationTestCase
 
         $response = $this->actingAs($user)->postJson('/api/client/account/two-factor', [
             'code' => $token,
-            'password' => 'password',
         ]);
 
         $response->assertOk();
@@ -122,8 +120,7 @@ class TwoFactorControllerTest extends ClientApiIntegrationTestCase
     }
 
     /**
-     * Test that two-factor authentication can be disabled on an account as long as the password
-     * provided is valid for the account.
+     * Test that two-factor authentication can be disabled on an account.
      */
     public function testTwoFactorCanBeDisabledOnAccount()
     {
@@ -132,17 +129,7 @@ class TwoFactorControllerTest extends ClientApiIntegrationTestCase
         /** @var User $user */
         $user = User::factory()->create(['use_totp' => true]);
 
-        $response = $this->actingAs($user)->postJson('/api/client/account/two-factor/disable', [
-            'password' => 'invalid',
-        ]);
-
-        $response->assertStatus(Response::HTTP_BAD_REQUEST);
-        $response->assertJsonPath('errors.0.code', 'BadRequestHttpException');
-        $response->assertJsonPath('errors.0.detail', 'The password provided was not valid.');
-
-        $response = $this->actingAs($user)->postJson('/api/client/account/two-factor/disable', [
-            'password' => 'password',
-        ]);
+        $response = $this->actingAs($user)->postJson('/api/client/account/two-factor/disable');
 
         $response->assertStatus(Response::HTTP_NO_CONTENT);
 
@@ -163,45 +150,8 @@ class TwoFactorControllerTest extends ClientApiIntegrationTestCase
         /** @var User $user */
         $user = User::factory()->create(['use_totp' => false]);
 
-        $response = $this->actingAs($user)->postJson('/api/client/account/two-factor/disable', [
-            'password' => 'password',
-        ]);
+        $response = $this->actingAs($user)->postJson('/api/client/account/two-factor/disable');
 
         $response->assertStatus(Response::HTTP_NO_CONTENT);
-    }
-
-    /**
-     * Test that a valid account password is required when enabling two-factor.
-     */
-    public function testEnablingTwoFactorRequiresValidPassword()
-    {
-        $user = User::factory()->create(['use_totp' => false]);
-
-        $this->actingAs($user)
-            ->postJson('/api/client/account/two-factor', [
-                'code' => '123456',
-                'password' => 'foo',
-            ])
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('errors.0.detail', 'The password provided was not valid.');
-
-        $this->assertFalse($user->refresh()->use_totp);
-    }
-
-    /**
-     * Test that a valid account password is required when disabling two-factor.
-     */
-    public function testDisablingTwoFactorRequiresValidPassword()
-    {
-        $user = User::factory()->create(['use_totp' => true]);
-
-        $this->actingAs($user)
-            ->postJson('/api/client/account/two-factor/disable', [
-                'password' => 'foo',
-            ])
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('errors.0.detail', 'The password provided was not valid.');
-
-        $this->assertTrue($user->refresh()->use_totp);
     }
 }

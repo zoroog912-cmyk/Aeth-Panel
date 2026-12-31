@@ -68,17 +68,31 @@
         <div class="col-md-6">
             <div class="box">
                 <div class="box-header with-border">
-                    <h3 class="box-title">Password</h3>
+                    <h3 class="box-title">Authentication</h3>
                 </div>
                 <div class="box-body">
-                    <div class="alert alert-success" style="display:none;margin-bottom:10px;" id="gen_pass"></div>
-                    <div class="form-group no-margin-bottom">
-                        <label for="password" class="control-label">Password <span class="field-optional"></span></label>
-                        <div>
-                            <input type="password" id="password" name="password" class="form-control form-autocomplete-stop">
-                            <p class="text-muted small">Leave blank to keep this user's password the same. User will not receive any notification if password is changed.</p>
+                    <p class="text-muted">This user signs in with a social provider using a verified email address. Passwords are not used for panel login.</p>
+                    @if($user->socialAccounts->isEmpty())
+                        <div class="alert alert-info no-margin-bottom">
+                            No social accounts are linked yet. The account will be linked automatically the first time this user signs in with a provider whose verified email matches <strong>{{ $user->email }}</strong>.
                         </div>
-                    </div>
+                    @else
+                        <ul class="list-unstyled no-margin-bottom">
+                            @foreach($user->socialAccounts as $account)
+                                <li style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(15, 23, 42, 0.08);">
+                                    <span>
+                                        <strong>{{ \Pterodactyl\Support\SocialProviders::name($account->provider) }}</strong>
+                                        @if($account->email)
+                                            <span class="text-muted small">{{ $account->email }}</span>
+                                        @endif
+                                    </span>
+                                    @if($account->created_at)
+                                        <span class="text-muted small">{{ $account->created_at->diffForHumans() }}</span>
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
                 </div>
             </div>
         </div>

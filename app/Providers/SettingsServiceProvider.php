@@ -29,6 +29,15 @@ class SettingsServiceProvider extends ServiceProvider
         'recaptcha:enabled',
         'recaptcha:secret_key',
         'recaptcha:website_key',
+        'services:google:enabled',
+        'services:google:client_id',
+        'services:google:client_secret',
+        'services:github:enabled',
+        'services:github:client_id',
+        'services:github:client_secret',
+        'services:discord:enabled',
+        'services:discord:client_id',
+        'services:discord:client_secret',
         'pterodactyl:guzzle:timeout',
         'pterodactyl:guzzle:connect_timeout',
         'pterodactyl:console:count',
@@ -59,6 +68,9 @@ class SettingsServiceProvider extends ServiceProvider
      */
     protected static array $encrypted = [
         'mail:mailers:smtp:password',
+        'services:google:client_secret',
+        'services:github:client_secret',
+        'services:discord:client_secret',
     ];
 
     /**

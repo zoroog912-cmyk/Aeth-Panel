@@ -22,7 +22,6 @@ interface Props {
 const ConfigureTwoFactorForm = ({ onTokens }: Props) => {
     const [submitting, setSubmitting] = useState(false);
     const [value, setValue] = useState('');
-    const [password, setPassword] = useState('');
     const [token, setToken] = useState<TwoFactorTokenData | null>(null);
     const { clearAndAddHttpError } = useFlashKey('account:two-step');
     const updateUserData = useStoreActions((actions: Actions<ApplicationStore>) => actions.user.updateUserData);
@@ -47,7 +46,7 @@ const ConfigureTwoFactorForm = ({ onTokens }: Props) => {
 
         setSubmitting(true);
         clearAndAddHttpError();
-        enableAccountTwoFactor(value, password)
+        enableAccountTwoFactor(value)
             .then((tokens) => {
                 updateUserData({ useTotp: true });
                 onTokens(tokens);
@@ -89,32 +88,18 @@ const ConfigureTwoFactorForm = ({ onTokens }: Props) => {
                 autoComplete={'one-time-code'}
                 pattern={'\\d{6}'}
             />
-            <label htmlFor={'totp-password'} className={'block mt-3'}>
-                Account Password
-            </label>
-            <Input.Text
-                variant={Input.Text.Variants.Loose}
-                className={'mt-1'}
-                type={'password'}
-                value={password}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.currentTarget.value)}
-            />
             <Dialog.Footer>
                 <Button.Text onClick={close}>Cancel</Button.Text>
                 <Tooltip
-                    disabled={password.length > 0 && value.length === 6}
+                    disabled={value.length === 6}
                     content={
                         !token
                             ? 'Waiting for QR code to load...'
-                            : 'You must enter the 6-digit code and your password to continue.'
+                            : 'You must enter the 6-digit code to continue.'
                     }
                     delay={100}
                 >
-                    <Button
-                        disabled={!token || value.length !== 6 || !password.length}
-                        type={'submit'}
-                        form={'enable-totp-form'}
-                    >
+                    <Button disabled={!token || value.length !== 6} type={'submit'} form={'enable-totp-form'}>
                         Enable
                     </Button>
                 </Tooltip>

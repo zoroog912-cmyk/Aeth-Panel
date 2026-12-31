@@ -76,6 +76,8 @@ class UserController extends Controller
      */
     public function view(User $user): View
     {
+        $user->load('socialAccounts');
+
         return view('admin.users.view', [
             'user' => $user,
             'languages' => $this->getAvailableLanguages(true),

@@ -46,7 +46,6 @@ class AccountControllerTest extends ClientApiIntegrationTestCase
         $this->actingAs($user)
             ->putJson('/api/client/account/email', [
                 'email' => $email = Str::random() . '@example.com',
-                'password' => 'password',
             ])
             ->assertNoContent();
 
@@ -61,38 +60,19 @@ class AccountControllerTest extends ClientApiIntegrationTestCase
 
         for ($i = 0; $i < 3; ++$i) {
             $this->actingAs($users[0])
-                ->putJson($endpoint, ['email' => "foo+{$i}@example.com", 'password' => 'password'])
+                ->putJson($endpoint, ['email' => "foo+{$i}@example.com"])
                 ->assertNoContent();
         }
 
         $this
-            ->putJson($endpoint, ['email' => 'bar@example.com', 'password' => 'password'])
+            ->putJson($endpoint, ['email' => 'bar@example.com'])
             ->assertTooManyRequests();
 
         // The other user should still be able to update their email because the throttle
         // is tied to the account, not to the IP address.
         $this->actingAs($users[1])
-            ->putJson($endpoint, ['email' => 'bar+1@example.com', 'password' => 'password'])
+            ->putJson($endpoint, ['email' => 'bar+1@example.com'])
             ->assertNoContent();
-    }
-
-    /**
-     * Tests that an email is not updated if the password provided in the request is not
-     * valid for the account.
-     */
-    public function testEmailIsNotUpdatedWhenPasswordIsInvalid()
-    {
-        /** @var User $user */
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->putJson('/api/client/account/email', [
-            'email' => 'hodor@example.com',
-            'password' => 'invalid',
-        ]);
-
-        $response->assertStatus(Response::HTTP_BAD_REQUEST);
-        $response->assertJsonPath('errors.0.code', 'InvalidPasswordProvidedException');
-        $response->assertJsonPath('errors.0.detail', 'The password provided was invalid for this account.');
     }
 
     /**
@@ -106,7 +86,6 @@ class AccountControllerTest extends ClientApiIntegrationTestCase
 
         $response = $this->actingAs($user)->putJson('/api/client/account/email', [
             'email' => '',
-            'password' => 'password',
         ]);
 
         $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
@@ -115,7 +94,6 @@ class AccountControllerTest extends ClientApiIntegrationTestCase
 
         $response = $this->actingAs($user)->putJson('/api/client/account/email', [
             'email' => 'invalid',
-            'password' => 'password',
         ]);
 
         $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
@@ -133,7 +111,6 @@ class AccountControllerTest extends ClientApiIntegrationTestCase
 
         $response = $this->actingAs($user)->putJson('/api/client/account/email', [
             'email' => "1$local@$label.$label", // exceed RFC limit for local part
-            'password' => 'password',
         ]);
 
         $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
@@ -143,7 +120,6 @@ class AccountControllerTest extends ClientApiIntegrationTestCase
 
         $response = $this->actingAs($user)->putJson('/api/client/account/email', [
             'email' => "$local@1234$label.$label", // exceed RFC limit for label part
-            'password' => 'password',
         ]);
 
         $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);

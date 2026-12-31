@@ -27,6 +27,13 @@ type Props = OwnProps & {
     clearAndAddHttpError: ActionCreator<FlashStore['clearAndAddHttpError']['payload']>;
 };
 
+const getToken = (location: RouteComponentProps['location']): string => {
+    const stateToken = (location.state as { token?: string } | undefined)?.token;
+    const queryToken = new URLSearchParams(location.search).get('token');
+
+    return stateToken || queryToken || '';
+};
+
 const LoginCheckpointContainer = () => {
     const { isSubmitting, setFieldValue } = useFormikContext<Values>();
     const [isMissingDevice, setIsMissingDevice] = useState(false);
@@ -75,7 +82,7 @@ const LoginCheckpointContainer = () => {
 
 const EnhancedForm = withFormik<Props, Values>({
     handleSubmit: ({ code, recoveryCode }, { setSubmitting, props: { clearAndAddHttpError, location } }) => {
-        loginCheckpoint(location.state?.token || '', code, recoveryCode)
+        loginCheckpoint(getToken(location), code, recoveryCode)
             .then((response) => {
                 if (response.complete) {
                     // @ts-expect-error this is valid
@@ -101,7 +108,7 @@ const EnhancedForm = withFormik<Props, Values>({
 export default ({ history, location, ...props }: OwnProps) => {
     const { clearAndAddHttpError } = useFlash();
 
-    if (!location.state?.token) {
+    if (!getToken(location)) {
         history.replace('/auth/login');
 
         return null;

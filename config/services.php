@@ -33,4 +33,36 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Social Authentication Providers
+    |--------------------------------------------------------------------------
+    |
+    | These values provide environment-level defaults. Administrators can
+    | override every value from Admin -> Settings -> Auth, where the settings
+    | are stored in the database and client secrets are encrypted at rest.
+    |
+    */
+
+    'google' => [
+        'enabled' => env('GOOGLE_ENABLED', !empty(env('GOOGLE_CLIENT_ID')) && !empty(env('GOOGLE_CLIENT_SECRET'))),
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
+    'github' => [
+        'enabled' => env('GITHUB_ENABLED', !empty(env('GITHUB_CLIENT_ID')) && !empty(env('GITHUB_CLIENT_SECRET'))),
+        'client_id' => env('GITHUB_CLIENT_ID'),
+        'client_secret' => env('GITHUB_CLIENT_SECRET'),
+        'redirect' => env('GITHUB_REDIRECT_URI'),
+    ],
+
+    'discord' => [
+        'enabled' => env('DISCORD_ENABLED', !empty(env('DISCORD_CLIENT_ID')) && !empty(env('DISCORD_CLIENT_SECRET'))),
+        'client_id' => env('DISCORD_CLIENT_ID'),
+        'client_secret' => env('DISCORD_CLIENT_SECRET'),
+        'redirect' => env('DISCORD_REDIRECT_URI'),
+    ],
 ];

@@ -1,5 +1,10 @@
 import http from '@/api/http';
-import { LoginResponse } from '@/api/auth/login';
+
+export interface LoginResponse {
+    complete: boolean;
+    intended?: string;
+    confirmationToken?: string;
+}
 
 export default (token: string, code: string, recoveryToken?: string): Promise<LoginResponse> => {
     return new Promise((resolve, reject) => {

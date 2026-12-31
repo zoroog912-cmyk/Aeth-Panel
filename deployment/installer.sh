@@ -75,7 +75,18 @@ ADMIN_EMAIL=""
 ADMIN_USERNAME="admin"
 ADMIN_FIRST="Admin"
 ADMIN_LAST="User"
-ADMIN_PASSWORD=""
+
+SOCIAL_PROVIDER_CONFIGURED="false"
+SOCIAL_PROVIDER_SUMMARY=""
+GOOGLE_ENABLED="false"
+GOOGLE_CLIENT_ID=""
+GOOGLE_CLIENT_SECRET=""
+GITHUB_ENABLED="false"
+GITHUB_CLIENT_ID=""
+GITHUB_CLIENT_SECRET=""
+DISCORD_ENABLED="false"
+DISCORD_CLIENT_ID=""
+DISCORD_CLIENT_SECRET=""
 
 SMTP_ENABLED="true"
 MAIL_HOST=""
@@ -267,6 +278,74 @@ set_env_value() {
         END { if (!found) print k "=" v }
     ' "${file}" > "${file}.tmp"
     mv "${file}.tmp" "${file}"
+}
+
+configure_social_provider() {
+    local choice provider label redirect_uri client_id secret
+    while true; do
+        printf '\nChoose the social provider used to sign in to the panel:\n'
+        printf '  1) Google\n  2) GitHub\n  3) Discord\n'
+        prompt_value choice "Provider [1-3]" "1"
+        case "${choice,,}" in
+            1|google)
+                provider="google"
+                label="Google"
+                break
+                ;;
+            2|github)
+                provider="github"
+                label="GitHub"
+                break
+                ;;
+            3|discord)
+                provider="discord"
+                label="Discord"
+                break
+                ;;
+            *)
+                warn "Choose 1, 2, or 3."
+                ;;
+        esac
+    done
+
+    redirect_uri="${PANEL_URL}/auth/${provider}/callback"
+    info "Authorized redirect URI for ${label}: ${redirect_uri}"
+    while true; do
+        prompt_value client_id "${label} OAuth Client ID" ""
+        if [[ -n "${client_id}" && ! "${client_id}" =~ [[:space:]] ]]; then
+            break
+        fi
+        warn "Enter the ${label} OAuth Client ID."
+    done
+    while true; do
+        prompt_secret secret "${label} OAuth Client Secret"
+        if [[ -n "${secret}" && ! "${secret}" =~ [[:space:]] ]]; then
+            break
+        fi
+        warn "Enter the ${label} OAuth Client Secret."
+    done
+
+    case "${provider}" in
+        google)
+            GOOGLE_ENABLED="true"
+            GOOGLE_CLIENT_ID="${client_id}"
+            GOOGLE_CLIENT_SECRET="${secret}"
+            ;;
+        github)
+            GITHUB_ENABLED="true"
+            GITHUB_CLIENT_ID="${client_id}"
+            GITHUB_CLIENT_SECRET="${secret}"
+            ;;
+        discord)
+            DISCORD_ENABLED="true"
+            DISCORD_CLIENT_ID="${client_id}"
+            DISCORD_CLIENT_SECRET="${secret}"
+            ;;
+    esac
+
+    SOCIAL_PROVIDER_CONFIGURED="true"
+    SOCIAL_PROVIDER_SUMMARY="${label} (${redirect_uri})"
+    ok "Configured ${label} social sign-in. More providers can be added in Admin -> Settings -> Auth."
 }
 
 sql_escape() {
@@ -514,7 +593,7 @@ while true; do
 done
 
 while true; do
-    prompt_value ADMIN_EMAIL "Admin email address" "admin@${PANEL_DOMAIN}"
+    prompt_value ADMIN_EMAIL "Admin email address" "zoroog912@gmail.com"
     if valid_email "${ADMIN_EMAIL}"; then
         break
     fi
@@ -543,25 +622,16 @@ while true; do
     warn "Enter a last name (max 191 characters)."
 done
 while true; do
-    prompt_secret ADMIN_PASSWORD "Admin password (minimum 8 characters)"
-    if [[ ${#ADMIN_PASSWORD} -lt 8 || ${#ADMIN_PASSWORD} -gt 191 ]]; then
-        warn "Password must be between 8 and 191 characters."
-        continue
-    fi
-    prompt_secret ADMIN_PASSWORD_CONFIRM "Confirm admin password"
-    if [[ "${ADMIN_PASSWORD}" == "${ADMIN_PASSWORD_CONFIRM}" ]]; then
-        break
-    fi
-    warn "Passwords do not match. Try again."
-done
-
-while true; do
     prompt_value SERVICE_AUTHOR_EMAIL "Egg/service author email" "${ADMIN_EMAIL}"
     if valid_email "${SERVICE_AUTHOR_EMAIL}"; then
         break
     fi
     warn "Enter a valid email address."
 done
+
+info "Panel login uses social providers only. Configure at least one provider now."
+info "Use a provider account whose verified email matches the admin email (${ADMIN_EMAIL}) to sign in as administrator."
+configure_social_provider
 
 if confirm "Configure SMTP email sending now?" "y"; then
     SMTP_ENABLED="true"
@@ -646,7 +716,8 @@ cat <<EOF
   Cache/session/queue: ${CACHE_DRIVER} / ${SESSION_DRIVER} / ${QUEUE_DRIVER}
   Redis:              $([[ "${REDIS_USED}" == "true" ]] && printf '%s - %s:%s' "${REDIS_MODE}" "${REDIS_HOST}" "${REDIS_PORT}" || printf 'not used')
   Timezone:           ${APP_TIMEZONE}
-  Admin:              ${ADMIN_USERNAME} <${ADMIN_EMAIL}>
+  Admin:              ${ADMIN_USERNAME} <${ADMIN_EMAIL}> (social sign-in)
+  Social login:       ${SOCIAL_PROVIDER_SUMMARY}
   SMTP:               $([[ "${SMTP_ENABLED}" == "true" ]] && printf '%s:%s (%s)' "${MAIL_HOST}" "${MAIL_PORT}" "${MAIL_ENCRYPTION}" || printf 'disabled (log driver)')
   Mail from:          ${MAIL_FROM_NAME} <${MAIL_FROM_ADDRESS}>
   Settings editor:    ${SETTINGS_UI_ENABLED}
@@ -955,6 +1026,19 @@ run_as_web() {
     fi
 }
 
+ensure_composer_lock_dependencies() {
+    local lock_file="${INSTALL_DIR}/composer.lock"
+
+    if [[ -f "${lock_file}" ]] && ! grep -q '"name": "laravel/socialite"' "${lock_file}"; then
+        info "Updating composer.lock to include the social authentication package..."
+        if ! (cd "${INSTALL_DIR}" && COMPOSER_ALLOW_SUPERUSER=1 PHP_BINARY="${PHP_BIN}" \
+            "${PHP_BIN}" -d memory_limit=-1 "${COMPOSER_BIN}" update laravel/socialite \
+            --with-dependencies --prefer-dist --no-interaction --no-progress --no-dev); then
+            return 1
+        fi
+    fi
+}
+
 # =============================================================================
 # PHP dependencies (Composer)
 # =============================================================================
@@ -979,6 +1063,9 @@ if [[ ! -x "${COMPOSER_BIN}" ]] || ! "${PHP_BIN}" "${COMPOSER_BIN}" --version 2>
 fi
 
 cd "${INSTALL_DIR}"
+if ! ensure_composer_lock_dependencies; then
+    die "Could not update composer.lock for the social authentication package. Fix the dependency/network error above before retrying."
+fi
 if ! "${PHP_BIN}" -d memory_limit=-1 "${COMPOSER_BIN}" install \
     --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader; then
     die "Composer install failed. Fix the dependency/network error above, then clean up any partial installation before retrying."
@@ -1089,6 +1176,16 @@ if [[ "${PANEL_DOMAIN}" != "localhost" ]] && ! is_ipv4 "${PANEL_DOMAIN}" && [[ "
     set_env_value MAIL_EHLO_DOMAIN "${PANEL_DOMAIN}"
 fi
 
+set_env_value GOOGLE_ENABLED "${GOOGLE_ENABLED}"
+set_env_value GOOGLE_CLIENT_ID "${GOOGLE_CLIENT_ID}"
+set_env_value GOOGLE_CLIENT_SECRET "${GOOGLE_CLIENT_SECRET}"
+set_env_value GITHUB_ENABLED "${GITHUB_ENABLED}"
+set_env_value GITHUB_CLIENT_ID "${GITHUB_CLIENT_ID}"
+set_env_value GITHUB_CLIENT_SECRET "${GITHUB_CLIENT_SECRET}"
+set_env_value DISCORD_ENABLED "${DISCORD_ENABLED}"
+set_env_value DISCORD_CLIENT_ID "${DISCORD_CLIENT_ID}"
+set_env_value DISCORD_CLIENT_SECRET "${DISCORD_CLIENT_SECRET}"
+
 if ! grep -qE '^APP_KEY=base64:.+' .env; then
     die "APP_KEY is missing from .env after key generation."
 fi
@@ -1137,7 +1234,7 @@ else
         --username="${ADMIN_USERNAME}" \
         --name-first="${ADMIN_FIRST}" \
         --name-last="${ADMIN_LAST}" \
-        --password="${ADMIN_PASSWORD}" \
+        --no-password \
         --admin=1 \
         --no-interaction; then
         die "Failed to create the administrator account. The email/username may already exist, or a value failed validation."
@@ -1581,7 +1678,7 @@ printf '%s============================================================%s\n' "${C
 cat <<EOF
   Panel URL:      ${PANEL_URL}
   Admin URL:      ${PANEL_URL}/admin
-  Admin login:    ${ADMIN_USERNAME} <${ADMIN_EMAIL}>
+  Admin login:    ${ADMIN_USERNAME} <${ADMIN_EMAIL}> (social sign-in)
   Install path:   ${INSTALL_DIR}
   Web server:     Nginx (${HTTPS_ENABLED} / ${HTTPS_MODE})
   Queue worker:   systemctl status ${QUEUE_SERVICE}
@@ -1591,7 +1688,9 @@ cat <<EOF
   Update later with:
     sudo bash ${INSTALL_DIR}/deployment/updater.sh
 
-  Note: keep the admin password safe; it is not stored on disk by this installer.
+  Note: panel login uses social providers only. Sign in with the configured provider
+        using the admin email above (${ADMIN_EMAIL}), then add or change providers in
+        Admin -> Settings -> Auth.
 EOF
 
 

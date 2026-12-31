@@ -17,7 +17,7 @@ export interface UserStore {
     data?: UserData;
     setUserData: Action<UserStore, UserData>;
     updateUserData: Action<UserStore, Partial<UserData>>;
-    updateUserEmail: Thunk<UserStore, { email: string; password: string }, any, UserStore, Promise<void>>;
+    updateUserEmail: Thunk<UserStore, { email: string }, any, UserStore, Promise<void>>;
 }
 
 const user: UserStore = {
@@ -32,7 +32,7 @@ const user: UserStore = {
     }),
 
     updateUserEmail: thunk(async (actions, payload) => {
-        await updateAccountEmail(payload.email, payload.password);
+        await updateAccountEmail(payload.email);
 
         actions.updateUserData({ email: payload.email });
     }),

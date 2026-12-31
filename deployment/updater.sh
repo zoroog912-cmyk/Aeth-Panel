@@ -59,6 +59,16 @@ COMPOSER_BIN="/usr/local/bin/composer"
 BACKUP_ENV=""
 BACKUP_DEPLOYMENT=""
 BACKUP_ASSETS=""
+SOCIAL_PROVIDER_CONFIGURED="false"
+GOOGLE_ENABLED="false"
+GOOGLE_CLIENT_ID=""
+GOOGLE_CLIENT_SECRET=""
+GITHUB_ENABLED="false"
+GITHUB_CLIENT_ID=""
+GITHUB_CLIENT_SECRET=""
+DISCORD_ENABLED="false"
+DISCORD_CLIENT_ID=""
+DISCORD_CLIENT_SECRET=""
 
 if [[ -t 1 ]]; then
     C_RESET=$'\033[0m'
@@ -182,6 +192,102 @@ valid_branch() {
     local b="$1"
     [[ -n "${b}" && "${b}" != -* ]] || return 1
     git check-ref-format --branch "${b}" >/dev/null 2>&1
+}
+
+env_escape() {
+    local v="$1"
+    if [[ "${v}" =~ ^[A-Za-z0-9_.@+/:-]*$ ]]; then
+        printf '%s' "${v}"
+    else
+        v="${v//\\/\\\\}"
+        v="${v//\"/\\\"}"
+        v="${v//\$/\\\$}"
+        printf '"%s"' "${v}"
+    fi
+}
+
+set_env_value() {
+    local key="$1"
+    local value="$2"
+    local escaped file="${INSTALL_DIR}/.env"
+    escaped="$(env_escape "${value}")"
+    KEY="${key}" VALUE="${escaped}" awk '
+        BEGIN { k = ENVIRON["KEY"]; v = ENVIRON["VALUE"]; found = 0 }
+        index($0, k "=") == 1 {
+            if (!found) { print k "=" v; found = 1 }
+            next
+        }
+        { print }
+        END { if (!found) print k "=" v }
+    ' "${file}" > "${file}.tmp"
+    mv "${file}.tmp" "${file}"
+}
+
+configure_social_provider() {
+    local choice provider label redirect_uri client_id secret
+    while true; do
+        printf '\nChoose the social provider used to sign in to the panel:\n'
+        printf '  1) Google\n  2) GitHub\n  3) Discord\n'
+        prompt_value choice "Provider [1-3]" "1"
+        case "${choice,,}" in
+            1|google)
+                provider="google"
+                label="Google"
+                break
+                ;;
+            2|github)
+                provider="github"
+                label="GitHub"
+                break
+                ;;
+            3|discord)
+                provider="discord"
+                label="Discord"
+                break
+                ;;
+            *)
+                warn "Choose 1, 2, or 3."
+                ;;
+        esac
+    done
+
+    redirect_uri="${PANEL_URL}/auth/${provider}/callback"
+    info "Authorized redirect URI for ${label}: ${redirect_uri}"
+    while true; do
+        prompt_value client_id "${label} OAuth Client ID" ""
+        if [[ -n "${client_id}" && ! "${client_id}" =~ [[:space:]] ]]; then
+            break
+        fi
+        warn "Enter the ${label} OAuth Client ID."
+    done
+    while true; do
+        prompt_secret secret "${label} OAuth Client Secret"
+        if [[ -n "${secret}" && ! "${secret}" =~ [[:space:]] ]]; then
+            break
+        fi
+        warn "Enter the ${label} OAuth Client Secret."
+    done
+
+    case "${provider}" in
+        google)
+            GOOGLE_ENABLED="true"
+            GOOGLE_CLIENT_ID="${client_id}"
+            GOOGLE_CLIENT_SECRET="${secret}"
+            ;;
+        github)
+            GITHUB_ENABLED="true"
+            GITHUB_CLIENT_ID="${client_id}"
+            GITHUB_CLIENT_SECRET="${secret}"
+            ;;
+        discord)
+            DISCORD_ENABLED="true"
+            DISCORD_CLIENT_ID="${client_id}"
+            DISCORD_CLIENT_SECRET="${secret}"
+            ;;
+    esac
+
+    SOCIAL_PROVIDER_CONFIGURED="true"
+    ok "Configured ${label} social sign-in (redirect URI: ${redirect_uri})."
 }
 
 is_panel_dir() {
@@ -409,6 +515,19 @@ git_remote() {
         GIT_TERMINAL_PROMPT=0 \
         GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh -o BatchMode=yes}" \
         git -c safe.directory="${INSTALL_DIR}" -C "${INSTALL_DIR}" "$@"
+    fi
+}
+
+ensure_composer_lock_dependencies() {
+    local lock_file="${INSTALL_DIR}/composer.lock"
+
+    if [[ -f "${lock_file}" ]] && ! grep -q '"name": "laravel/socialite"' "${lock_file}"; then
+        info "Updating composer.lock to include the social authentication package..."
+        if ! (cd "${INSTALL_DIR}" && COMPOSER_ALLOW_SUPERUSER=1 PHP_BINARY="${PHP_BIN}" \
+            "${PHP_BIN}" -d memory_limit=-1 "${COMPOSER_BIN}" update laravel/socialite \
+            --with-dependencies --prefer-dist --no-interaction --no-progress --no-dev); then
+            return 1
+        fi
     fi
 }
 
@@ -779,7 +898,21 @@ else
     fi
 fi
 
-LOCAL_CHANGES="$(git_run status --porcelain --untracked-files=no 2>/dev/null || true)"
+if ! grep -qE '^(GOOGLE|GITHUB|DISCORD)_CLIENT_ID=.+' "${INSTALL_DIR}/.env" 2>/dev/null; then
+    step "Configuring social sign-in"
+    info "Panel login uses social providers only, and no provider credentials were found in .env."
+    info "After updating, sign in as an administrator with the provider account whose verified email matches your admin account."
+    if confirm "Configure a social sign-in provider now? (Press n only if providers are already configured in the database)" "y"; then
+        if [[ -z "${PANEL_URL}" ]]; then
+            load_env_panel_url >/dev/null 2>&1 || true
+        fi
+        configure_social_provider
+    else
+        warn "Skipping social provider setup. Make sure at least one provider is configured before signing in."
+    fi
+fi
+
+LOCAL_CHANGES="$(git_run status --porcelain --untracked-files=no 2>/dev/null | grep -vE '^.. composer\.lock$' || true)"
 if [[ -n "${LOCAL_CHANGES}" ]]; then
     warn "Local modifications to tracked files were detected:"
     printf '%s\n' "${LOCAL_CHANGES}" >&2
@@ -830,12 +963,29 @@ if [[ ! -f "${INSTALL_DIR}/artisan" || ! -f "${INSTALL_DIR}/composer.json" ]]; t
 fi
 ok "Code updated to $(git_run log -1 --oneline)."
 
+if [[ "${SOCIAL_PROVIDER_CONFIGURED}" == "true" ]]; then
+    set_env_value GOOGLE_ENABLED "${GOOGLE_ENABLED}"
+    set_env_value GOOGLE_CLIENT_ID "${GOOGLE_CLIENT_ID}"
+    set_env_value GOOGLE_CLIENT_SECRET "${GOOGLE_CLIENT_SECRET}"
+    set_env_value GITHUB_ENABLED "${GITHUB_ENABLED}"
+    set_env_value GITHUB_CLIENT_ID "${GITHUB_CLIENT_ID}"
+    set_env_value GITHUB_CLIENT_SECRET "${GITHUB_CLIENT_SECRET}"
+    set_env_value DISCORD_ENABLED "${DISCORD_ENABLED}"
+    set_env_value DISCORD_CLIENT_ID "${DISCORD_CLIENT_ID}"
+    set_env_value DISCORD_CLIENT_SECRET "${DISCORD_CLIENT_SECRET}"
+    chmod 0600 "${INSTALL_DIR}/.env" 2>/dev/null || true
+    ok "Social sign-in configuration saved to .env."
+fi
+
 # =============================================================================
 # PHP dependencies
 # =============================================================================
 step "Installing PHP dependencies"
 if ! ensure_composer; then
     rollback_and_die "Composer is not available and could not be downloaded."
+fi
+if ! ensure_composer_lock_dependencies; then
+    rollback_and_die "Composer could not update composer.lock for the social authentication package."
 fi
 if ! (cd "${INSTALL_DIR}" && COMPOSER_ALLOW_SUPERUSER=1 PHP_BINARY="${PHP_BIN}" \
     "${PHP_BIN}" -d memory_limit=-1 "${COMPOSER_BIN}" install \

@@ -4,6 +4,8 @@ namespace Pterodactyl\Notifications;
 
 use Pterodactyl\Models\User;
 use Illuminate\Bus\Queueable;
+use Pterodactyl\Support\BrandedMail;
+use Pterodactyl\Support\SocialProviders;
 use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -15,7 +17,7 @@ class AccountCreated extends Notification implements ShouldQueue
     /**
      * Create a new notification instance.
      */
-    public function __construct(public User $user, public ?string $token = null)
+    public function __construct(public User $user, public ?string $provider = null)
     {
     }
 
@@ -24,7 +26,7 @@ class AccountCreated extends Notification implements ShouldQueue
      */
     public function via(): array
     {
-        return ['mail'];
+        return BrandedMail::smtpConfigured() ? ['mail'] : [];
     }
 
     /**
@@ -32,16 +34,19 @@ class AccountCreated extends Notification implements ShouldQueue
      */
     public function toMail(): MailMessage
     {
-        $message = (new MailMessage())
-            ->greeting('Hello ' . $this->user->name . '!')
-            ->line('You are receiving this email because an account has been created for you on ' . config('app.name') . '.')
-            ->line('Username: ' . $this->user->username)
-            ->line('Email: ' . $this->user->email);
+        $brand = BrandedMail::branding();
+        $providerName = $this->provider ? SocialProviders::name($this->provider) : null;
 
-        if (!is_null($this->token)) {
-            return $message->action('Setup Your Account', url('/auth/password/reset/' . $this->token . '?email=' . urlencode($this->user->email)));
-        }
-
-        return $message;
+        return (new MailMessage())
+            ->subject('Welcome to ' . $brand['name'])
+            ->view('emails.account-created', [
+                'user' => $this->user,
+                'providerName' => $providerName,
+                'brand' => $brand,
+                'actionUrl' => url('/'),
+                'createdAt' => $this->user->created_at
+                    ? $this->user->created_at->timezone(config('app.timezone'))->format('M j, Y \a\t g:i A T')
+                    : now()->timezone(config('app.timezone'))->format('M j, Y \a\t g:i A T'),
+            ]);
     }
 }

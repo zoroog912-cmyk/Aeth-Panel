@@ -4,6 +4,7 @@ namespace Pterodactyl\Http\ViewComposers;
 
 use Illuminate\View\View;
 use Pterodactyl\Support\ThemePresets;
+use Pterodactyl\Support\SocialProviders;
 use Pterodactyl\Services\Helpers\AssetHashService;
 
 class AssetComposer
@@ -34,6 +35,7 @@ class AssetComposer
                 'enabled' => config('recaptcha.enabled', false),
                 'siteKey' => config('recaptcha.website_key') ?? '',
             ],
+            'socialProviders' => SocialProviders::browserMetadata(),
         ]);
     }
 }

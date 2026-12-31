@@ -54,13 +54,9 @@ class TwoFactorController extends ClientApiController
     {
         $validator = $this->validation->make($request->all(), [
             'code' => ['required', 'string', 'size:6'],
-            'password' => ['required', 'string'],
         ]);
 
         $data = $validator->validate();
-        if (!password_verify($data['password'], $request->user()->password)) {
-            throw new BadRequestHttpException('The password provided was not valid.');
-        }
 
         $tokens = $this->toggleTwoFactorService->handle($request->user(), $data['code'], true);
 
@@ -75,17 +71,12 @@ class TwoFactorController extends ClientApiController
     }
 
     /**
-     * Disables two-factor authentication on an account if the password provided
-     * is valid.
+     * Disables two-factor authentication on an account.
      *
      * @throws \Throwable
      */
     public function delete(Request $request): JsonResponse
     {
-        if (!password_verify($request->input('password') ?? '', $request->user()->password)) {
-            throw new BadRequestHttpException('The password provided was not valid.');
-        }
-
         /** @var \Pterodactyl\Models\User $user */
         $user = $request->user();
 

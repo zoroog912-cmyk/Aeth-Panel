@@ -1,6 +1,5 @@
 import * as React from 'react';
 import ContentBox from '@/components/elements/ContentBox';
-import UpdatePasswordForm from '@/components/dashboard/forms/UpdatePasswordForm';
 import UpdateEmailAddressForm from '@/components/dashboard/forms/UpdateEmailAddressForm';
 import ConfigureTwoFactorForm from '@/components/dashboard/forms/ConfigureTwoFactorForm';
 import PageContentBlock from '@/components/elements/PageContentBlock';
@@ -14,19 +13,13 @@ import { useThemeMode } from '@/themeMode';
 import { getThemeIcon } from '@/themeIcons';
 
 const Container = styled.div`
-    ${tw`flex flex-wrap`};
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
 
-    & > div {
-        ${tw`w-full`};
-
-        ${breakpoint('sm')`
-      width: calc(50% - 1rem);
+    ${breakpoint('sm')`
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     `}
-
-        ${breakpoint('md')`
-      ${tw`w-auto flex-1`};
-    `}
-    }
 `;
 
 const AppearanceGrid = styled.div`
@@ -202,14 +195,11 @@ export default () => {
                 <AppearanceSettings />
             </ContentBox>
 
-            <Container css={[tw`lg:grid lg:grid-cols-3 mb-10 mt-8`]}>
-                <ContentBox title={'Update Password'} showFlashes={'account:password'}>
-                    <UpdatePasswordForm />
-                </ContentBox>
-                <ContentBox css={tw`mt-8 sm:mt-0 sm:ml-8`} title={'Update Email Address'} showFlashes={'account:email'}>
+            <Container css={tw`mb-10 mt-8`}>
+                <ContentBox title={'Update Email Address'} showFlashes={'account:email'}>
                     <UpdateEmailAddressForm />
                 </ContentBox>
-                <ContentBox css={tw`md:ml-8 mt-8 md:mt-0`} title={'Two-Step Verification'}>
+                <ContentBox title={'Two-Step Verification'}>
                     <ConfigureTwoFactorForm />
                 </ContentBox>
             </Container>
