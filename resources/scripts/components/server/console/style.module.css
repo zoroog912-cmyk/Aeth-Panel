@@ -95,7 +95,7 @@
         }
 
         &:focus {
-            border-bottom-color: #38bdf8;
+            border-bottom-color: var(--aeth-accent-light, #38bdf8);
         }
     }
 

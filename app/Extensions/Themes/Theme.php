@@ -16,6 +16,13 @@ class Theme
 
     protected function getUrl($path): string
     {
-        return '/themes/pterodactyl/' . ltrim($path, '/');
+        if (str_contains($path, '{cache-version}')) {
+            $relative = explode('?', (string) $path, 2)[0];
+            $fullPath = public_path('themes/pterodactyl/' . ltrim($relative, '/'));
+            $version = is_file($fullPath) ? (string) filemtime($fullPath) : (string) config('app.version', '1');
+            $path = str_replace('{cache-version}', $version, (string) $path);
+        }
+
+        return '/themes/pterodactyl/' . ltrim((string) $path, '/');
     }
 }

@@ -1,14 +1,6 @@
 import React from 'react';
 import styled, { keyframes } from 'styled-components/macro';
-
-const floatY = keyframes`
-    0% {
-        transform: translateY(-9px);
-    }
-    100% {
-        transform: translateY(11px);
-    }
-`;
+import Theme3DScene from '@/components/elements/Theme3DScene';
 
 const cubeSpin = keyframes`
     from {
@@ -165,70 +157,6 @@ const OrbTwo = styled.div`
         animation: none;
     }
 `;
-
-const CubeScene = styled.div<{ $size: number; $top: string; $right: string; $delay: string }>`
-    position: absolute;
-    top: ${(props) => props.$top};
-    right: ${(props) => props.$right};
-    z-index: 1;
-    width: ${(props) => props.$size}px;
-    height: ${(props) => props.$size}px;
-    perspective: 680px;
-    opacity: 0.62;
-    animation: ${floatY} 9s ease-in-out ${(props) => props.$delay} infinite alternate;
-
-    @media (max-width: 1023px) {
-        opacity: 0.28;
-    }
-
-    @media (max-width: 767px) {
-        display: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
-    }
-`;
-
-const CubeBody = styled.div`
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    animation: ${cubeSpin} 24s linear infinite;
-
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
-        transform: rotateX(-24deg) rotateY(38deg);
-    }
-`;
-
-const CubeFace = styled.span<{ $transform: string }>`
-    position: absolute;
-    inset: 0;
-    border-radius: 8px;
-    border: 1px solid var(--aeth-status-cube-border);
-    background: var(--aeth-status-cube-bg);
-    box-shadow: var(--aeth-status-cube-shadow);
-    transform: ${(props) => props.$transform};
-`;
-
-const FloatingCube = ({ size, top, right, delay }: { size: number; top: string; right: string; delay: string }) => {
-    const half = size / 2;
-
-    return (
-        <CubeScene $size={size} $top={top} $right={right} $delay={delay} aria-hidden={true}>
-            <CubeBody>
-                <CubeFace $transform={`translateZ(${half}px)`} />
-                <CubeFace $transform={`rotateY(180deg) translateZ(${half}px)`} />
-                <CubeFace $transform={`rotateY(90deg) translateZ(${half}px)`} />
-                <CubeFace $transform={`rotateY(-90deg) translateZ(${half}px)`} />
-                <CubeFace $transform={`rotateX(90deg) translateZ(${half}px)`} />
-                <CubeFace $transform={`rotateX(-90deg) translateZ(${half}px)`} />
-            </CubeBody>
-        </CubeScene>
-    );
-};
 
 const HeroIcon = styled.div`
     position: relative;
@@ -414,9 +342,7 @@ const ActivityHero = ({ eyebrow = 'Audit trail', title, description, badge = 'Li
             <Floor />
             <OrbOne />
             <OrbTwo />
-            <FloatingCube size={58} top={'12%'} right={'5%'} delay={'0s'} />
-            <FloatingCube size={32} top={'60%'} right={'17%'} delay={'-5s'} />
-            <FloatingCube size={42} top={'20%'} right={'22%'} delay={'-9s'} />
+            <Theme3DScene variant={'hero'} />
         </Backdrop>
         <HeroIcon aria-hidden={true}>
             <MiniCube />

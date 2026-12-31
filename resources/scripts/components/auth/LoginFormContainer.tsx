@@ -6,6 +6,7 @@ import { useStoreState } from 'easy-peasy';
 import { ApplicationStore } from '@/state';
 import FlashMessageRender from '@/components/FlashMessageRender';
 import { ArrowRightIcon, CloudGlyphIcon, LockIcon } from '@/components/auth/AuthIcons';
+import Theme3DScene from '@/components/elements/Theme3DScene';
 
 type Props = React.DetailedHTMLProps<React.FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> & {
     title?: string;
@@ -542,6 +543,8 @@ const LoginFormContainer = forwardRef<HTMLFormElement, Props>(
                 <GridOverlay />
                 <OrbOne />
                 <OrbTwo />
+                <Theme3DScene variant={'left'} />
+                <Theme3DScene variant={'right'} />
                 <Shell>
                     <Brand aria-label={siteName}>
                         <LogoMark $hasLogo={Boolean(logoUrl)}>

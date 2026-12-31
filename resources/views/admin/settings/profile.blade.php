@@ -16,9 +16,14 @@
 
 @section('content')
     @yield('settings::nav')
-    <div class="row">
-        <div class="col-xs-12">
-            <form action="{{ route('admin.settings.profile') }}" method="POST">
+    @php
+        $currentLogo = trim((string) config('profile.logo_url'));
+        $currentFavicon = trim((string) config('profile.favicon_url'));
+        $currentOgImage = trim((string) config('profile.og_image_url'));
+    @endphp
+    <form action="{{ route('admin.settings.profile') }}" method="POST" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-xs-12">
                 <div class="box">
                     <div class="box-header with-border">
                         <h3 class="box-title">Panel Profile</h3>
@@ -41,7 +46,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="form-group col-md-12">
+                            <div class="form-group col-md-12" style="margin-bottom: 0;">
                                 <label class="control-label" for="profileDescription">Panel Description</label>
                                 <div>
                                     <textarea class="form-control" id="profileDescription" name="profile:description" rows="3" placeholder="Deploy, monitor, and manage game servers from one clean, fast control panel.">{{ old('profile:description', config('profile.description')) }}</textarea>
@@ -49,28 +54,150 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Branding &amp; Social Preview</h3>
+                        <p class="text-muted" style="margin: 6px 0 0;">
+                            Upload your own images directly. Files are stored securely on the panel and served without needing a public storage link.
+                        </p>
+                    </div>
+                    <div class="box-body">
                         <div class="row">
                             <div class="form-group col-md-6">
-                                <label class="control-label" for="profileLogoUrl">Logo URL</label>
-                                <div>
-                                    <input type="text" class="form-control" id="profileLogoUrl" name="profile:logo_url" value="{{ old('profile:logo_url', config('profile.logo_url')) }}" placeholder="/favicons/logo.png or https://example.com/logo.png" />
-                                    <p class="text-muted"><small>Optional URL or path to a custom logo displayed in the admin header. Leave blank to use the default brand mark.</small></p>
+                                <label class="control-label" for="profileLogo">Panel Logo</label>
+                                <div class="aeth-upload" data-upload-field="logo">
+                                    <div class="aeth-upload__preview aeth-upload__preview--logo">
+                                        <span class="aeth-upload__placeholder" data-upload-placeholder @if($currentLogo) hidden @endif>
+                                            <i class="fa fa-picture-o" aria-hidden="true"></i>
+                                        </span>
+                                        <img
+                                            @if($currentLogo) src="{{ $currentLogo }}" @endif
+                                            alt="Current panel logo"
+                                            data-upload-preview
+                                            @if(!$currentLogo) hidden @endif
+                                        />
+                                    </div>
+                                    <div class="aeth-upload__body">
+                                        <div class="aeth-upload__controls">
+                                            <label class="btn btn-sm btn-default aeth-upload__pick">
+                                                <i class="fa fa-upload" aria-hidden="true"></i> Choose logo
+                                                <input
+                                                    type="file"
+                                                    id="profileLogo"
+                                                    name="logo"
+                                                    accept="image/png,image/jpeg,image/webp,image/gif"
+                                                    class="aeth-upload__input"
+                                                    data-upload-input
+                                                />
+                                            </label>
+                                            <span class="aeth-upload__filename" data-upload-filename>
+                                                {{ $currentLogo ? 'Current image' : 'No file selected' }}
+                                            </span>
+                                        </div>
+                                        <p class="text-muted">
+                                            <small>PNG, JPG, WEBP or GIF up to 2 MB. Displayed in the panel header and on the sign-in pages. Transparent square images work best.</small>
+                                        </p>
+                                        @if($currentLogo)
+                                            <label class="aeth-upload__remove">
+                                                <input type="checkbox" name="remove_logo" value="1" @if(old('remove_logo')) checked @endif /> Remove current logo
+                                            </label>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
+
                             <div class="form-group col-md-6">
-                                <label class="control-label" for="profileFaviconUrl">Favicon URL</label>
-                                <div>
-                                    <input type="text" class="form-control" id="profileFaviconUrl" name="profile:favicon_url" value="{{ old('profile:favicon_url', config('profile.favicon_url')) }}" placeholder="/favicons/favicon-32x32.png or https://example.com/favicon.ico" />
-                                    <p class="text-muted"><small>Optional URL or path to a custom favicon. Leave blank to use the default AethCloud favicon set.</small></p>
+                                <label class="control-label" for="profileFavicon">Favicon</label>
+                                <div class="aeth-upload" data-upload-field="favicon">
+                                    <div class="aeth-upload__preview aeth-upload__preview--favicon">
+                                        <span class="aeth-upload__placeholder" data-upload-placeholder @if($currentFavicon) hidden @endif>
+                                            <i class="fa fa-star-o" aria-hidden="true"></i>
+                                        </span>
+                                        <img
+                                            @if($currentFavicon) src="{{ $currentFavicon }}" @endif
+                                            alt="Current favicon"
+                                            data-upload-preview
+                                            @if(!$currentFavicon) hidden @endif
+                                        />
+                                    </div>
+                                    <div class="aeth-upload__body">
+                                        <div class="aeth-upload__controls">
+                                            <label class="btn btn-sm btn-default aeth-upload__pick">
+                                                <i class="fa fa-upload" aria-hidden="true"></i> Choose favicon
+                                                <input
+                                                    type="file"
+                                                    id="profileFavicon"
+                                                    name="favicon"
+                                                    accept="image/png,image/jpeg,image/webp,image/gif,image/x-icon,image/vnd.microsoft.icon,.ico"
+                                                    class="aeth-upload__input"
+                                                    data-upload-input
+                                                />
+                                            </label>
+                                            <span class="aeth-upload__filename" data-upload-filename>
+                                                {{ $currentFavicon ? 'Current image' : 'No file selected' }}
+                                            </span>
+                                        </div>
+                                        <p class="text-muted">
+                                            <small>PNG, JPG, WEBP, GIF or ICO up to 1 MB. Use a square image (32 &times; 32 or 64 &times; 64) for the browser tab. Leave empty for the default AethCloud icons.</small>
+                                        </p>
+                                        @if($currentFavicon)
+                                            <label class="aeth-upload__remove">
+                                                <input type="checkbox" name="remove_favicon" value="1" @if(old('remove_favicon')) checked @endif /> Remove current favicon
+                                            </label>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="form-group col-md-12">
-                                <label class="control-label" for="profileOgImageUrl">Discord Preview Banner URL</label>
-                                <div>
-                                    <input type="text" class="form-control" id="profileOgImageUrl" name="profile:og_image_url" value="{{ old('profile:og_image_url', config('profile.og_image_url')) }}" placeholder="/og-aethcloud.png or https://example.com/discord-banner.png" />
-                                    <p class="text-muted"><small>Banner image shown when your panel link is shared on Discord, Twitter/X, and other platforms. Recommended size: 1200 &times; 630. Leave blank to use the default AethCloud banner.</small></p>
+
+                        <div class="row" style="margin-top: 4px;">
+                            <div class="form-group col-md-12" style="margin-bottom: 0;">
+                                <label class="control-label" for="profileOgImage">Discord Preview Banner</label>
+                                <div class="aeth-upload aeth-upload--banner" data-upload-field="og_image">
+                                    <div class="aeth-upload__preview aeth-upload__preview--banner">
+                                        <span class="aeth-upload__placeholder" data-upload-placeholder @if($currentOgImage) hidden @endif>
+                                            <i class="fa fa-image" aria-hidden="true"></i>
+                                        </span>
+                                        <img
+                                            @if($currentOgImage) src="{{ $currentOgImage }}" @endif
+                                            alt="Current Discord preview banner"
+                                            data-upload-preview
+                                            @if(!$currentOgImage) hidden @endif
+                                        />
+                                    </div>
+                                    <div class="aeth-upload__body">
+                                        <div class="aeth-upload__controls">
+                                            <label class="btn btn-sm btn-default aeth-upload__pick">
+                                                <i class="fa fa-upload" aria-hidden="true"></i> Choose banner
+                                                <input
+                                                    type="file"
+                                                    id="profileOgImage"
+                                                    name="og_image"
+                                                    accept="image/png,image/jpeg,image/webp,image/gif"
+                                                    class="aeth-upload__input"
+                                                    data-upload-input
+                                                />
+                                            </label>
+                                            <span class="aeth-upload__filename" data-upload-filename>
+                                                {{ $currentOgImage ? 'Current image' : 'No file selected' }}
+                                            </span>
+                                        </div>
+                                        <p class="text-muted">
+                                            <small>PNG, JPG, WEBP or GIF up to 4 MB. Shown when your panel link is shared on Discord, Twitter/X, and other platforms. Recommended size: 1200 &times; 630. Leave empty to use the default AethCloud banner.</small>
+                                        </p>
+                                        @if($currentOgImage)
+                                            <label class="aeth-upload__remove">
+                                                <input type="checkbox" name="remove_og_image" value="1" @if(old('remove_og_image')) checked @endif /> Remove current banner
+                                            </label>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -80,7 +207,67 @@
                         <button type="submit" name="_method" value="PATCH" class="btn btn-sm btn-primary pull-right">Save</button>
                     </div>
                 </div>
-            </form>
+            </div>
         </div>
-    </div>
+    </form>
+@endsection
+
+@section('footer-scripts')
+    @parent
+
+    <script>
+        (function () {
+            var fields = Array.prototype.slice.call(document.querySelectorAll('[data-upload-field]'));
+
+            fields.forEach(function (field) {
+                var input = field.querySelector('[data-upload-input]');
+                var preview = field.querySelector('[data-upload-preview]');
+                var placeholder = field.querySelector('[data-upload-placeholder]');
+                var filename = field.querySelector('[data-upload-filename]');
+                var remove = field.querySelector('input[type="checkbox"][name^="remove_"]');
+
+                if (!input) {
+                    return;
+                }
+
+                input.addEventListener('change', function () {
+                    var file = input.files && input.files[0];
+
+                    if (!file) {
+                        return;
+                    }
+
+                    if (filename) {
+                        filename.textContent = file.name;
+                    }
+
+                    if (remove) {
+                        remove.checked = false;
+                        field.classList.remove('is-removing');
+                    }
+
+                    if (preview && window.URL && window.URL.createObjectURL) {
+                        var previous = preview.getAttribute('data-object-url');
+                        if (previous) {
+                            window.URL.revokeObjectURL(previous);
+                        }
+                        var objectUrl = window.URL.createObjectURL(file);
+                        preview.setAttribute('data-object-url', objectUrl);
+                        preview.src = objectUrl;
+                        preview.hidden = false;
+                    }
+
+                    if (placeholder) {
+                        placeholder.hidden = true;
+                    }
+                });
+
+                if (remove) {
+                    remove.addEventListener('change', function () {
+                        field.classList.toggle('is-removing', remove.checked);
+                    });
+                }
+            });
+        })();
+    </script>
 @endsection

@@ -10,6 +10,7 @@
     $currentTheme = collect($themePresets)->firstWhere('id', $userTheme)
         ?? ($themePresets[0] ?? ['id' => 'light', 'mode' => 'light', 'themeColor' => '#f2f7ff']);
     $themeColor = $currentTheme['themeColor'] ?? '#f2f7ff';
+    $assetVersion = static fn (string $file): string => (string) (@filemtime(public_path($file)) ?: '1');
 @endphp
 <html lang="en" data-theme="{{ $userTheme }}">
     <head>
@@ -50,8 +51,8 @@
             <link rel="shortcut icon" href="/favicons/favicon.ico">
             <meta name="msapplication-config" content="/favicons/browserconfig.xml">
         @endif
-        <link rel="stylesheet" href="/css/aeth-theme.css">
-        <link rel="stylesheet" href="/css/aeth-themes.css">
+        <link rel="stylesheet" href="/css/aeth-theme.css?v={{ $assetVersion('css/aeth-theme.css') }}">
+        <link rel="stylesheet" href="/css/aeth-themes.css?v={{ $assetVersion('css/aeth-themes.css') }}">
 
         @include('layouts.scripts')
 

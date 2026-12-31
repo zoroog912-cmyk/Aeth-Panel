@@ -46,7 +46,7 @@ const ToggleContainer = styled.div`
 
         &::before {
             transform: translateX(1.42rem);
-            background: linear-gradient(160deg, #ffffff, #dbeafe);
+            background: linear-gradient(160deg, #ffffff, var(--aeth-accent-light));
             box-shadow: 0 0 12px var(--aeth-focus-ring), inset 0 1px 0 #ffffff;
         }
     }

@@ -7,8 +7,6 @@
 html[data-theme='purple'] {
     color-scheme: light;
 
-    color-scheme: light;
-
     /* Neutral scale (inverted so existing neutral/gray utilities flip with the theme). */
     --aeth-neutral-50: 10 31 61;
     --aeth-neutral-100: 18 44 78;
@@ -354,8 +352,6 @@ html[data-theme='purple'] {
 }
 
 html[data-theme='yellow'] {
-    color-scheme: light;
-
     color-scheme: light;
 
     /* Neutral scale (inverted so existing neutral/gray utilities flip with the theme). */
@@ -705,8 +701,6 @@ html[data-theme='yellow'] {
 html[data-theme='emerald'] {
     color-scheme: light;
 
-    color-scheme: light;
-
     /* Neutral scale (inverted so existing neutral/gray utilities flip with the theme). */
     --aeth-neutral-50: 10 31 61;
     --aeth-neutral-100: 18 44 78;
@@ -1052,8 +1046,6 @@ html[data-theme='emerald'] {
 }
 
 html[data-theme='rose'] {
-    color-scheme: light;
-
     color-scheme: light;
 
     /* Neutral scale (inverted so existing neutral/gray utilities flip with the theme). */
@@ -1403,8 +1395,6 @@ html[data-theme='rose'] {
 html[data-theme='ocean'] {
     color-scheme: light;
 
-    color-scheme: light;
-
     /* Neutral scale (inverted so existing neutral/gray utilities flip with the theme). */
     --aeth-neutral-50: 10 31 61;
     --aeth-neutral-100: 18 44 78;
@@ -1752,8 +1742,6 @@ html[data-theme='ocean'] {
 html[data-theme='crimson'] {
     color-scheme: dark;
 
-    color-scheme: dark;
-
     --aeth-neutral-50: 244 248 255;
     --aeth-neutral-100: 230 239 252;
     --aeth-neutral-200: 201 219 242;
@@ -2099,8 +2087,6 @@ html[data-theme='crimson'] {
 html[data-theme='midnight'] {
     color-scheme: dark;
 
-    color-scheme: dark;
-
     --aeth-neutral-50: 244 248 255;
     --aeth-neutral-100: 230 239 252;
     --aeth-neutral-200: 201 219 242;
@@ -2444,8 +2430,6 @@ html[data-theme='midnight'] {
 }
 
 html[data-theme='graphite'] {
-    color-scheme: dark;
-
     color-scheme: dark;
 
     --aeth-neutral-50: 244 248 255;

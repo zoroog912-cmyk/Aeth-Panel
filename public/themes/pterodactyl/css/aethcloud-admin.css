@@ -2523,31 +2523,281 @@ button.list-group-item:focus {
     color: var(--aeth-tone-offline-text);
 }
 
-/* Theme settings cards */
+/* Branding uploads (Admin -> Settings -> Profile) */
+.aeth-upload {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px;
+    border: 1px solid var(--aeth-card-border);
+    border-radius: 14px;
+    background: var(--aeth-card-bg);
+    box-shadow: var(--aeth-card-shadow);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.aeth-upload:hover {
+    border-color: var(--aeth-card-border-hover);
+    box-shadow: var(--aeth-card-shadow-hover);
+}
+
+.aeth-upload__preview {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px dashed var(--aeth-border-strong);
+    border-radius: 12px;
+    background: var(--aeth-bg-soft);
+    color: var(--aeth-text-subtle);
+    transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.aeth-upload__preview--logo {
+    width: 104px;
+    height: 104px;
+    padding: 10px;
+}
+
+.aeth-upload__preview--favicon {
+    width: 80px;
+    height: 80px;
+    padding: 12px;
+}
+
+.aeth-upload__preview--banner {
+    width: 224px;
+    height: 118px;
+}
+
+.aeth-upload__preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.aeth-upload__preview--banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.aeth-upload__placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    opacity: 0.65;
+}
+
+.aeth-upload__placeholder[hidden],
+.aeth-upload__preview img[hidden] {
+    display: none;
+}
+
+.aeth-upload__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.aeth-upload__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+}
+
+.aeth-upload__pick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.aeth-upload__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.aeth-upload__filename {
+    max-width: 220px;
+    overflow: hidden;
+    color: var(--aeth-text-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.aeth-upload__body p {
+    margin: 8px 0 0;
+}
+
+.aeth-upload__remove {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 0;
+    color: var(--aeth-tone-offline-text, var(--aeth-text-muted));
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.aeth-upload__remove input {
+    margin: 0;
+    accent-color: var(--aeth-accent);
+}
+
+.aeth-upload.is-removing .aeth-upload__preview {
+    opacity: 0.35;
+    filter: grayscale(1);
+}
+
+/* Theme settings */
+.aeth-theme-settings .box-body {
+    padding-top: 16px;
+}
+
+.aeth-theme-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin-bottom: 16px;
+}
+
+.aeth-theme-toolbar__info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+}
+
+.aeth-theme-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid var(--aeth-pill-border);
+    border-radius: 999px;
+    background: var(--aeth-pill-bg);
+    color: var(--aeth-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.aeth-theme-counter strong {
+    color: var(--aeth-text-heading);
+    font-size: 14px;
+}
+
+.aeth-theme-counter .fa {
+    color: var(--aeth-link);
+}
+
+.aeth-theme-counter.is-complete {
+    border-color: var(--aeth-accent-border);
+    background: var(--aeth-accent-soft);
+    color: var(--aeth-accent-strong);
+}
+
+.aeth-theme-counter.is-complete strong,
+.aeth-theme-counter.is-complete .fa {
+    color: var(--aeth-accent-strong);
+}
+
+.aeth-theme-toolbar__hint {
+    color: var(--aeth-text-muted);
+    font-size: 12px;
+}
+
+.aeth-theme-filter {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--aeth-card-border);
+    border-radius: 999px;
+    background: var(--aeth-card-header-bg);
+}
+
+.aeth-theme-filter button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--aeth-text-muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.aeth-theme-filter button span {
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: var(--aeth-hover-bg);
+    color: inherit;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.aeth-theme-filter button:hover {
+    color: var(--aeth-text-strong);
+}
+
+.aeth-theme-filter button.is-active {
+    background: var(--aeth-accent-gradient-compact);
+    color: var(--aeth-on-accent);
+    box-shadow: var(--aeth-accent-shadow);
+}
+
+.aeth-theme-filter button.is-active span {
+    background: rgba(255, 255, 255, 0.22);
+    opacity: 1;
+}
+
+.aeth-theme-filter button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--aeth-focus-ring);
+}
+
 .aeth-theme-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+    gap: 16px;
 }
 
 .aeth-theme-card {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 10px;
     border: 1px solid var(--aeth-card-border);
-    border-radius: 14px;
+    border-radius: 16px;
     background: var(--aeth-card-bg);
     box-shadow: var(--aeth-card-shadow);
-    cursor: pointer;
-    user-select: none;
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease,
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease,
         opacity 180ms ease;
 }
 
 .aeth-theme-card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     border-color: var(--aeth-card-border-hover);
     box-shadow: var(--aeth-card-shadow-hover);
 }
@@ -2558,13 +2808,13 @@ button.list-group-item:focus {
 }
 
 .aeth-theme-card.is-selected {
-    border-color: var(--aeth-active-border);
-    box-shadow: 0 16px 34px -20px var(--aeth-glow-strong), inset 0 1px 0 var(--aeth-card-highlight);
+    border-color: var(--aeth-accent-border);
+    box-shadow: 0 18px 36px -22px var(--aeth-glow-strong), inset 0 1px 0 var(--aeth-card-highlight),
+        0 0 0 1px var(--aeth-accent-soft);
 }
 
 .aeth-theme-card.is-disabled {
     opacity: 0.55;
-    cursor: not-allowed;
 }
 
 .aeth-theme-card.is-disabled:hover {
@@ -2573,97 +2823,122 @@ button.list-group-item:focus {
     box-shadow: var(--aeth-card-shadow);
 }
 
-.aeth-theme-card .aeth-theme-card__input {
+.aeth-theme-card.is-filtered-out {
+    display: none;
+}
+
+.aeth-theme-card__select {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 10px 6px;
+    border-radius: 16px 16px 0 0;
+    cursor: pointer;
+}
+
+.aeth-theme-card.is-disabled .aeth-theme-card__select {
+    cursor: not-allowed;
+}
+
+.aeth-theme-card__input {
     position: absolute;
-    inset: 0;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
+    width: 1px;
+    height: 1px;
     margin: 0;
     opacity: 0;
-    cursor: inherit;
-    appearance: none;
-    -webkit-appearance: none;
-}
-
-.aeth-theme-card__check {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border: 1px solid var(--aeth-card-border);
-    border-radius: 999px;
-    background: var(--aeth-card-header-bg);
-    color: transparent;
-    font-size: 11px;
-    box-shadow: 0 4px 10px -6px rgba(3, 12, 28, 0.45);
     pointer-events: none;
-    transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
-}
-
-.aeth-theme-card.is-selected .aeth-theme-card__check {
-    border-color: var(--aeth-accent-border);
-    background: var(--aeth-accent-gradient-compact);
-    color: var(--aeth-on-accent);
 }
 
 .aeth-theme-card__preview {
+    position: relative;
     display: block;
-    height: 112px;
+    height: 132px;
     overflow: hidden;
     border: 1px solid rgba(15, 23, 42, 0.14);
-    border-radius: 10px;
+    border-radius: 11px;
     background: var(--preview-bg);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aeth-theme-card:hover .aeth-theme-card__preview {
+    transform: scale(1.015);
+}
+
+.aeth-theme-card__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 78% 18%, var(--preview-accent), transparent 55%);
+    opacity: 0.28;
+    pointer-events: none;
+}
+
+.aeth-theme-card__window {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 14px 12px 0;
 }
 
 .aeth-theme-card__topbar {
     display: flex;
     align-items: center;
     gap: 4px;
-    height: 20px;
+    height: 16px;
     padding: 0 8px;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-bottom: 0;
+    border-radius: 7px 7px 0 0;
     background: var(--preview-surface);
 }
 
 .aeth-theme-card__topbar i {
-    display: block;
-    width: 4px;
-    height: 4px;
-    border-radius: 999px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
     background: var(--preview-accent);
     opacity: 0.55;
 }
 
 .aeth-theme-card__topbar b {
-    display: block;
-    width: 32%;
+    width: 34%;
     height: 5px;
     margin-left: auto;
     border-radius: 999px;
     background: var(--preview-accent);
-    opacity: 0.28;
+    opacity: 0.3;
 }
 
 .aeth-theme-card__layout {
     display: flex;
-    height: calc(100% - 20px);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+    background: var(--preview-surface);
 }
 
 .aeth-theme-card__sidebar {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     width: 26%;
     padding: 8px 7px;
     border-right: 1px solid rgba(15, 23, 42, 0.07);
-    background: var(--preview-surface);
+    background: var(--preview-bg);
+}
+
+.aeth-theme-card__sidebar em {
+    display: block;
+    width: 60%;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--preview-accent);
+    opacity: 0.8;
 }
 
 .aeth-theme-card__sidebar i {
@@ -2674,40 +2949,67 @@ button.list-group-item:focus {
     opacity: 0.28;
 }
 
-.aeth-theme-card__sidebar i:first-child {
-    opacity: 0.6;
+.aeth-theme-card__sidebar i:first-of-type {
+    opacity: 0.5;
 }
 
 .aeth-theme-card__content {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 6px;
-    padding: 9px 8px;
+    gap: 5px;
+    min-width: 0;
+    padding: 8px 8px 7px;
+}
+
+.aeth-theme-card__headline {
+    display: block;
+    width: 52%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--preview-accent);
+    opacity: 0.72;
 }
 
 .aeth-theme-card__line {
     display: block;
     width: 78%;
-    height: 5px;
+    height: 4px;
     border-radius: 999px;
     background: var(--preview-accent);
-    opacity: 0.32;
+    opacity: 0.25;
 }
 
 .aeth-theme-card__line--short {
     width: 58%;
+    opacity: 0.16;
+}
+
+.aeth-theme-card__tiles {
+    display: flex;
+    gap: 5px;
+    margin-top: 1px;
+}
+
+.aeth-theme-card__tiles i {
+    flex: 1;
+    height: 18px;
+    border-radius: 5px;
+    background: var(--preview-accent);
+    opacity: 0.12;
+}
+
+.aeth-theme-card__tiles i:nth-child(2) {
     opacity: 0.2;
 }
 
-.aeth-theme-card__line--shorter {
-    width: 42%;
-    opacity: 0.14;
+.aeth-theme-card__tiles i:nth-child(3) {
+    opacity: 0.28;
 }
 
 .aeth-theme-card__action {
     display: block;
-    width: 44%;
+    width: 40%;
     height: 10px;
     margin-top: auto;
     border-radius: 999px;
@@ -2715,44 +3017,327 @@ button.list-group-item:focus {
     box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.35);
 }
 
+.aeth-theme-card__mode {
+    position: absolute;
+    top: 22px;
+    right: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    color: #0f172a;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
 .aeth-theme-card__meta {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    padding: 0 2px 2px;
+    gap: 4px;
+    padding: 0 4px 4px;
 }
 
 .aeth-theme-card__title {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     color: var(--aeth-text-strong);
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
 }
 
-.aeth-theme-card__title .fa {
-    color: var(--aeth-link);
-    font-size: 13px;
-}
-
-.aeth-theme-card__badge {
-    margin-left: auto;
-    padding: 2px 7px;
-    border: 1px solid var(--aeth-pill-border);
-    border-radius: 999px;
-    background: var(--aeth-pill-bg);
-    color: var(--aeth-text-muted);
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+.aeth-theme-card__swatch {
+    display: inline-block;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--aeth-card-border);
+    border-radius: 6px;
+    background: linear-gradient(
+        135deg,
+        var(--swatch-c) 0%,
+        var(--swatch-c) 34%,
+        var(--swatch-b) 34%,
+        var(--swatch-b) 66%,
+        var(--swatch-a) 66%
+    );
+    box-shadow: 0 2px 6px -2px rgba(3, 12, 28, 0.35);
 }
 
 .aeth-theme-card__description {
     color: var(--aeth-text-muted);
     font-size: 11.5px;
-    line-height: 1.4;
+    line-height: 1.45;
+}
+
+.aeth-theme-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding: 9px 12px 11px;
+    border-top: 1px solid var(--aeth-border-subtle);
+}
+
+.aeth-theme-card__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--aeth-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.aeth-theme-card__status i {
+    font-size: 10px;
+    opacity: 0.75;
+}
+
+.aeth-theme-card__status.is-selected {
+    color: var(--aeth-accent-strong);
+}
+
+.aeth-theme-card__status.is-selected i {
+    opacity: 1;
+}
+
+.aeth-theme-card__demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border: 1px solid var(--aeth-card-border);
+    border-radius: 999px;
+    background: var(--aeth-card-header-bg);
+    color: var(--aeth-text);
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, background 160ms ease,
+        color 160ms ease, box-shadow 160ms ease;
+}
+
+.aeth-theme-card__demo i {
+    font-size: 9px;
+    color: var(--aeth-link);
+    transition: color 160ms ease;
+}
+
+.aeth-theme-card__demo:hover {
+    transform: translateY(-1px);
+    border-color: var(--aeth-accent-border);
+    background: var(--aeth-accent-soft);
+    color: var(--aeth-accent-strong);
+    box-shadow: 0 8px 16px -12px var(--aeth-glow-strong);
+}
+
+.aeth-theme-card__demo:hover i {
+    color: var(--aeth-accent-strong);
+}
+
+.aeth-theme-card__demo.is-active {
+    border-color: var(--aeth-accent-border);
+    background: var(--aeth-accent-gradient-compact);
+    color: var(--aeth-on-accent);
+    box-shadow: var(--aeth-accent-shadow);
+}
+
+.aeth-theme-card__demo.is-active i {
+    color: var(--aeth-on-accent);
+}
+
+.aeth-theme-card__demo:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--aeth-focus-ring);
+}
+
+.aeth-theme-card__check {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--aeth-card-border);
+    border-radius: 999px;
+    background: var(--aeth-card-bg);
+    color: transparent;
+    font-size: 11px;
+    box-shadow: 0 4px 12px -6px rgba(3, 12, 28, 0.5);
+    pointer-events: none;
+    transition: background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.aeth-theme-card.is-selected .aeth-theme-card__check {
+    border-color: var(--aeth-accent-border);
+    background: var(--aeth-accent-gradient-compact);
+    color: var(--aeth-on-accent);
+    box-shadow: var(--aeth-accent-shadow);
+}
+
+.aeth-theme-limit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 0;
+}
+
+.aeth-theme-default {
+    margin-top: 18px;
+    padding: 16px 18px 4px;
+    border: 1px solid var(--aeth-card-border);
+    border-radius: 14px;
+    background: var(--aeth-card-bg);
+    box-shadow: var(--aeth-card-shadow);
+}
+
+.aeth-theme-default__pair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+}
+
+.aeth-theme-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border: 1px solid var(--aeth-accent-border);
+    border-radius: 999px;
+    background: var(--aeth-accent-soft);
+    color: var(--aeth-accent-strong);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.aeth-theme-default__empty {
+    color: var(--aeth-text-muted);
+    font-size: 12px;
+}
+
+.aeth-demo-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: calc(100vw - 32px);
+    padding: 11px 14px 13px 16px;
+    overflow: hidden;
+    border: 1px solid var(--aeth-accent-border);
+    border-radius: 999px;
+    background: var(--aeth-overlay-panel-bg, var(--aeth-card-bg));
+    color: var(--aeth-text);
+    font-size: 12.5px;
+    box-shadow: 0 22px 48px -18px rgba(3, 12, 28, 0.55), 0 0 0 1px var(--aeth-accent-soft);
+    transform: translateX(-50%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    animation: aethDemoIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aeth-demo-bar[hidden] {
+    display: none;
+}
+
+.aeth-demo-bar__dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--aeth-accent);
+    box-shadow: 0 0 0 4px var(--aeth-accent-soft);
+}
+
+.aeth-demo-bar__text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+}
+
+.aeth-demo-bar__text strong {
+    color: var(--aeth-text-heading);
+}
+
+.aeth-demo-bar__count {
+    color: var(--aeth-text-muted);
+}
+
+.aeth-demo-bar__stop {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--aeth-card-border);
+    border-radius: 999px;
+    background: var(--aeth-hover-bg);
+    color: var(--aeth-text);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.aeth-demo-bar__stop:hover {
+    border-color: var(--aeth-accent-border);
+    background: var(--aeth-accent-soft);
+    color: var(--aeth-accent-strong);
+}
+
+.aeth-demo-bar__stop:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--aeth-focus-ring);
+}
+
+.aeth-demo-bar__progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--aeth-accent-gradient);
+    opacity: 0.95;
+}
+
+.aeth-demo-bar.is-running .aeth-demo-bar__progress {
+    animation: aethDemoProgress 5s linear forwards;
+}
+
+@keyframes aethDemoProgress {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes aethDemoIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
 }
 
 @media (max-width: 991px) {
@@ -2767,8 +3352,8 @@ button.list-group-item:focus {
     }
 
     .aeth-theme-grid {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 12px;
     }
 
     .aeth-overview-card,
@@ -2783,6 +3368,43 @@ button.list-group-item:focus {
     .aeth-overview-card__value strong {
         font-size: 21px;
     }
+
+    .aeth-demo-bar {
+        bottom: 14px;
+        width: calc(100vw - 24px);
+        justify-content: space-between;
+        padding: 10px 12px 12px;
+        border-radius: 18px;
+    }
+}
+
+@media (max-width: 639px) {
+    .aeth-upload {
+        flex-direction: column;
+    }
+
+    .aeth-upload__preview--banner {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1200 / 630;
+    }
+
+    .aeth-upload__filename {
+        max-width: 100%;
+    }
+
+    .aeth-theme-toolbar {
+        align-items: flex-start;
+    }
+
+    .aeth-theme-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .aeth-theme-card__check {
+        top: 6px;
+        right: 6px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2796,6 +3418,9 @@ button.list-group-item:focus {
     .aeth-admin-theme-toggle,
     .aeth-admin-theme-option,
     .aeth-theme-card,
+    .aeth-theme-card__preview,
+    .aeth-theme-card__demo,
+    .aeth-demo-bar,
     .aeth-overview-card,
     .aeth-overview-node,
     .aeth-overview-progress__fill,
@@ -2813,6 +3438,8 @@ button.list-group-item:focus {
     .aeth-admin-theme-option:hover,
     .aeth-theme-card:hover,
     .aeth-theme-card.is-disabled:hover,
+    .aeth-theme-card:hover .aeth-theme-card__preview,
+    .aeth-theme-card__demo:hover,
     .aeth-overview-card:hover,
     .aeth-overview-node:hover {
         transform: none;
@@ -2820,5 +3447,15 @@ button.list-group-item:focus {
 
     .aeth-overview__pulse {
         animation: none;
+    }
+
+    .aeth-demo-bar {
+        animation: none;
+    }
+
+    .aeth-demo-bar.is-running .aeth-demo-bar__progress {
+        animation: none;
+        width: 100%;
+        opacity: 0.45;
     }
 }

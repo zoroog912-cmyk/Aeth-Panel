@@ -16,6 +16,7 @@ import { ApplicationStore } from '@/state';
 import getPublicServerStatus, { PublicServerStatus, ServerStatusError } from '@/api/server/getPublicServerStatus';
 import { ArrowRightIcon, CloudGlyphIcon, ShieldCheckIcon } from '@/components/auth/AuthIcons';
 import ThemeToggle from '@/components/elements/ThemeToggle';
+import Theme3DScene from '@/components/elements/Theme3DScene';
 
 const POLL_INTERVAL = 10000;
 
@@ -36,24 +37,6 @@ const drift = keyframes`
     }
     100% {
         transform: translate3d(24px, -26px, 0) scale(1.06);
-    }
-`;
-
-const floatY = keyframes`
-    0% {
-        transform: translateY(-12px);
-    }
-    100% {
-        transform: translateY(14px);
-    }
-`;
-
-const cubeSpin = keyframes`
-    from {
-        transform: rotateX(-24deg) rotateY(0deg);
-    }
-    to {
-        transform: rotateX(-24deg) rotateY(360deg);
     }
 `;
 
@@ -184,80 +167,6 @@ const OrbTwo = styled.div`
         animation: none;
     }
 `;
-
-const CubeScene = styled.div<{ $size: number; $top: string; $left?: string; $right?: string; $delay: string }>`
-    position: absolute;
-    top: ${(props) => props.$top};
-    left: ${(props) => props.$left ?? 'auto'};
-    right: ${(props) => props.$right ?? 'auto'};
-    z-index: -1;
-    width: ${(props) => props.$size}px;
-    height: ${(props) => props.$size}px;
-    perspective: 700px;
-    pointer-events: none;
-    opacity: 0.6;
-    animation: ${floatY} 9s ease-in-out ${(props) => props.$delay} infinite alternate;
-
-    @media (max-width: 1099px) {
-        display: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
-    }
-`;
-
-const CubeBody = styled.div`
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    animation: ${cubeSpin} 26s linear infinite;
-
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
-        transform: rotateX(-24deg) rotateY(38deg);
-    }
-`;
-
-const CubeFace = styled.span<{ $transform: string }>`
-    position: absolute;
-    inset: 0;
-    border-radius: 10px;
-    border: 1px solid var(--aeth-status-cube-border);
-    background: var(--aeth-status-cube-bg);
-    box-shadow: var(--aeth-status-cube-shadow);
-    transform: ${(props) => props.$transform};
-`;
-
-const FloatingCube = ({
-    size,
-    top,
-    left,
-    right,
-    delay,
-}: {
-    size: number;
-    top: string;
-    left?: string;
-    right?: string;
-    delay: string;
-}) => {
-    const half = size / 2;
-
-    return (
-        <CubeScene $size={size} $top={top} $left={left} $right={right} $delay={delay} aria-hidden={true}>
-            <CubeBody>
-                <CubeFace $transform={`translateZ(${half}px)`} />
-                <CubeFace $transform={`rotateY(180deg) translateZ(${half}px)`} />
-                <CubeFace $transform={`rotateY(90deg) translateZ(${half}px)`} />
-                <CubeFace $transform={`rotateY(-90deg) translateZ(${half}px)`} />
-                <CubeFace $transform={`rotateX(90deg) translateZ(${half}px)`} />
-                <CubeFace $transform={`rotateX(-90deg) translateZ(${half}px)`} />
-            </CubeBody>
-        </CubeScene>
-    );
-};
 
 const Header = styled.header`
     position: relative;
@@ -1481,9 +1390,8 @@ const ServerStatusContainer = () => {
             <Floor />
             <OrbOne />
             <OrbTwo />
-            <FloatingCube size={74} top={'17%'} left={'7%'} delay={'0s'} />
-            <FloatingCube size={52} top={'64%'} right={'8%'} delay={'-5s'} />
-            <FloatingCube size={38} top={'28%'} right={'13%'} delay={'-8s'} />
+            <Theme3DScene variant={'left'} />
+            <Theme3DScene variant={'right'} />
 
             <Header>
                 <Brand to={isAuthenticated ? '/' : '/auth/login'} aria-label={'AethCloud'}>

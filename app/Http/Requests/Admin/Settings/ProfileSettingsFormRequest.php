@@ -15,9 +15,12 @@ class ProfileSettingsFormRequest extends AdminFormRequest
             'app:name' => 'required|string|max:191',
             'profile:tagline' => 'nullable|string|max:191',
             'profile:description' => 'nullable|string|max:1000',
-            'profile:logo_url' => ['nullable', 'string', 'max:500', 'regex:#^(https?://|/)#i'],
-            'profile:favicon_url' => ['nullable', 'string', 'max:500', 'regex:#^(https?://|/)#i'],
-            'profile:og_image_url' => ['nullable', 'string', 'max:500', 'regex:#^(https?://|/)#i'],
+            'logo' => ['nullable', 'file', 'mimetypes:image/png,image/jpeg,image/webp,image/gif', 'max:2048'],
+            'favicon' => ['nullable', 'file', 'mimetypes:image/png,image/jpeg,image/webp,image/gif,image/x-icon,image/vnd.microsoft.icon', 'max:1024'],
+            'og_image' => ['nullable', 'file', 'mimetypes:image/png,image/jpeg,image/webp,image/gif', 'max:4096'],
+            'remove_logo' => ['nullable', 'boolean'],
+            'remove_favicon' => ['nullable', 'boolean'],
+            'remove_og_image' => ['nullable', 'boolean'],
         ];
     }
 
@@ -27,9 +30,9 @@ class ProfileSettingsFormRequest extends AdminFormRequest
             'app:name' => 'Panel Name',
             'profile:tagline' => 'Tagline',
             'profile:description' => 'Panel Description',
-            'profile:logo_url' => 'Logo URL',
-            'profile:favicon_url' => 'Favicon URL',
-            'profile:og_image_url' => 'Discord Preview Banner URL',
+            'logo' => 'Logo image',
+            'favicon' => 'Favicon image',
+            'og_image' => 'Discord preview banner',
         ];
     }
 }
