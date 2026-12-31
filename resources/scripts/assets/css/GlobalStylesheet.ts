@@ -16,12 +16,21 @@ export default createGlobalStyle`
     html {
         min-height: 100%;
         background-color: var(--aeth-bg);
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
     }
 
     body,
     body[class] {
         ${tw`font-sans text-neutral-200`};
         min-height: 100vh;
+        overflow-x: hidden;
         letter-spacing: 0.015em;
         background-color: var(--aeth-bg);
         background-image: var(--aeth-page-backdrop);
@@ -30,6 +39,14 @@ export default createGlobalStyle`
         color: var(--aeth-text);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    @media (max-width: 1024px) {
+        body,
+        body[class] {
+            background-attachment: scroll;
+        }
     }
 
     #app {
@@ -77,12 +94,12 @@ export default createGlobalStyle`
     /* Scroll Bar Style */
     ::-webkit-scrollbar {
         background: none;
-        width: 14px;
-        height: 14px;
+        width: 10px;
+        height: 10px;
     }
 
     ::-webkit-scrollbar-thumb {
-        border: solid 3px transparent;
+        border: solid 2px transparent;
         background: linear-gradient(180deg, var(--aeth-scroll-thumb-1), var(--aeth-scroll-thumb-2));
         background-clip: padding-box;
         border-radius: 999px;

@@ -700,6 +700,8 @@ html[data-theme='dark'] {
 html {
     min-height: 100%;
     background-color: var(--aeth-bg);
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
 }
 
 body[class] {
@@ -708,6 +710,21 @@ body[class] {
     background-size: auto, auto, auto, 48px 48px, 48px 48px;
     background-attachment: fixed;
     color: var(--aeth-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+@media (max-width: 1024px) {
+    body[class] {
+        background-attachment: scroll;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 ::selection {
@@ -717,12 +734,12 @@ body[class] {
 
 ::-webkit-scrollbar {
     background: none;
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
 }
 
 ::-webkit-scrollbar-thumb {
-    border: solid 3px transparent;
+    border: solid 2px transparent;
     background: linear-gradient(180deg, var(--aeth-scroll-thumb-1), var(--aeth-scroll-thumb-2));
     background-clip: padding-box;
     border-radius: 999px;

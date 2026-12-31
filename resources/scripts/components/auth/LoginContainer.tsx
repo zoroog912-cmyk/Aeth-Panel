@@ -53,11 +53,11 @@ const ProviderButton = styled.a`
     letter-spacing: 0.005em;
     text-decoration: none;
     box-shadow: var(--aeth-auth-field-shadow);
-    transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease,
-        color 160ms ease;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background 180ms ease,
+        box-shadow 180ms ease, color 180ms ease;
 
     &:hover {
-        transform: translateY(-1px);
+        transform: translate3d(0, -1px, 0);
         border-color: var(--aeth-auth-field-focus-border);
         background: var(--aeth-auth-field-bg-focus);
         color: var(--aeth-auth-title);
@@ -157,6 +157,12 @@ const Hint = styled.p`
     font-size: 12px;
     line-height: 1.65;
     text-align: center;
+
+    @media (max-height: 680px) {
+        margin-top: 14px;
+        padding-top: 12px;
+        line-height: 1.5;
+    }
 `;
 
 const LoginContainer = ({ location }: RouteComponentProps) => {

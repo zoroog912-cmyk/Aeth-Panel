@@ -20,7 +20,8 @@ const Container = styled.div<{ timeout: number }>`
 
         &.fade-enter-active,
         &.fade-appear-active {
-            ${tw`opacity-100 transition-opacity ease-in`};
+            ${tw`opacity-100 transition-opacity`};
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
             transition-duration: ${(props) => props.timeout}ms;
         }
     }
@@ -29,7 +30,8 @@ const Container = styled.div<{ timeout: number }>`
         ${tw`opacity-100`};
 
         &.fade-exit-active {
-            ${tw`opacity-0 transition-opacity ease-in`};
+            ${tw`opacity-0 transition-opacity`};
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
             transition-duration: ${(props) => props.timeout}ms;
         }
     }

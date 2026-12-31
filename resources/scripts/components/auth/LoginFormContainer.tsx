@@ -14,7 +14,19 @@ type Props = React.DetailedHTMLProps<React.FormHTMLAttributes<HTMLFormElement>, 
     eyebrow?: string;
 };
 
-const HideRecaptchaBadge = createGlobalStyle`
+const AuthGlobalStyles = createGlobalStyle`
+    html,
+    body,
+    body[class],
+    #app {
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+    }
+
     .grecaptcha-badge {
         visibility: hidden !important;
         opacity: 0 !important;
@@ -49,21 +61,28 @@ const spin = keyframes`
 `;
 
 const Page = styled.main`
-    position: relative;
+    position: fixed;
+    inset: 0;
     isolation: isolate;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    padding: 36px 24px;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    padding: clamp(16px, 3vh, 32px) 24px;
     background: var(--aeth-auth-page-bg);
     color: var(--aeth-auth-text);
 
     @media (max-width: 639px) {
-        padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+        padding: max(14px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    }
+
+    @media (max-height: 620px) {
+        padding: max(10px, env(safe-area-inset-top)) 16px max(10px, env(safe-area-inset-bottom));
     }
 `;
 
@@ -102,6 +121,9 @@ const OrbOne = styled.div`
     );
     filter: blur(72px);
     opacity: 0.55;
+    pointer-events: none;
+    will-change: transform;
+    backface-visibility: hidden;
     animation: ${drift} 16s ease-in-out infinite alternate;
 
     @media (max-width: 639px) {
@@ -128,6 +150,9 @@ const OrbTwo = styled.div`
     background: radial-gradient(circle at 60% 40%, var(--aeth-orb-cyan), var(--aeth-orb-navy) 62%, transparent 74%);
     filter: blur(84px);
     opacity: 0.48;
+    pointer-events: none;
+    will-change: transform;
+    backface-visibility: hidden;
     animation: ${drift} 20s 1s ease-in-out infinite alternate-reverse;
 
     @media (max-width: 639px) {
@@ -149,13 +174,19 @@ const Shell = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
     width: 100%;
     max-width: 440px;
-    animation: ${rise} 550ms ease both;
+    max-height: 100%;
+    will-change: transform, opacity;
+    animation: ${rise} 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 
     @media (max-width: 639px) {
-        gap: 18px;
+        gap: 16px;
+    }
+
+    @media (max-height: 680px) {
+        gap: 12px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -273,19 +304,28 @@ const Card = styled.div`
     }
 
     @media (max-width: 639px) {
-        padding: 28px 22px 24px;
+        padding: 26px 22px 22px;
         border-radius: 24px;
     }
 
+    @media (max-height: 680px) {
+        padding: 24px 24px 20px;
+        border-radius: 22px;
+    }
+
     @media (max-width: 360px) {
-        padding: 24px 18px 22px;
+        padding: 22px 18px 20px;
     }
 `;
 
 const CardHeader = styled.div`
     position: relative;
     z-index: 1;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
+
+    @media (max-height: 680px) {
+        margin-bottom: 16px;
+    }
 `;
 
 const CardEyebrow = styled.div`
@@ -538,7 +578,7 @@ const LoginFormContainer = forwardRef<HTMLFormElement, Props>(
 
         return (
             <Page>
-                <HideRecaptchaBadge />
+                <AuthGlobalStyles />
                 <Backdrop />
                 <GridOverlay />
                 <OrbOne />

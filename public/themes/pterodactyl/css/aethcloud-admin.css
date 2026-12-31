@@ -7,6 +7,8 @@
 html {
     min-height: 100%;
     background: var(--aeth-bg) !important;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
 }
 
 html,
@@ -14,14 +16,24 @@ body,
 body.hold-transition {
     background-color: var(--aeth-bg) !important;
     color: var(--aeth-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
 body.hold-transition {
     min-height: 100%;
+    overflow-x: hidden;
     background-image: var(--aeth-page-backdrop) !important;
     background-size: auto, auto, auto, 48px 48px, 48px 48px !important;
     background-attachment: fixed !important;
     font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+@media (max-width: 1024px) {
+    body.hold-transition {
+        background-attachment: scroll !important;
+    }
 }
 
 .wrapper,
@@ -141,8 +153,10 @@ pre {
     background: var(--aeth-nav-bg) !important;
     border-bottom: 1px solid var(--aeth-nav-border);
     box-shadow: var(--aeth-nav-shadow) !important;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transform: translateZ(0);
+    backface-visibility: hidden;
 }
 
 .fixed .main-header {
@@ -294,6 +308,9 @@ pre {
     background: var(--aeth-nav-bg) !important;
     border-right: 1px solid var(--aeth-nav-border);
     box-shadow: var(--aeth-nav-shadow);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
 }
 
 .skin-blue .sidebar-menu > li.header,
@@ -356,12 +373,20 @@ pre {
 }
 
 /* Content chrome */
+@keyframes aethContentEnter {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
 .content-wrapper,
 .right-side {
-    background-color: var(--aeth-bg) !important;
-    background-image: var(--aeth-page-backdrop) !important;
-    background-size: auto, auto, auto, 48px 48px, 48px 48px !important;
-    background-attachment: fixed !important;
+    background: transparent !important;
     color: var(--aeth-text) !important;
 }
 
@@ -369,10 +394,12 @@ pre {
 section.content {
     background: transparent !important;
     color: var(--aeth-text) !important;
+    animation: aethContentEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .content-header {
     background: transparent !important;
+    animation: aethContentEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .content-header > h1 {
@@ -420,11 +447,12 @@ section.content {
     background: var(--aeth-card-bg);
     box-shadow: var(--aeth-card-shadow) !important;
     color: var(--aeth-text);
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+    backface-visibility: hidden;
 }
 
 .box:hover {
-    transform: translateY(-2px);
+    transform: translate3d(0, -2px, 0);
     border-color: var(--aeth-card-border-hover);
     box-shadow: var(--aeth-card-shadow-hover) !important;
 }
@@ -518,10 +546,11 @@ section.content {
     box-shadow: var(--aeth-card-shadow) !important;
     color: var(--aeth-text);
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+    backface-visibility: hidden;
 }
 
 .small-box:hover {
-    transform: translateY(-3px);
+    transform: translate3d(0, -3px, 0);
     border-color: var(--aeth-card-border-hover);
     box-shadow: var(--aeth-card-shadow-hover) !important;
     color: var(--aeth-text);
@@ -681,10 +710,11 @@ section.content {
     box-shadow: var(--aeth-card-shadow) !important;
     color: var(--aeth-text-heading);
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+    backface-visibility: hidden;
 }
 
 .info-box:hover {
-    transform: translateY(-3px);
+    transform: translate3d(0, -3px, 0);
     border-color: var(--aeth-card-border-hover);
     box-shadow: var(--aeth-card-shadow-hover) !important;
 }
@@ -3588,6 +3618,16 @@ button.list-group-item:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .content,
+    section.content,
+    .content-header {
+        animation: none;
+    }
+
     .box,
     .nav-tabs-custom,
     .small-box,

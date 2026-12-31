@@ -45,6 +45,8 @@
     height: 170px;
     scale: var(--a3d-scale, 1);
     transform-style: preserve-3d;
+    will-change: transform, translate;
+    backface-visibility: hidden;
     opacity: 0.62;
     animation: aeth3dFloat 9s ease-in-out infinite alternate;
 }
