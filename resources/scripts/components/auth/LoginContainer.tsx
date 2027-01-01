@@ -144,6 +144,20 @@ const OptionButton = styled.button`
         box-shadow: 0 0 0 4px var(--aeth-focus-ring), var(--aeth-auth-field-shadow);
     }
 
+    &:disabled {
+        opacity: 0.65;
+        cursor: progress;
+    }
+
+    &:disabled,
+    &:disabled:hover {
+        transform: none;
+        border-color: var(--aeth-auth-field-border);
+        background: var(--aeth-auth-field-bg);
+        color: var(--aeth-auth-field-text);
+        box-shadow: var(--aeth-auth-field-shadow);
+    }
+
     & > svg {
         width: 16px;
         height: 16px;
@@ -156,6 +170,11 @@ const OptionButton = styled.button`
     &:hover > svg {
         opacity: 0.85;
         transform: translateX(2px);
+    }
+
+    &:disabled > svg {
+        opacity: 0.45;
+        transform: none;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -303,10 +322,15 @@ const LoginContainer = ({ location }: RouteComponentProps) => {
 
     const handleStartOtp = () => {
         setOtpStage('request');
+        setOtpCode('');
         setOtpError(null);
     };
 
     const handleRequestOtp = async () => {
+        if (otpBusy) {
+            return;
+        }
+
         if (otpEmail.trim() === '') {
             setOtpError('Please enter your email address.');
             return;
@@ -323,6 +347,7 @@ const LoginContainer = ({ location }: RouteComponentProps) => {
                 return;
             }
 
+            setOtpCode('');
             setOtpStage('verify');
         } catch (error) {
             setOtpError(httpErrorToHuman(error) || 'We could not start the email sign-in. Please try again.');
@@ -332,7 +357,13 @@ const LoginContainer = ({ location }: RouteComponentProps) => {
     };
 
     const handleVerifyOtp = async () => {
-        if (otpCode.trim() === '') {
+        if (otpBusy) {
+            return;
+        }
+
+        const code = otpCode.trim();
+
+        if (!/^\d{6}$/.test(code)) {
             setOtpError('Please enter the 6-digit code from your email.');
             return;
         }
@@ -341,15 +372,15 @@ const LoginContainer = ({ location }: RouteComponentProps) => {
         setOtpError(null);
 
         try {
-            const response = await verifyOtp(otpEmail.trim(), otpCode.trim());
+            const response = await verifyOtp(otpEmail.trim(), code);
 
             if (response.complete) {
-                window.location = response.intended || '/';
+                window.location.href = response.intended || '/';
                 return;
             }
 
             if (response.confirmationToken) {
-                window.location = `${response.intended || '/auth/login/checkpoint'}?token=${encodeURIComponent(response.confirmationToken)}`;
+                window.location.href = `${response.intended || '/auth/login/checkpoint'}?token=${encodeURIComponent(response.confirmationToken)}`;
                 return;
             }
 
@@ -369,6 +400,7 @@ const LoginContainer = ({ location }: RouteComponentProps) => {
                     subtitle={`Continue with a social account to access ${siteName}. New accounts are created automatically after your email is verified.`}
                 >
                     {errorMessage ? <ErrorBanner role={'alert'}>{errorMessage}</ErrorBanner> : null}
+                    {otpError ? <ErrorBanner role={'alert'}>{otpError}</ErrorBanner> : null}
                     {otpStage === 'idle' ? (
                         <>
                             {providers.length > 0 ? (
@@ -409,13 +441,27 @@ const LoginContainer = ({ location }: RouteComponentProps) => {
                                 placeholder="Email"
                                 value={otpEmail}
                                 onChange={(event) => setOtpEmail(event.target.value)}
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Enter' && !otpBusy) {
+                                        event.preventDefault();
+                                        handleRequestOtp();
+                                    }
+                                }}
                                 autoComplete="email"
                             />
-                            <OptionButton type="button" onClick={handleRequestOtp}>
-                                <span>Continue</span>
+                            <OptionButton type="button" onClick={handleRequestOtp} disabled={otpBusy}>
+                                <span>Confirm</span>
                                 <ArrowRightIcon />
                             </OptionButton>
-                            <BackButton type="button" onClick={() => setOtpStage('idle')}>Back</BackButton>
+                            <BackButton
+                                type="button"
+                                onClick={() => {
+                                    setOtpStage('idle');
+                                    setOtpError(null);
+                                }}
+                            >
+                                Back
+                            </BackButton>
                         </FormStack>
                     ) : (
                         <FormStack>
@@ -425,17 +471,32 @@ const LoginContainer = ({ location }: RouteComponentProps) => {
                                 maxLength={6}
                                 placeholder="6-digit code"
                                 value={otpCode}
-                                onChange={(event) => setOtpCode(event.target.value)}
+                                onChange={(event) => setOtpCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Enter' && !otpBusy) {
+                                        event.preventDefault();
+                                        handleVerifyOtp();
+                                    }
+                                }}
+                                autoComplete="one-time-code"
                             />
                             <p style={{ margin: '0 0 2px' }}>Enter the 6-digit code sent to your email.</p>
                             <OptionButton type="button" onClick={handleVerifyOtp} disabled={otpBusy}>
                                 <span>Confirm</span>
                                 <ArrowRightIcon />
                             </OptionButton>
-                            <BackButton type="button" onClick={() => setOtpStage('request')}>Back</BackButton>
+                            <BackButton
+                                type="button"
+                                onClick={() => {
+                                    setOtpStage('request');
+                                    setOtpCode('');
+                                    setOtpError(null);
+                                }}
+                            >
+                                Back
+                            </BackButton>
                         </FormStack>
                     )}
-                    {otpError ? <ErrorBanner role={'alert'}>{otpError}</ErrorBanner> : null}
                     <Hint>
                         One account works with every enabled provider. Use any provider with the same verified email
                         address to sign in or link an existing account.

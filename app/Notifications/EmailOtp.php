@@ -5,6 +5,7 @@ namespace Pterodactyl\Notifications;
 use Pterodactyl\Models\User;
 use Illuminate\Bus\Queueable;
 use Pterodactyl\Support\BrandedMail;
+use Illuminate\Queue\SerializesModels;
 use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -12,6 +13,7 @@ use Illuminate\Notifications\Messages\MailMessage;
 class EmailOtp extends Notification implements ShouldQueue
 {
     use Queueable;
+    use SerializesModels;
 
     /**
      * Create a new notification instance.

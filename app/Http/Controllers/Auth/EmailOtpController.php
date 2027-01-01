@@ -110,9 +110,14 @@ class EmailOtpController extends Controller
         }
 
         $email = trim($email);
+        $code = trim($code);
 
         if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             return $this->error('invalid_email', 'Please enter a valid email address.');
+        }
+
+        if (!preg_match('/^\d{6}$/', $code)) {
+            return $this->error('otp_invalid', 'Please enter the 6-digit code from your email.');
         }
 
         $user = $this->findUser($email);
