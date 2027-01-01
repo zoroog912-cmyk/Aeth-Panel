@@ -36,6 +36,9 @@ class AssetComposer
                 'siteKey' => config('recaptcha.website_key') ?? '',
             ],
             'socialProviders' => SocialProviders::browserMetadata(),
+            'emailOtp' => [
+                'enabled' => filter_var(config('auth.email_otp.enabled', false), FILTER_VALIDATE_BOOLEAN),
+            ],
         ]);
     }
 }

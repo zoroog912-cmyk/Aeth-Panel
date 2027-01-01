@@ -31,6 +31,9 @@ export interface SiteSettings {
     locale: string;
     themes?: SiteThemes;
     socialProviders?: SocialProvider[];
+    emailOtp?: {
+        enabled: boolean;
+    };
     recaptcha: {
         enabled: boolean;
         siteKey: string;

@@ -166,6 +166,54 @@
 
         <div class="row">
             <div class="col-xs-12">
+                <div class="box aeth-auth-otp">
+                    <div class="box-header with-border aeth-auth-provider__header">
+                        <div class="aeth-auth-provider__identity">
+                            <span class="aeth-auth-provider__icon" style="--provider-color: var(--aeth-accent-border);">
+                                <i class="fa fa-envelope" aria-hidden="true"></i>
+                            </span>
+                            <div>
+                                <h3 class="box-title">Email OTP sign-in</h3>
+                                <p class="text-muted no-margin">Sign in with a 6-digit code sent to your email.</p>
+                            </div>
+                        </div>
+                        <div class="aeth-auth-provider__controls">
+                            <label class="aeth-auth-switch" for="auth-email-otp-enabled">
+                                <input type="hidden" name="auth:email_otp:enabled" value="0" />
+                                <input
+                                    type="checkbox"
+                                    id="auth-email-otp-enabled"
+                                    name="auth:email_otp:enabled"
+                                    value="1"
+                                    @if(filter_var(old("auth:email_otp:enabled", $emailOtpEnabled ? '1' : '0'), FILTER_VALIDATE_BOOLEAN)) checked @endif
+                                    data-auth-toggle
+                                />
+                                <span class="aeth-auth-switch__track" aria-hidden="true">
+                                    <span class="aeth-auth-switch__thumb"></span>
+                                </span>
+                                <span class="aeth-auth-switch__label">Enabled</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="box-body">
+                        <p class="text-muted no-margin">
+                            When enabled, the sign-in screen shows a "Login with OTP" option. Enter your email, a
+                            6-digit code is emailed, and the code is valid for 1 hour. It can only be used once,
+                            and no new code is sent during that hour.
+                        </p>
+                        @if(!$smtpConfigured)
+                            <div class="alert alert-warning">
+                                <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                                SMTP is not configured, so the OTP email cannot be sent.
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12">
                 <div class="box">
                     <div class="box-body">
                         <p class="text-muted no-margin">

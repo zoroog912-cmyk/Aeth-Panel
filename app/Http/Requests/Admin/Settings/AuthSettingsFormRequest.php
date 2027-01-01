@@ -21,6 +21,8 @@ class AuthSettingsFormRequest extends AdminFormRequest
             $rules["services:$provider:client_secret"] = ['nullable', 'string', 'max:255'];
         }
 
+        $rules['auth:email_otp:enabled'] = ['required', 'boolean'];
+
         return $rules;
     }
 
@@ -74,6 +76,14 @@ class AuthSettingsFormRequest extends AdminFormRequest
     }
 
     /**
+     * Determine whether the email OTP sign-in option is being enabled by this request.
+     */
+    public function otpLoginEnabled(): bool
+    {
+        return filter_var($this->input('auth:email_otp:enabled', false), FILTER_VALIDATE_BOOLEAN);
+    }
+
+    /**
      * Keep the existing secret when the secret field is left blank.
      */
     public function normalize(?array $only = null): array
@@ -111,6 +121,8 @@ class AuthSettingsFormRequest extends AdminFormRequest
             $attributes["services:$provider:client_id"] = "{$name} Client ID";
             $attributes["services:$provider:client_secret"] = "{$name} Client Secret";
         }
+
+        $attributes['auth:email_otp:enabled'] = 'Email OTP sign-in';
 
         return $attributes;
     }

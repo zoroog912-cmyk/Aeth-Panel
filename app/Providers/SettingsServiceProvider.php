@@ -29,6 +29,7 @@ class SettingsServiceProvider extends ServiceProvider
         'recaptcha:enabled',
         'recaptcha:secret_key',
         'recaptcha:website_key',
+        'auth:email_otp:enabled',
         'services:google:enabled',
         'services:google:client_id',
         'services:google:client_secret',

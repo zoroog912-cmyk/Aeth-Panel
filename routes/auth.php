@@ -38,6 +38,10 @@ Route::middleware(['throttle:authentication'])->group(function () {
 
     // Two-factor authentication checkpoint for social sign-ins.
     Route::post('/login/checkpoint', Auth\LoginCheckpointController::class)->name('auth.login-checkpoint');
+
+    // Email OTP sign-in endpoints (Login with OTP).
+    Route::post('/otp/request', [Auth\EmailOtpController::class, 'request'])->name('auth.otp.request');
+    Route::post('/otp/verify', [Auth\EmailOtpController::class, 'verify'])->name('auth.otp.verify');
 });
 
 // Remove the guest middleware and apply the authenticated middleware to this endpoint,
