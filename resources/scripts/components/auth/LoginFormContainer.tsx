@@ -196,6 +196,7 @@ const Shell = styled.div`
 
 const Brand = styled.div`
     display: flex;
+    flex: none;
     align-items: center;
     gap: 12px;
 `;
@@ -271,9 +272,22 @@ const BrandTagline = styled.div`
 
 const Card = styled.div`
     position: relative;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 0;
     width: 100%;
     padding: 36px 34px 32px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--aeth-auth-divider) transparent;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: var(--aeth-auth-divider);
+    }
     border-radius: 26px;
     border: 1px solid var(--aeth-auth-card-border);
     background: var(--aeth-auth-card-bg);
@@ -385,6 +399,7 @@ const FormContainer = styled.div`
 
 const Footer = styled.footer`
     display: flex;
+    flex: none;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;

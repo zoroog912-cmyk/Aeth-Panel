@@ -70,6 +70,7 @@ Route::group(['prefix' => 'settings'], function () {
     Route::get('/profile', [Admin\Settings\ProfileController::class, 'index'])->name('admin.settings.profile');
     Route::get('/theme', [Admin\Settings\ThemeController::class, 'index'])->name('admin.settings.theme');
     Route::get('/auth', [Admin\Settings\AuthController::class, 'index'])->name('admin.settings.auth');
+    Route::get('/otp', [Admin\Settings\OtpController::class, 'index'])->name('admin.settings.otp');
     Route::get('/mail', [Admin\Settings\MailController::class, 'index'])->name('admin.settings.mail');
     Route::get('/advanced', [Admin\Settings\AdvancedController::class, 'index'])->name('admin.settings.advanced');
 
@@ -79,6 +80,7 @@ Route::group(['prefix' => 'settings'], function () {
     Route::patch('/profile', [Admin\Settings\ProfileController::class, 'update']);
     Route::patch('/theme', [Admin\Settings\ThemeController::class, 'update']);
     Route::patch('/auth', [Admin\Settings\AuthController::class, 'update']);
+    Route::patch('/otp', [Admin\Settings\OtpController::class, 'update']);
     Route::patch('/mail', [Admin\Settings\MailController::class, 'update']);
     Route::patch('/advanced', [Admin\Settings\AdvancedController::class, 'update']);
 });

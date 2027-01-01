@@ -34,7 +34,6 @@ class AuthController extends Controller
         return view('admin.settings.auth', [
             'providers' => SocialProviders::adminMetadata(),
             'smtpConfigured' => BrandedMail::smtpConfigured(),
-            'emailOtpEnabled' => filter_var(config('auth.email_otp.enabled', false), FILTER_VALIDATE_BOOLEAN),
         ]);
     }
 
@@ -75,11 +74,6 @@ class AuthController extends Controller
                 $this->settings->set('settings::' . $secretKey, $secret);
             }
         }
-
-        $this->settings->set(
-            'settings::auth:email_otp:enabled',
-            $request->otpLoginEnabled() ? 'true' : 'false'
-        );
 
         $this->kernel->call('queue:restart');
         $this->alert->success('Social authentication settings have been updated successfully.')->flash();

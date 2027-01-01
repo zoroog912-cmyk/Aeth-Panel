@@ -10,6 +10,7 @@
                     <li @if($activeTab === 'profile')class="active"@endif><a href="{{ route('admin.settings.profile') }}">Profile</a></li>
                     <li @if($activeTab === 'theme')class="active"@endif><a href="{{ route('admin.settings.theme') }}">Theme</a></li>
                     <li @if($activeTab === 'auth')class="active"@endif><a href="{{ route('admin.settings.auth') }}">Auth</a></li>
+                    <li @if($activeTab === 'otp')class="active"@endif><a href="{{ route('admin.settings.otp') }}">Email OTP</a></li>
                     <li @if($activeTab === 'mail')class="active"@endif><a href="{{ route('admin.settings.mail') }}">Mail</a></li>
                     <li @if($activeTab === 'advanced')class="active"@endif><a href="{{ route('admin.settings.advanced') }}">Advanced</a></li>
                 </ul>
