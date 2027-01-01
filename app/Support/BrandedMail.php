@@ -4,10 +4,17 @@ namespace Pterodactyl\Support;
 
 use Throwable;
 use Pterodactyl\Models\User;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Notifications\Notification;
 
 class BrandedMail
 {
+    /**
+     * Maximum number of login alert emails that may be sent to a single user
+     * within one calendar day.
+     */
+    public const LOGIN_ALERT_DAILY_LIMIT = 3;
+
     /**
      * Determine whether outgoing SMTP mail has been configured for this panel.
      */
@@ -54,6 +61,38 @@ class BrandedMail
         } catch (Throwable $exception) {
             report($exception);
         }
+    }
+
+    /**
+     * Queue a sign-in alert email at most three times per user per day.
+     *
+     * OTP codes and welcome emails are intentionally sent through notify()
+     * instead so they are never affected by this daily login alert limit.
+     */
+    public static function notifyLoginAlert(User $user, Notification $notification): void
+    {
+        if (!self::smtpConfigured()) {
+            return;
+        }
+
+        $key = sprintf(
+            'auth:login-alert:%s:%s',
+            $user->getKey(),
+            now()->toDateString()
+        );
+
+        try {
+            if (RateLimiter::tooManyAttempts($key, self::LOGIN_ALERT_DAILY_LIMIT)) {
+                return;
+            }
+
+            RateLimiter::hit($key, 86400);
+        } catch (Throwable $exception) {
+            // Never block sign-in if the cache/rate limiter backend is unavailable.
+            report($exception);
+        }
+
+        self::notify($user, $notification);
     }
 
     /**

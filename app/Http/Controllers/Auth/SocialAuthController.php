@@ -102,7 +102,7 @@ class SocialAuthController extends Controller
             if ($result['created']) {
                 BrandedMail::notify($user, new AccountCreated($user, $provider));
             } else {
-                BrandedMail::notify($user, new SocialLoginNotification($user, $provider, $request->ip()));
+                BrandedMail::notifyLoginAlert($user, new SocialLoginNotification($user, $provider, $request->ip()));
             }
 
             if ($user->use_totp) {
