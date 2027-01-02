@@ -587,9 +587,11 @@ export const AuthButton = ({ children, isLoading = false, disabled, type = 'subm
 
 const LoginFormContainer = forwardRef<HTMLFormElement, Props>(
     ({ title, subtitle, eyebrow, children, ...props }, ref) => {
-        const siteName = useStoreState((state: ApplicationStore) => state.settings.data?.name) || 'AethCloud';
+        const siteName = useStoreState((state: ApplicationStore) => state.settings.data?.name) || 'Krypton Hosting';
         const tagline = useStoreState((state: ApplicationStore) => state.settings.data?.tagline) || '';
-        const logoUrl = useStoreState((state: ApplicationStore) => state.settings.data?.logoUrl);
+        const logoUrl =
+            useStoreState((state: ApplicationStore) => state.settings.data?.logoUrl) ||
+            '/images/branding/krypton-hosting-logo.png';
 
         return (
             <Page>

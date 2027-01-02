@@ -95,8 +95,26 @@ class SettingsServiceProvider extends ServiceProvider
             return;
         }
 
+        $legacyNames = ['', 'pterodactyl', 'pterodactyl panel', 'aethcloud', 'aethcloud panel', 'aeth cloud'];
+        $brandAssetKeys = ['profile:logo_url', 'profile:favicon_url', 'profile:og_image_url'];
+
         foreach ($this->keys as $key) {
-            $value = array_get($values, 'settings::' . $key, $config->get(str_replace(':', '.', $key)));
+            $configKey = str_replace(':', '.', $key);
+            $default = $config->get($configKey);
+            $value = array_get($values, 'settings::' . $key, $default);
+
+            if (in_array($key, $brandAssetKeys, true)) {
+                $normalized = strtolower(trim((string) $value));
+                if ($normalized === '' || ($key === 'profile:og_image_url' && $normalized === '/og-aethcloud.png')) {
+                    $value = $default;
+                }
+            }
+
+            if ($key === 'app:name' && in_array(strtolower(trim((string) $value)), $legacyNames, true)) {
+                $configuredName = trim((string) $default);
+                $value = in_array(strtolower($configuredName), $legacyNames, true) ? 'Krypton Hosting' : $default;
+            }
+
             if (in_array($key, self::$encrypted)) {
                 try {
                     $value = $encrypter->decrypt($value);
@@ -122,7 +140,15 @@ class SettingsServiceProvider extends ServiceProvider
                     $value = null;
             }
 
-            $config->set(str_replace(':', '.', $key), $value);
+            if ($key === 'mail:from:name' && in_array(strtolower(trim((string) $value)), $legacyNames, true)) {
+                $value = $config->get('app.name') ?: 'Krypton Hosting';
+            }
+
+            $config->set($configKey, $value);
+        }
+
+        if (in_array(strtolower(trim((string) $config->get('mail.from.name'))), $legacyNames, true)) {
+            $config->set('mail.from.name', $config->get('app.name') ?: 'Krypton Hosting');
         }
     }
 

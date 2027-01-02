@@ -9,6 +9,8 @@ import styled, { css } from 'styled-components/macro';
 import MessageBox from '@/components/MessageBox';
 import { useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useStoreState } from 'easy-peasy';
+import { ApplicationStore } from '@/state';
 import { useThemeMode } from '@/themeMode';
 import { getThemeIcon } from '@/themeIcons';
 
@@ -142,11 +144,12 @@ const ActiveTag = styled.span`
 
 const AppearanceSettings = () => {
     const { theme, setTheme, themes } = useThemeMode();
+    const siteName = useStoreState((state: ApplicationStore) => state.settings.data?.name) || 'Krypton Hosting';
 
     return (
         <div>
             <p css={tw`text-sm text-neutral-300 mb-4`}>
-                Choose how AethCloud looks. Your selection is saved to your account and follows you across devices.
+                Choose how {siteName} looks. Your selection is saved to your account and follows you across devices.
             </p>
             <AppearanceGrid role={'group'} aria-label={'Color theme'}>
                 {themes.map((preset) => {

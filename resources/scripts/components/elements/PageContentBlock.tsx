@@ -3,6 +3,8 @@ import ContentContainer from '@/components/elements/ContentContainer';
 import { CSSTransition } from 'react-transition-group';
 import tw from 'twin.macro';
 import FlashMessageRender from '@/components/FlashMessageRender';
+import { useStoreState } from 'easy-peasy';
+import { ApplicationStore } from '@/state';
 
 export interface PageContentBlockProps {
     title?: string;
@@ -11,6 +13,8 @@ export interface PageContentBlockProps {
 }
 
 const PageContentBlock: React.FC<PageContentBlockProps> = ({ title, showFlashKey, className, children }) => {
+    const siteName = useStoreState((state: ApplicationStore) => state.settings.data?.name) || 'Krypton Hosting';
+
     useEffect(() => {
         if (title) {
             document.title = title;
@@ -26,15 +30,7 @@ const PageContentBlock: React.FC<PageContentBlockProps> = ({ title, showFlashKey
                 </ContentContainer>
                 <ContentContainer css={tw`mb-4`}>
                     <p css={tw`text-center text-neutral-500 text-xs tracking-wide`}>
-                        <a
-                            rel={'noopener nofollow noreferrer'}
-                            href={'https://pterodactyl.io'}
-                            target={'_blank'}
-                            css={tw`no-underline text-neutral-400 hover:text-blue-300 transition-colors duration-150`}
-                        >
-                            Pterodactyl&reg;
-                        </a>
-                        &nbsp;&copy; 2015 - {new Date().getFullYear()} &middot; AethCloud
+                        &copy; 2015 - {new Date().getFullYear()} &middot; {siteName}
                     </p>
                 </ContentContainer>
             </>

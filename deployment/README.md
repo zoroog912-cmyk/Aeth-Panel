@@ -1,4 +1,4 @@
-# Pterodactyl v1 Deployment Scripts
+# Krypton Hosting Panel Deployment Scripts (Pterodactyl v1)
 
 These scripts install and update the official Pterodactyl v1 panel on Ubuntu
 22.04/24.04 or Debian 12/13. Run them as root.
@@ -66,8 +66,8 @@ on first run so it can still update and roll back.
 
 ## Updater notes
 
-- Keep this whole AethCloud project in your own GitHub repository (including
-  `deployment/`, the AethCloud views, and `public/og-aethcloud.png`) and point
+- Keep this whole Krypton Hosting project in your own GitHub repository (including
+  `deployment/`, the Krypton Hosting views, and `public/og-krypton-hosting.png`) and point
   the updater at that repository and branch. Upload the current
   `deployment/updater.sh` to the server once before the first update from your
   repository so the server uses this version.
@@ -91,8 +91,8 @@ on first run so it can still update and roll back.
 
 ## Discord link preview
 
-The public panel pages include Open Graph/Twitter metadata with the AethCloud
-description and the 1200x630 preview image at `/og-aethcloud.png`.
+The public panel pages include Open Graph/Twitter metadata with the Krypton Hosting
+description and the 1200x630 preview image at `/og-krypton-hosting.png`.
 `public/robots.txt` allows Discord's crawler to read the page while keeping
 other crawlers blocked. No frontend rebuild is needed for these metadata
 changes; if an existing installation still serves cached views, run

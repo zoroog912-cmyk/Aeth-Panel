@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Pterodactyl v1 Panel Installer (Ubuntu 22.04/24.04, Debian 12+)
+# Krypton Hosting Panel Installer (Pterodactyl v1, Ubuntu 22.04/24.04, Debian 12+)
 #
 # Interactive installer that asks for everything needed to deploy the panel:
 #   - Panel URL and HTTPS (Let's Encrypt, existing certificate, self-signed)
@@ -95,7 +95,7 @@ MAIL_USERNAME=""
 MAIL_PASSWORD=""
 MAIL_ENCRYPTION="tls"
 MAIL_FROM_ADDRESS=""
-MAIL_FROM_NAME="Pterodactyl Panel"
+MAIL_FROM_NAME="Krypton Hosting"
 
 SETTINGS_UI_ENABLED="true"
 TELEMETRY_ENABLED="false"
@@ -126,7 +126,7 @@ die()   { error "$*"; exit 1; }
 
 usage() {
     cat <<'EOF'
-Pterodactyl v1 Panel Installer
+Krypton Hosting Panel Installer (Pterodactyl v1)
 
 Usage:
   sudo bash deployment/installer.sh
@@ -359,7 +359,7 @@ sql_escape() {
 # Collect configuration
 # =============================================================================
 CURRENT_STEP="collecting configuration"
-printf '\n%sPterodactyl v1 Panel Installer%s\n' "${C_BLUE}" "${C_RESET}"
+printf '\n%sKrypton Hosting Panel Installer (Pterodactyl v1)%s\n' "${C_BLUE}" "${C_RESET}"
 printf 'Answer the prompts below. Press Enter to accept the value shown in brackets.\n'
 
 step "Panel URL and HTTPS"
@@ -667,7 +667,7 @@ if confirm "Configure SMTP email sending now?" "y"; then
         warn "Enter a valid email address."
     done
     while true; do
-        prompt_value MAIL_FROM_NAME "Mail from name" "Pterodactyl Panel"
+        prompt_value MAIL_FROM_NAME "Mail from name" "Krypton Hosting"
         if [[ -n "${MAIL_FROM_NAME}" ]]; then
             break
         fi
@@ -687,7 +687,7 @@ else
         fi
         warn "Enter a valid email address."
     done
-    prompt_value MAIL_FROM_NAME "Mail from name" "Pterodactyl Panel"
+    prompt_value MAIL_FROM_NAME "Mail from name" "Krypton Hosting"
     info "SMTP is disabled; mail will be written to the panel log until configured."
 fi
 
@@ -1079,6 +1079,7 @@ step "Configuring application environment (.env)"
 CURRENT_STEP="configuring .env"
 cd "${INSTALL_DIR}"
 
+set_env_value APP_NAME "Krypton Hosting"
 set_env_value APP_ENV production
 set_env_value APP_DEBUG false
 
@@ -1673,7 +1674,7 @@ ok "PHP-FPM ${PHP_FPM_SERVICE} is active; Nginx is active."
 
 CURRENT_STEP="finished"
 printf '\n%s============================================================%s\n' "${C_GREEN}" "${C_RESET}"
-printf '%s Pterodactyl panel installed successfully%s\n' "${C_GREEN}" "${C_RESET}"
+printf '%s Krypton Hosting panel installed successfully%s\n' "${C_GREEN}" "${C_RESET}"
 printf '%s============================================================%s\n' "${C_GREEN}" "${C_RESET}"
 cat <<EOF
   Panel URL:      ${PANEL_URL}

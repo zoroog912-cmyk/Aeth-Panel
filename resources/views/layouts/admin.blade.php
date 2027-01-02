@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 @php
-    $appName = config('app.name');
-    if (!$appName || $appName === 'Pterodactyl') {
-        $appName = 'AethCloud';
+    $appName = trim((string) config('app.name'));
+    if (!$appName || in_array(strtolower($appName), ['pterodactyl', 'pterodactyl panel', 'aethcloud', 'aethcloud panel', 'aeth cloud'], true)) {
+        $appName = 'Krypton Hosting';
     }
+    $appLogo = trim((string) config('profile.logo_url')) ?: trim((string) config('profile.default_logo_url', '/images/branding/krypton-hosting-logo.png'));
     $themePresets = \Pterodactyl\Support\ThemePresets::browserMetadata();
     $defaultTheme = \Pterodactyl\Support\ThemePresets::default();
     $userTheme = \Pterodactyl\Support\ThemePresets::resolve(Auth::check() ? Auth::user()->theme : null);
@@ -47,7 +48,7 @@
             <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
             <link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
             <link rel="manifest" href="/favicons/manifest.json">
-            <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#bc6e3c">
+            <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#ec8dec">
             <link rel="shortcut icon" href="/favicons/favicon.ico">
             <meta name="msapplication-config" content="/favicons/browserconfig.xml">
         @endif
@@ -78,8 +79,8 @@
         <div class="wrapper">
             <header class="main-header">
                 <a href="{{ route('index') }}" class="logo">
-                    @if(trim((string) config('profile.logo_url')))
-                        <img src="{{ trim((string) config('profile.logo_url')) }}" alt="" class="aeth-admin-logo-image">
+                    @if($appLogo)
+                        <img src="{{ $appLogo }}" alt="" class="aeth-admin-logo-image">
                     @endif
                     <span>{{ $appName }}</span>
                 </a>
@@ -217,7 +218,7 @@
                     <strong><i class="fa fa-fw {{ $appIsGit ? 'fa-git-square' : 'fa-code-fork' }}"></i></strong> {{ $appVersion }}<br />
                     <strong><i class="fa fa-fw fa-clock-o"></i></strong> {{ round(microtime(true) - LARAVEL_START, 3) }}s
                 </div>
-                Copyright &copy; 2015 - {{ date('Y') }} <a href="https://pterodactyl.io/">Pterodactyl Software</a>.
+                Copyright &copy; 2015 - {{ date('Y') }} {{ $appName }}.
             </footer>
         </div>
         @section('footer-scripts')

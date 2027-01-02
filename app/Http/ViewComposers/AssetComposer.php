@@ -21,11 +21,21 @@ class AssetComposer
      */
     public function compose(View $view): void
     {
+        $appName = trim((string) config('app.name')) ?: 'Krypton Hosting';
+        if (in_array(strtolower($appName), ['pterodactyl', 'pterodactyl panel', 'aethcloud', 'aethcloud panel', 'aeth cloud'], true)) {
+            $appName = 'Krypton Hosting';
+        }
+
+        $logoUrl = trim((string) config('profile.logo_url'));
+        if ($logoUrl === '') {
+            $logoUrl = trim((string) config('profile.default_logo_url', '/images/branding/krypton-hosting-logo.png'));
+        }
+
         $view->with('asset', $this->assetHashService);
         $view->with('siteConfiguration', [
-            'name' => config('app.name') ?? 'Pterodactyl',
+            'name' => $appName,
             'tagline' => (string) config('profile.tagline', ''),
-            'logoUrl' => config('profile.logo_url') ?: null,
+            'logoUrl' => $logoUrl ?: null,
             'locale' => config('app.locale') ?? 'en',
             'themes' => [
                 'enabled' => ThemePresets::browserMetadata(),

@@ -2,5 +2,5 @@ User-agent: Discordbot
 Allow: /
 
 User-agent: *
-Allow: /og-aethcloud.png
+Allow: /og-krypton-hosting.png
 Disallow: /

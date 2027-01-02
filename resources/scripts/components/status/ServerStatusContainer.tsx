@@ -211,6 +211,7 @@ const LogoMark = styled.span`
     width: 44px;
     height: 44px;
     border-radius: 13px;
+    overflow: hidden;
     background: var(--aeth-logo-bg);
     color: var(--aeth-logo-color);
     box-shadow: var(--aeth-logo-shadow);
@@ -219,6 +220,13 @@ const LogoMark = styled.span`
     svg {
         width: 26px;
         height: 26px;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
 
     ${Brand}:hover & {
@@ -1051,6 +1059,11 @@ const getStateMeta = (status: PublicServerStatus): { tone: Tone; badge: string; 
 const ServerStatusContainer = () => {
     const { uuid } = useParams<{ uuid?: string }>();
     const isAuthenticated = useStoreState((state: ApplicationStore) => !!state.user.data?.uuid);
+    const siteName = useStoreState((state: ApplicationStore) => state.settings.data?.name) || 'Krypton Hosting';
+    const tagline = useStoreState((state: ApplicationStore) => state.settings.data?.tagline) || '';
+    const logoUrl =
+        useStoreState((state: ApplicationStore) => state.settings.data?.logoUrl) ||
+        '/images/branding/krypton-hosting-logo.png';
 
     const [status, setStatus] = useState<PublicServerStatus | null>(null);
     const [loading, setLoading] = useState(true);
@@ -1067,8 +1080,10 @@ const ServerStatusContainer = () => {
     const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
     useEffect(() => {
-        document.title = status ? `${status.name} • Server Status | AethCloud` : 'Server Status | AethCloud';
-    }, [status?.name]);
+        document.title = status
+            ? `${status.name} • Server Status | ${siteName}`
+            : `Server Status | ${siteName}`;
+    }, [status?.name, siteName]);
 
     useEffect(() => {
         hasStatusRef.current = false;
@@ -1248,7 +1263,7 @@ const ServerStatusContainer = () => {
                                 Try again
                             </PrimaryAction>
                         )}
-                        <GhostAction to={'/auth/login'}>Go to AethCloud</GhostAction>
+                        <GhostAction to={'/auth/login'}>Go to {siteName}</GhostAction>
                     </StateActions>
                 </StateCard>
             );
@@ -1376,7 +1391,7 @@ const ServerStatusContainer = () => {
                     </span>
                     <FooterNote>
                         <ShieldCheckIcon />
-                        AethCloud live status
+                        {siteName} live status
                     </FooterNote>
                 </CardFooter>
             </Card>
@@ -1394,13 +1409,11 @@ const ServerStatusContainer = () => {
             <Theme3DScene variant={'right'} />
 
             <Header>
-                <Brand to={isAuthenticated ? '/' : '/auth/login'} aria-label={'AethCloud'}>
-                    <LogoMark>
-                        <CloudGlyphIcon />
-                    </LogoMark>
+                <Brand to={isAuthenticated ? '/' : '/auth/login'} aria-label={siteName}>
+                    <LogoMark>{logoUrl ? <img src={logoUrl} alt={''} /> : <CloudGlyphIcon />}</LogoMark>
                     <BrandCopy>
-                        <BrandName>AethCloud</BrandName>
-                        <BrandTagline>Live Server Status</BrandTagline>
+                        <BrandName>{siteName}</BrandName>
+                        <BrandTagline>{tagline || 'Live Server Status'}</BrandTagline>
                     </BrandCopy>
                 </Brand>
                 <HeaderActions>
@@ -1419,7 +1432,7 @@ const ServerStatusContainer = () => {
             </Main>
 
             <Footer>
-                <span>&copy; {new Date().getFullYear()} AethCloud</span>
+                <span>&copy; {new Date().getFullYear()} {siteName}</span>
                 <span>·</span>
                 <span>Real-time server status</span>
             </Footer>

@@ -465,8 +465,10 @@ const MobileDivider = styled.div`
 `;
 
 export default ({ children }: Props) => {
-    const name = useStoreState((state: ApplicationStore) => state.settings.data!.name);
-    const logoUrl = useStoreState((state: ApplicationStore) => state.settings.data!.logoUrl);
+    const name = useStoreState((state: ApplicationStore) => state.settings.data?.name) || 'Krypton Hosting';
+    const logoUrl =
+        useStoreState((state: ApplicationStore) => state.settings.data?.logoUrl) ||
+        '/images/branding/krypton-hosting-logo.png';
     const rootAdmin = useStoreState((state: ApplicationStore) => state.user.data!.rootAdmin);
     const [isLoggingOut, setIsLoggingOut] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);

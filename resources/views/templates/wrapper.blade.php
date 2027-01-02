@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 @php
-    $appName = config('app.name');
-    if (!$appName || $appName === 'Pterodactyl') {
-        $appName = 'AethCloud';
+    $appName = trim((string) config('app.name'));
+    if (!$appName || in_array(strtolower($appName), ['pterodactyl', 'pterodactyl panel', 'aethcloud', 'aethcloud panel', 'aeth cloud'], true)) {
+        $appName = 'Krypton Hosting';
     }
     $siteName = $appName;
     $profileTagline = trim((string) config('profile.tagline', 'Game Server Hosting Panel'));
@@ -11,15 +11,13 @@
         ?: 'Deploy, monitor, and manage game servers from one clean, fast control panel. Live console, backups, databases, and real-time status.';
     $customFavicon = trim((string) config('profile.favicon_url'));
     $siteUrl = rtrim(config('app.url') ?: url('/'), '/');
+    $defaultOgImage = trim((string) config('profile.default_og_image_url', '/og-krypton-hosting.png')) ?: '/og-krypton-hosting.png';
     $customOgImage = trim((string) config('profile.og_image_url'));
-    $hasCustomOgImage = $customOgImage !== '';
-    if ($hasCustomOgImage) {
-        $siteImage = preg_match('#^https?://#i', $customOgImage)
-            ? $customOgImage
-            : $siteUrl . '/' . ltrim($customOgImage, '/');
-    } else {
-        $siteImage = $siteUrl . '/og-aethcloud.png';
-    }
+    $hasCustomOgImage = $customOgImage !== '' && $customOgImage !== $defaultOgImage;
+    $siteImagePath = $hasCustomOgImage ? $customOgImage : $defaultOgImage;
+    $siteImage = preg_match('#^https?://#i', $siteImagePath)
+        ? $siteImagePath
+        : $siteUrl . '/' . ltrim($siteImagePath, '/');
     $themePresets = \Pterodactyl\Support\ThemePresets::browserMetadata();
     $defaultTheme = \Pterodactyl\Support\ThemePresets::default();
     $userTheme = \Pterodactyl\Support\ThemePresets::resolve(Auth::check() ? Auth::user()->theme : null);
@@ -65,7 +63,7 @@
                 <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
                 <link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
                 <link rel="manifest" href="/favicons/manifest.json">
-                <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#bc6e3c">
+                <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#ec8dec">
                 <link rel="shortcut icon" href="/favicons/favicon.ico">
                 <meta name="msapplication-config" content="/favicons/browserconfig.xml">
             @endif

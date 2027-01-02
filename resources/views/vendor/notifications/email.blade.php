@@ -17,6 +17,8 @@
 
 <?php
 
+$mailBrand = \Pterodactyl\Support\BrandedMail::branding();
+
 $style = [
     /* Layout ------------------------------ */
 
@@ -70,8 +72,11 @@ $style = [
                     <!-- Logo -->
                     <tr>
                         <td style="{{ $style['email-masthead'] }}">
+                            @if(!empty($mailBrand['logoUrl']))
+                                <img src="{{ $mailBrand['logoUrl'] }}" alt="{{ $mailBrand['name'] }}" width="48" height="48" style="display: block; width: 48px; height: 48px; margin: 0 auto 10px; border-radius: 12px; object-fit: contain; background-color: #450450;">
+                            @endif
                             <a style="{{ $fontFamily }} {{ $style['email-masthead_name'] }}" href="{{ url('/') }}" target="_blank">
-                                {{ config('app.name') }}
+                                {{ $mailBrand['name'] }}
                             </a>
                         </td>
                     </tr>
@@ -140,7 +145,7 @@ $style = [
 
                                         <!-- Salutation -->
                                         <p style="{{ $style['paragraph'] }}">
-                                            Regards,<br>{{ config('app.name') }}
+                                            Regards,<br>{{ $mailBrand['name'] }}
                                         </p>
 
                                         <!-- Sub Copy -->
@@ -176,7 +181,7 @@ $style = [
                                     <td style="{{ $fontFamily }} {{ $style['email-footer_cell'] }}">
                                         <p style="{{ $style['paragraph-sub'] }}">
                                             &copy; {{ date('Y') }}
-                                            <a style="{{ $style['anchor'] }}" href="{{ url('/') }}" target="_blank">{{ config('app.name') }}</a>.
+                                            <a style="{{ $style['anchor'] }}" href="{{ url('/') }}" target="_blank">{{ $mailBrand['name'] }}</a>.
                                             All rights reserved.
                                         </p>
                                     </td>

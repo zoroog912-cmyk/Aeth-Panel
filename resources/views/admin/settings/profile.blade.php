@@ -17,9 +17,18 @@
 @section('content')
     @yield('settings::nav')
     @php
-        $currentLogo = trim((string) config('profile.logo_url'));
-        $currentFavicon = trim((string) config('profile.favicon_url'));
-        $currentOgImage = trim((string) config('profile.og_image_url'));
+        $defaultLogo = trim((string) config('profile.default_logo_url', '/images/branding/krypton-hosting-logo.png'));
+        $defaultFavicon = trim((string) config('profile.default_favicon_url', '/favicons/favicon-32x32.png'));
+        $defaultOgImage = trim((string) config('profile.default_og_image_url', '/og-krypton-hosting.png'));
+        $currentLogo = trim((string) config('profile.logo_url')) ?: $defaultLogo;
+        $currentFavicon = trim((string) config('profile.favicon_url')) ?: $defaultFavicon;
+        $currentOgImage = trim((string) config('profile.og_image_url')) ?: $defaultOgImage;
+        $hasCustomLogo = str_starts_with($currentLogo, '/branding/');
+        $hasCustomFavicon = str_starts_with($currentFavicon, '/branding/');
+        $hasCustomOgImage = str_starts_with($currentOgImage, '/branding/');
+        $logoStatusLabel = $hasCustomLogo ? 'Current image' : ($currentLogo === $defaultLogo ? 'Using default logo' : 'Using configured image');
+        $faviconStatusLabel = $hasCustomFavicon ? 'Current image' : ($currentFavicon === $defaultFavicon ? 'Using default favicon' : 'Using configured image');
+        $ogStatusLabel = $hasCustomOgImage ? 'Current image' : ($currentOgImage === $defaultOgImage ? 'Using default banner' : 'Using configured image');
     @endphp
     <form action="{{ route('admin.settings.profile') }}" method="POST" enctype="multipart/form-data">
         <div class="row">
@@ -74,14 +83,13 @@
                                 <label class="control-label" for="profileLogo">Panel Logo</label>
                                 <div class="aeth-upload" data-upload-field="logo">
                                     <div class="aeth-upload__preview aeth-upload__preview--logo">
-                                        <span class="aeth-upload__placeholder" data-upload-placeholder @if($currentLogo) hidden @endif>
+                                        <span class="aeth-upload__placeholder" data-upload-placeholder hidden>
                                             <i class="fa fa-picture-o" aria-hidden="true"></i>
                                         </span>
                                         <img
-                                            @if($currentLogo) src="{{ $currentLogo }}" @endif
+                                            src="{{ $currentLogo }}"
                                             alt="Current panel logo"
                                             data-upload-preview
-                                            @if(!$currentLogo) hidden @endif
                                         />
                                     </div>
                                     <div class="aeth-upload__body">
@@ -98,13 +106,13 @@
                                                 />
                                             </label>
                                             <span class="aeth-upload__filename" data-upload-filename>
-                                                {{ $currentLogo ? 'Current image' : 'No file selected' }}
+                                                {{ $logoStatusLabel }}
                                             </span>
                                         </div>
                                         <p class="text-muted">
-                                            <small>PNG, JPG, WEBP or GIF up to 2 MB. Displayed in the panel header and on the sign-in pages. Transparent square images work best.</small>
+                                            <small>PNG, JPG, WEBP or GIF up to 2 MB. Displayed in the panel header, sign-in pages, admin area and emails. Transparent square images work best. Leave empty to use the default Krypton Hosting logo.</small>
                                         </p>
-                                        @if($currentLogo)
+                                        @if($hasCustomLogo)
                                             <label class="aeth-upload__remove">
                                                 <input type="checkbox" name="remove_logo" value="1" @if(old('remove_logo')) checked @endif /> Remove current logo
                                             </label>
@@ -117,14 +125,13 @@
                                 <label class="control-label" for="profileFavicon">Favicon</label>
                                 <div class="aeth-upload" data-upload-field="favicon">
                                     <div class="aeth-upload__preview aeth-upload__preview--favicon">
-                                        <span class="aeth-upload__placeholder" data-upload-placeholder @if($currentFavicon) hidden @endif>
+                                        <span class="aeth-upload__placeholder" data-upload-placeholder hidden>
                                             <i class="fa fa-star-o" aria-hidden="true"></i>
                                         </span>
                                         <img
-                                            @if($currentFavicon) src="{{ $currentFavicon }}" @endif
+                                            src="{{ $currentFavicon }}"
                                             alt="Current favicon"
                                             data-upload-preview
-                                            @if(!$currentFavicon) hidden @endif
                                         />
                                     </div>
                                     <div class="aeth-upload__body">
@@ -141,13 +148,13 @@
                                                 />
                                             </label>
                                             <span class="aeth-upload__filename" data-upload-filename>
-                                                {{ $currentFavicon ? 'Current image' : 'No file selected' }}
+                                                {{ $faviconStatusLabel }}
                                             </span>
                                         </div>
                                         <p class="text-muted">
-                                            <small>PNG, JPG, WEBP, GIF or ICO up to 1 MB. Use a square image (32 &times; 32 or 64 &times; 64) for the browser tab. Leave empty for the default AethCloud icons.</small>
+                                            <small>PNG, JPG, WEBP, GIF or ICO up to 1 MB. Use a square image (32 &times; 32 or 64 &times; 64) for the browser tab. Leave empty to use the default Krypton Hosting icons.</small>
                                         </p>
-                                        @if($currentFavicon)
+                                        @if($hasCustomFavicon)
                                             <label class="aeth-upload__remove">
                                                 <input type="checkbox" name="remove_favicon" value="1" @if(old('remove_favicon')) checked @endif /> Remove current favicon
                                             </label>
@@ -162,14 +169,13 @@
                                 <label class="control-label" for="profileOgImage">Discord Preview Banner</label>
                                 <div class="aeth-upload aeth-upload--banner" data-upload-field="og_image">
                                     <div class="aeth-upload__preview aeth-upload__preview--banner">
-                                        <span class="aeth-upload__placeholder" data-upload-placeholder @if($currentOgImage) hidden @endif>
+                                        <span class="aeth-upload__placeholder" data-upload-placeholder hidden>
                                             <i class="fa fa-image" aria-hidden="true"></i>
                                         </span>
                                         <img
-                                            @if($currentOgImage) src="{{ $currentOgImage }}" @endif
+                                            src="{{ $currentOgImage }}"
                                             alt="Current Discord preview banner"
                                             data-upload-preview
-                                            @if(!$currentOgImage) hidden @endif
                                         />
                                     </div>
                                     <div class="aeth-upload__body">
@@ -186,13 +192,13 @@
                                                 />
                                             </label>
                                             <span class="aeth-upload__filename" data-upload-filename>
-                                                {{ $currentOgImage ? 'Current image' : 'No file selected' }}
+                                                {{ $ogStatusLabel }}
                                             </span>
                                         </div>
                                         <p class="text-muted">
-                                            <small>PNG, JPG, WEBP or GIF up to 4 MB. Shown when your panel link is shared on Discord, Twitter/X, and other platforms. Recommended size: 1200 &times; 630. Leave empty to use the default AethCloud banner.</small>
+                                            <small>PNG, JPG, WEBP or GIF up to 4 MB. Shown when your panel link is shared on Discord, Twitter/X, and other platforms. Recommended size: 1200 &times; 630. Leave empty to use the default Krypton Hosting banner.</small>
                                         </p>
-                                        @if($currentOgImage)
+                                        @if($hasCustomOgImage)
                                             <label class="aeth-upload__remove">
                                                 <input type="checkbox" name="remove_og_image" value="1" @if(old('remove_og_image')) checked @endif /> Remove current banner
                                             </label>

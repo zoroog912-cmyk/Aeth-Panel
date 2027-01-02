@@ -600,7 +600,7 @@ type OtpStage = 'idle' | 'request' | 'verify';
 const LoginContainer = ({ location }: RouteComponentProps) => {
     const { clearFlashes } = useFlash();
     const providers = useStoreState((state: ApplicationStore) => state.settings.data?.socialProviders) || [];
-    const siteName = useStoreState((state: ApplicationStore) => state.settings.data?.name) || 'AethCloud';
+    const siteName = useStoreState((state: ApplicationStore) => state.settings.data?.name) || 'Krypton Hosting';
     const emailOtpEnabled = useStoreState((state: ApplicationStore) => state.settings.data?.emailOtp?.enabled) || false;
     const errorCode = new URLSearchParams(location.search).get('auth_error');
     const errorMessage = errorCode ? AUTH_ERRORS[errorCode] || defaultErrorMessage : null;

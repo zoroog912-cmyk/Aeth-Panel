@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Pterodactyl v1 Panel Updater (Ubuntu 22.04/24.04, Debian 12+)
+# Krypton Hosting Panel Updater (Pterodactyl v1, Ubuntu 22.04/24.04, Debian 12+)
 #
 # Interactively asks for GitHub repository details (repository URL, branch,
 # username and token), fetches and applies the update, installs PHP and
@@ -93,7 +93,7 @@ die()   { error "$*"; exit 1; }
 
 usage() {
     cat <<'EOF'
-Pterodactyl v1 Panel Updater
+Krypton Hosting Panel Updater (Pterodactyl v1)
 
 Usage:
   sudo bash deployment/updater.sh
@@ -221,6 +221,22 @@ set_env_value() {
         END { if (!found) print k "=" v }
     ' "${file}" > "${file}.tmp"
     mv "${file}.tmp" "${file}"
+}
+
+normalize_branding_env() {
+    local key="$1"
+    local desired="$2"
+    local current
+    current="$(grep -E "^${key}=" "${INSTALL_DIR}/.env" 2>/dev/null | tail -n 1 | cut -d= -f2- || true)"
+    current="${current%\"}"
+    current="${current#\"}"
+    current="${current%\'}"
+    current="${current#\'}"
+    case "${current,,}" in
+        ""|"pterodactyl"|"pterodactyl panel"|"aethcloud"|"aethcloud panel"|"aeth cloud")
+            set_env_value "${key}" "${desired}"
+            ;;
+    esac
 }
 
 configure_social_provider() {
@@ -963,6 +979,10 @@ if [[ ! -f "${INSTALL_DIR}/artisan" || ! -f "${INSTALL_DIR}/composer.json" ]]; t
 fi
 ok "Code updated to $(git_run log -1 --oneline)."
 
+normalize_branding_env APP_NAME "Krypton Hosting"
+normalize_branding_env MAIL_FROM_NAME "Krypton Hosting"
+chmod 0600 "${INSTALL_DIR}/.env" 2>/dev/null || true
+
 if [[ "${SOCIAL_PROVIDER_CONFIGURED}" == "true" ]]; then
     set_env_value GOOGLE_ENABLED "${GOOGLE_ENABLED}"
     set_env_value GOOGLE_CLIENT_ID "${GOOGLE_CLIENT_ID}"
@@ -1068,7 +1088,7 @@ ok "Panel responded with HTTP ${HEALTH_LAST_CODE} at ${PANEL_URL}/."
 
 UPDATE_ACTIVE="false"
 printf '\n%s============================================================%s\n' "${C_GREEN}" "${C_RESET}"
-printf '%s Pterodactyl panel updated successfully%s\n' "${C_GREEN}" "${C_RESET}"
+printf '%s Krypton Hosting panel updated successfully%s\n' "${C_GREEN}" "${C_RESET}"
 printf '%s============================================================%s\n' "${C_GREEN}" "${C_RESET}"
 cat <<EOF
   Repository:     ${GIT_REPO_URL}

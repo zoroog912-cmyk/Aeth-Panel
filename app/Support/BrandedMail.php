@@ -100,12 +100,17 @@ class BrandedMail
      */
     public static function branding(): array
     {
-        $name = trim((string) config('app.name')) ?: 'AethCloud';
-        if ($name === 'Pterodactyl') {
-            $name = 'AethCloud';
+        $legacyNames = ['', 'pterodactyl', 'pterodactyl panel', 'aethcloud', 'aethcloud panel', 'aeth cloud'];
+
+        $name = trim((string) config('app.name')) ?: 'Krypton Hosting';
+        if (in_array(strtolower($name), $legacyNames, true)) {
+            $name = 'Krypton Hosting';
         }
 
         $logo = trim((string) config('profile.logo_url'));
+        if ($logo === '') {
+            $logo = trim((string) config('profile.default_logo_url', '/images/branding/krypton-hosting-logo.png'));
+        }
         $logoUrl = null;
         if ($logo !== '') {
             $logoUrl = preg_match('#^https?://#i', $logo) ? $logo : url($logo);
@@ -116,12 +121,17 @@ class BrandedMail
             $url = rtrim(url('/'), '/');
         }
 
+        $fromName = trim((string) config('mail.from.name'));
+        if (in_array(strtolower($fromName), $legacyNames, true)) {
+            $fromName = $name;
+        }
+
         return [
             'name' => $name,
             'tagline' => trim((string) config('profile.tagline', '')),
             'logoUrl' => $logoUrl,
             'url' => $url,
-            'fromName' => trim((string) config('mail.from.name')) ?: $name,
+            'fromName' => $fromName,
             'fromAddress' => trim((string) config('mail.from.address')),
         ];
     }

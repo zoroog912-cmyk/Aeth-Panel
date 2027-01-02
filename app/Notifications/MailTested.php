@@ -3,6 +3,7 @@
 namespace Pterodactyl\Notifications;
 
 use Pterodactyl\Models\User;
+use Pterodactyl\Support\BrandedMail;
 use Illuminate\Notifications\Notification;
 use Illuminate\Notifications\Messages\MailMessage;
 
@@ -19,9 +20,11 @@ class MailTested extends Notification
 
     public function toMail(): MailMessage
     {
+        $brand = BrandedMail::branding();
+
         return (new MailMessage())
-            ->subject('Pterodactyl Test Message')
+            ->subject($brand['name'] . ' Test Message')
             ->greeting('Hello ' . $this->user->name . '!')
-            ->line('This is a test of the Pterodactyl mail system. You\'re good to go!');
+            ->line('This is a test of the ' . $brand['name'] . ' mail system. You\'re good to go!');
     }
 }
