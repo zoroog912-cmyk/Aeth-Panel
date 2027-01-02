@@ -47,7 +47,7 @@
                         <div class="form-group">
                             <label for="pExpiresAt" class="control-label">Server Expiry Date</label>
                             <input type="datetime-local" id="pExpiresAt" name="expires_at" class="form-control" value="{{ old('expires_at') }}" />
-                            <p class="text-muted small">Optional. Leave empty for no expiry. Timezone: {{ config('app.timezone') }}.</p>
+                            <p class="text-muted small">Leave empty to use the default expiry of {{ \Pterodactyl\Models\Server::DEFAULT_EXPIRY_DAYS }} days from creation. The server is suspended automatically once it expires. Timezone: {{ config('app.timezone') }}.</p>
                         </div>
 
                         <div class="form-group">

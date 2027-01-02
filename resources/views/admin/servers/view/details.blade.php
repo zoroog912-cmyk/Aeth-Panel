@@ -56,8 +56,9 @@
                             value="{{ old('expires_at', $server->expires_at ? $server->expires_at->format('Y-m-d\TH:i') : '') }}"
                         />
                         <p class="text-muted small">
-                            Set when this server expires. Leave empty for no expiry. The remaining time is shown as a
-                            live countdown under the server owner's Settings page. Timezone: {{ config('app.timezone') }}.
+                            Set when this server expires. Leave empty for no expiry. When the expiry date passes, the
+                            server is suspended automatically. The remaining time is shown as a live countdown under
+                            the server owner's Settings page. Timezone: {{ config('app.timezone') }}.
                         </p>
                         @if($server->expires_at)
                             <p class="text-muted small">

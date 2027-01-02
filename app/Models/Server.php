@@ -120,6 +120,12 @@ class Server extends Model implements Identifiable
      * API representation using fractal.
      */
     public const RESOURCE_NAME = 'server';
+
+    /**
+     * Number of days a server remains active when no expiry date is provided on creation.
+     */
+    public const DEFAULT_EXPIRY_DAYS = 30;
+
     public const STATUS_INSTALLING = 'installing';
     public const STATUS_INSTALL_FAILED = 'install_failed';
     public const STATUS_REINSTALL_FAILED = 'reinstall_failed';
