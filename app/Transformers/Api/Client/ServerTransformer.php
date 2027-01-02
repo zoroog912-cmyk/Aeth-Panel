@@ -56,6 +56,7 @@ class ServerTransformer extends BaseClientTransformer
                 'port' => $server->node->daemonSFTP,
             ],
             'description' => $server->description,
+            'expires_at' => $server->expires_at ? $server->expires_at->toIso8601String() : null,
             'limits' => [
                 'memory' => $server->memory,
                 'swap' => $server->swap,

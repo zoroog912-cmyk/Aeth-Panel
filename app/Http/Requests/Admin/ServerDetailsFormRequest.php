@@ -20,6 +20,7 @@ class ServerDetailsFormRequest extends AdminFormRequest
             'owner_id',
             'name',
             'description',
+            'expires_at',
         ])->toArray();
 
         $rules['description'][] = 'nullable';

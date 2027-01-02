@@ -46,6 +46,25 @@
                         <textarea name="description" rows="3" class="form-control">{{ old('description', $server->description) }}</textarea>
                         <p class="text-muted small">A brief description of this server.</p>
                     </div>
+                    <div class="form-group">
+                        <label for="expires_at" class="control-label">Server Expiry Date</label>
+                        <input
+                            type="datetime-local"
+                            id="expires_at"
+                            name="expires_at"
+                            class="form-control"
+                            value="{{ old('expires_at', $server->expires_at ? $server->expires_at->format('Y-m-d\TH:i') : '') }}"
+                        />
+                        <p class="text-muted small">
+                            Set when this server expires. Leave empty for no expiry. The remaining time is shown as a
+                            live countdown under the server owner's Settings page. Timezone: {{ config('app.timezone') }}.
+                        </p>
+                        @if($server->expires_at)
+                            <p class="text-muted small">
+                                Currently expires {{ $server->expires_at->format('M j, Y \a\t g:i A T') }}.
+                            </p>
+                        @endif
+                    </div>
                 </div>
                 <div class="box-footer">
                     {!! csrf_field() !!}

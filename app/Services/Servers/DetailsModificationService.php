@@ -34,12 +34,18 @@ class DetailsModificationService
         return $this->connection->transaction(function () use ($data, $server) {
             $original = $server->user;
 
-            $server->forceFill([
+            $attributes = [
                 'external_id' => Arr::get($data, 'external_id'),
                 'owner_id' => Arr::get($data, 'owner_id'),
                 'name' => Arr::get($data, 'name'),
                 'description' => Arr::get($data, 'description') ?? '',
-            ])->saveOrFail();
+            ];
+
+            if (array_key_exists('expires_at', $data)) {
+                $attributes['expires_at'] = $data['expires_at'] ?: null;
+            }
+
+            $server->forceFill($attributes)->saveOrFail();
 
             // If the owner_id value is changed we need to revoke any tokens that exist for the server
             // on the Wings instance so that the old owner no longer has any permission to access the

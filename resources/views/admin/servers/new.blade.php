@@ -45,6 +45,12 @@
                         </div>
 
                         <div class="form-group">
+                            <label for="pExpiresAt" class="control-label">Server Expiry Date</label>
+                            <input type="datetime-local" id="pExpiresAt" name="expires_at" class="form-control" value="{{ old('expires_at') }}" />
+                            <p class="text-muted small">Optional. Leave empty for no expiry. Timezone: {{ config('app.timezone') }}.</p>
+                        </div>
+
+                        <div class="form-group">
                             <div class="checkbox checkbox-primary no-margin-bottom">
                                 <input id="pStartOnCreation" name="start_on_completion" type="checkbox" {{ \Pterodactyl\Helpers\Utilities::checked('start_on_completion', 1) }} />
                                 <label for="pStartOnCreation" class="strong">Start Server when Installed</label>

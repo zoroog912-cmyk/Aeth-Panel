@@ -57,6 +57,7 @@ class ServerTransformer extends BaseTransformer
             'identifier' => $server->uuidShort,
             'name' => $server->name,
             'description' => $server->description,
+            'expires_at' => $server->expires_at ? $server->expires_at->toIso8601String() : null,
             'status' => $server->status,
             // This field is deprecated, please use "status".
             'suspended' => $server->isSuspended(),

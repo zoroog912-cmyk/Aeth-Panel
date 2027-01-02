@@ -71,7 +71,7 @@ class ServersController extends Controller
     public function setDetails(ServerDetailsFormRequest $request, Server $server): RedirectResponse
     {
         $this->detailsModificationService->handle($server, $request->normalize([
-            'owner_id', 'external_id', 'name', 'description',
+            'owner_id', 'external_id', 'name', 'description', 'expires_at',
         ]));
 
         $this->alert->success(trans('admin/server.alerts.details_updated'))->flash();

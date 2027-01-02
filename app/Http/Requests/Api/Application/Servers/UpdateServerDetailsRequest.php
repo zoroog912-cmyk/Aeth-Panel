@@ -18,6 +18,7 @@ class UpdateServerDetailsRequest extends ServerWriteRequest
             'name' => $rules['name'],
             'user' => $rules['owner_id'],
             'description' => array_merge(['nullable'], $rules['description']),
+            'expires_at' => $rules['expires_at'],
         ];
     }
 
@@ -27,12 +28,18 @@ class UpdateServerDetailsRequest extends ServerWriteRequest
      */
     public function validated($key = null, $default = null): array
     {
-        return [
+        $data = [
             'external_id' => $this->input('external_id'),
             'name' => $this->input('name'),
             'owner_id' => $this->input('user'),
             'description' => $this->input('description'),
         ];
+
+        if ($this->exists('expires_at')) {
+            $data['expires_at'] = $this->input('expires_at');
+        }
+
+        return $data;
     }
 
     /**
