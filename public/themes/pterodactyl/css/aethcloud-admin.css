@@ -373,14 +373,17 @@ pre {
 }
 
 /* Content chrome */
+/*
+ * Fade the page content in with opacity only. Do not animate transform here:
+ * a transformed ancestor creates a stacking context, which traps fixed
+ * Bootstrap modals below the body-level .modal-backdrop and dims the dialog.
+ */
 @keyframes aethContentEnter {
     from {
         opacity: 0;
-        transform: translate3d(0, 8px, 0);
     }
     to {
         opacity: 1;
-        transform: translate3d(0, 0, 0);
     }
 }
 
@@ -394,12 +397,12 @@ pre {
 section.content {
     background: transparent !important;
     color: var(--aeth-text) !important;
-    animation: aethContentEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: aethContentEnter 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .content-header {
     background: transparent !important;
-    animation: aethContentEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: aethContentEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .content-header > h1 {

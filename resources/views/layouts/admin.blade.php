@@ -267,6 +267,14 @@
                 $(function () {
                     $('[data-toggle="tooltip"]').tooltip();
 
+                    // Keep modals at the top level so transformed/animated
+                    // layout wrappers cannot trap them below the backdrop.
+                    $(document).on('show.bs.modal', '.modal', function () {
+                        if (this.parentNode !== document.body) {
+                            document.body.appendChild(this);
+                        }
+                    });
+
                     var root = document.documentElement;
                     var group = document.getElementById('aethThemeToggle');
                     var buttons = group ? Array.prototype.slice.call(group.querySelectorAll('[data-theme-option]')) : [];
