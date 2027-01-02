@@ -35,6 +35,48 @@ class EggFormRequest extends AdminFormRequest
         $validator->sometimes('config_from', 'exists:eggs,id', function () {
             return (int) $this->input('config_from') !== 0;
         });
+
+        $validator->after(function ($validator) {
+            $input = $this->input('docker_images');
+            if (!is_string($input)) {
+                return;
+            }
+
+            $images = [];
+            foreach (preg_split('/\r\n|\r|\n/', $input) ?: [] as $line) {
+                $line = trim($line);
+                if ($line === '') {
+                    continue;
+                }
+
+                $parts = array_map('trim', explode('|', $line, 2));
+                $image = $parts[1] ?? '';
+                if ($image === '') {
+                    $image = $parts[0];
+                }
+                if ($image !== '') {
+                    $images[] = $image;
+                }
+            }
+
+            if (count($images) === 0) {
+                $validator->errors()->add('docker_images', 'At least one valid Docker image must be provided.');
+
+                return;
+            }
+
+            foreach ($images as $image) {
+                if (mb_strlen($image) > 191 || !preg_match('/^[\w#\.\/\- ]*\|?~?[\w\.\/\-:@ ]*$/', $image)) {
+                    $preview = mb_strlen($image) > 64 ? mb_substr($image, 0, 64) . '...' : $image;
+                    $validator->errors()->add(
+                        'docker_images',
+                        sprintf('The Docker image "%s" is not valid. Each image must be at most 191 characters and contain only valid Docker image characters.', $preview)
+                    );
+
+                    break;
+                }
+            }
+        });
     }
 
     public function validated($key = null, $default = null): array

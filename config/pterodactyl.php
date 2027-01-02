@@ -1,5 +1,10 @@
 <?php
 
+$serviceAuthor = env('APP_SERVICE_AUTHOR', 'unknown@unknown.com');
+if (!is_string($serviceAuthor) || !filter_var(trim($serviceAuthor), FILTER_VALIDATE_EMAIL)) {
+    $serviceAuthor = 'unknown@unknown.com';
+}
+
 return [
     /*
     |--------------------------------------------------------------------------
@@ -24,7 +29,7 @@ return [
     */
 
     'service' => [
-        'author' => env('APP_SERVICE_AUTHOR', 'unknown@unknown.com'),
+        'author' => trim($serviceAuthor),
     ],
 
     /*

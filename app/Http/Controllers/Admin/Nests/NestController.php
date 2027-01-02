@@ -6,10 +6,12 @@ use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use Prologue\Alerts\AlertsMessageBag;
 use Illuminate\View\Factory as ViewFactory;
+use Illuminate\Validation\ValidationException;
 use Pterodactyl\Http\Controllers\Controller;
 use Pterodactyl\Services\Nests\NestUpdateService;
 use Pterodactyl\Services\Nests\NestCreationService;
 use Pterodactyl\Services\Nests\NestDeletionService;
+use Pterodactyl\Exceptions\Model\DataValidationException;
 use Pterodactyl\Contracts\Repository\NestRepositoryInterface;
 use Pterodactyl\Http\Requests\Admin\Nest\StoreNestFormRequest;
 
@@ -55,7 +57,12 @@ class NestController extends Controller
      */
     public function store(StoreNestFormRequest $request): RedirectResponse
     {
-        $nest = $this->nestCreationService->handle($request->normalize());
+        try {
+            $nest = $this->nestCreationService->handle($request->normalize());
+        } catch (DataValidationException $exception) {
+            throw ValidationException::withMessages($exception->getMessageBag()->toArray());
+        }
+
         $this->alert->success(trans('admin/nests.notices.created', ['name' => htmlspecialchars($nest->name)]))->flash();
 
         return redirect()->route('admin.nests.view', $nest->id);
@@ -81,7 +88,12 @@ class NestController extends Controller
      */
     public function update(StoreNestFormRequest $request, int $nest): RedirectResponse
     {
-        $this->nestUpdateService->handle($nest, $request->normalize());
+        try {
+            $this->nestUpdateService->handle($nest, $request->normalize());
+        } catch (DataValidationException $exception) {
+            throw ValidationException::withMessages($exception->getMessageBag()->toArray());
+        }
+
         $this->alert->success(trans('admin/nests.notices.updated'))->flash();
 
         return redirect()->route('admin.nests.view', $nest);

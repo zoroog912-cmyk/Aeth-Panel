@@ -65,7 +65,7 @@
                     <div class="form-group">
                         <label class="control-label" for="pImportFile">Egg File <span class="field-required"></span></label>
                         <div>
-                            <input id="pImportFile" type="file" name="import_file" class="form-control" accept="application/json" />
+                            <input id="pImportFile" type="file" name="import_file" class="form-control" accept=".json,application/json" required />
                             <p class="small text-muted">Select the <code>.json</code> file for the new egg that you wish to import.</p>
                         </div>
                     </div>

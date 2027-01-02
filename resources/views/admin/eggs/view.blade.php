@@ -36,7 +36,7 @@
                             <div class="form-group no-margin-bottom">
                                 <label for="pName" class="control-label">Egg File</label>
                                 <div>
-                                    <input type="file" name="import_file" class="form-control" style="border: 0;margin-left:-10px;" />
+                                    <input type="file" name="import_file" class="form-control" accept=".json,application/json" style="border: 0;margin-left:-10px;" required />
                                     <p class="text-muted small no-margin-bottom">If you would like to replace settings for this Egg by uploading a new JSON file, simply select it here and press "Update Egg". This will not change any existing startup strings or Docker images for existing servers.</p>
                                 </div>
                             </div>

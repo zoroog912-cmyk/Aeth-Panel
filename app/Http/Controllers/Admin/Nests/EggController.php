@@ -7,10 +7,12 @@ use Pterodactyl\Models\Egg;
 use Illuminate\Http\RedirectResponse;
 use Prologue\Alerts\AlertsMessageBag;
 use Illuminate\View\Factory as ViewFactory;
+use Illuminate\Validation\ValidationException;
 use Pterodactyl\Http\Controllers\Controller;
 use Pterodactyl\Services\Eggs\EggUpdateService;
 use Pterodactyl\Services\Eggs\EggCreationService;
 use Pterodactyl\Services\Eggs\EggDeletionService;
+use Pterodactyl\Exceptions\Model\DataValidationException;
 use Pterodactyl\Http\Requests\Admin\Egg\EggFormRequest;
 use Pterodactyl\Contracts\Repository\EggRepositoryInterface;
 use Pterodactyl\Contracts\Repository\NestRepositoryInterface;
@@ -55,7 +57,12 @@ class EggController extends Controller
         $data = $request->validated();
         $data['docker_images'] = $this->normalizeDockerImages($data['docker_images'] ?? null);
 
-        $egg = $this->creationService->handle($data);
+        try {
+            $egg = $this->creationService->handle($data);
+        } catch (DataValidationException $exception) {
+            throw ValidationException::withMessages($exception->getMessageBag()->toArray());
+        }
+
         $this->alert->success(trans('admin/nests.eggs.notices.egg_created'))->flash();
 
         return redirect()->route('admin.nests.egg.view', $egg->id);
@@ -88,7 +95,12 @@ class EggController extends Controller
         $data = $request->validated();
         $data['docker_images'] = $this->normalizeDockerImages($data['docker_images'] ?? null);
 
-        $this->updateService->handle($egg, $data);
+        try {
+            $this->updateService->handle($egg, $data);
+        } catch (DataValidationException $exception) {
+            throw ValidationException::withMessages($exception->getMessageBag()->toArray());
+        }
+
         $this->alert->success(trans('admin/nests.eggs.notices.updated'))->flash();
 
         return redirect()->route('admin.nests.egg.view', $egg->id);
@@ -113,14 +125,29 @@ class EggController extends Controller
      */
     protected function normalizeDockerImages(?string $input = null): array
     {
-        $data = array_map(fn ($value) => trim($value), explode("\n", $input ?? ''));
-
         $images = [];
         // Iterate over the image data provided and convert it into a name => image
         // pairing that is used to improve the display on the front-end.
-        foreach ($data as $value) {
-            $parts = explode('|', $value, 2);
-            $images[$parts[0]] = empty($parts[1]) ? $parts[0] : $parts[1];
+        foreach (preg_split('/\r\n|\r|\n/', $input ?? '') ?: [] as $value) {
+            $value = trim($value);
+            if ($value === '') {
+                continue;
+            }
+
+            $parts = array_map('trim', explode('|', $value, 2));
+            $label = $parts[0];
+            $image = $parts[1] ?? '';
+            if ($image === '') {
+                $image = $label;
+            }
+            if ($image === '') {
+                continue;
+            }
+            if ($label === '') {
+                $label = $image;
+            }
+
+            $images[$label] = $image;
         }
 
         return $images;

@@ -9,7 +9,10 @@ use Pterodactyl\Models\Nest;
 use Illuminate\Http\UploadedFile;
 use Pterodactyl\Models\EggVariable;
 use Illuminate\Database\ConnectionInterface;
+use Illuminate\Database\QueryException;
 use Pterodactyl\Services\Eggs\EggParserService;
+use Pterodactyl\Exceptions\Model\DataValidationException;
+use Pterodactyl\Exceptions\Service\InvalidFileUploadException;
 
 class EggImporterService
 {
@@ -29,22 +32,34 @@ class EggImporterService
         /** @var Nest $nest */
         $nest = Nest::query()->with('eggs', 'eggs.variables')->findOrFail($nest);
 
-        return $this->connection->transaction(function () use ($nest, $parsed) {
-            $egg = (new Egg())->forceFill([
-                'uuid' => Uuid::uuid4()->toString(),
-                'nest_id' => $nest->id,
-                'author' => Arr::get($parsed, 'author'),
-                'copy_script_from' => null,
-            ]);
+        try {
+            return $this->connection->transaction(function () use ($nest, $parsed) {
+                $egg = (new Egg())->forceFill([
+                    'uuid' => Uuid::uuid4()->toString(),
+                    'nest_id' => $nest->id,
+                    'author' => Arr::get($parsed, 'author'),
+                    'copy_script_from' => null,
+                ]);
 
-            $egg = $this->parser->fillFromParsed($egg, $parsed);
-            $egg->save();
+                $egg = $this->parser->fillFromParsed($egg, $parsed);
+                $egg->save();
 
-            foreach ($parsed['variables'] ?? [] as $variable) {
-                EggVariable::query()->forceCreate(array_merge($variable, ['egg_id' => $egg->id]));
-            }
+                foreach ($parsed['variables'] ?? [] as $variable) {
+                    EggVariable::query()->forceCreate(array_merge($variable, ['egg_id' => $egg->id]));
+                }
 
-            return $egg;
-        });
+                return $egg;
+            });
+        } catch (DataValidationException $exception) {
+            throw new InvalidFileUploadException(
+                'The egg file could not be imported because its data failed validation: ' . implode(' ', $exception->getMessageBag()->all()),
+                $exception
+            );
+        } catch (QueryException $exception) {
+            throw new InvalidFileUploadException(
+                'The egg file could not be imported because its data could not be saved to the database. Check the panel logs for more details.',
+                $exception
+            );
+        }
     }
 }

@@ -23,9 +23,14 @@ class NestCreationService
      */
     public function handle(array $data, ?string $author = null): Nest
     {
+        $author = trim((string) ($author ?? $this->config->get('pterodactyl.service.author')));
+        if ($author === '' || !filter_var($author, FILTER_VALIDATE_EMAIL)) {
+            $author = 'unknown@unknown.com';
+        }
+
         return $this->repository->create([
             'uuid' => Uuid::uuid4()->toString(),
-            'author' => $author ?? $this->config->get('pterodactyl.service.author'),
+            'author' => $author,
             'name' => array_get($data, 'name'),
             'description' => array_get($data, 'description'),
         ], true, true);

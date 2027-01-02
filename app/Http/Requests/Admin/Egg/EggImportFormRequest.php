@@ -9,7 +9,7 @@ class EggImportFormRequest extends AdminFormRequest
     public function rules(): array
     {
         $rules = [
-            'import_file' => 'bail|required|file|max:1000|mimetypes:application/json,text/plain',
+            'import_file' => 'bail|required|file|max:1000',
         ];
 
         if ($this->method() !== 'PUT') {

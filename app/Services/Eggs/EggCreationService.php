@@ -38,9 +38,14 @@ class EggCreationService
             }
         }
 
+        $author = trim((string) $this->config->get('pterodactyl.service.author'));
+        if ($author === '' || !filter_var($author, FILTER_VALIDATE_EMAIL)) {
+            $author = 'unknown@unknown.com';
+        }
+
         return $this->repository->create(array_merge($data, [
             'uuid' => Uuid::uuid4()->toString(),
-            'author' => $this->config->get('pterodactyl.service.author'),
+            'author' => $author,
         ]), true, true);
     }
 }
